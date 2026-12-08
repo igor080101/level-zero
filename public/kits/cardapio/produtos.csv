@@ -1,0 +1,23 @@
+produto,categoria,preco_reais,disponivel_hoje,alergenos
+Pão francês,Pães,0.9,sim,glúten
+Pão de queijo,Pães,3.5,sim,lactose
+Pão integral,Pães,12.0,sim,glúten
+Baguete,Pães,9.0,nao,glúten
+Croissant,Doces,8.5,sim,glúten; lactose
+Sonho,Doces,7.0,sim,glúten; lactose; ovo
+Bolo de cenoura (fatia),Doces,9.0,sim,glúten; ovo
+Brigadeiro,Doces,3.0,sim,lactose
+Torta de limão (fatia),Doces,12.0,nao,glúten; lactose; ovo
+Coxinha,Salgados,7.5,sim,glúten
+Esfiha de carne,Salgados,6.5,sim,glúten
+Empada de palmito,Salgados,8.0,nao,glúten; lactose
+Quiche de alho-poró,Salgados,14.0,sim,glúten; lactose; ovo
+Café expresso,Bebidas,6.0,sim,
+Café com leite,Bebidas,7.5,sim,lactose
+Suco de laranja,Bebidas,9.0,sim,
+Chocolate quente,Bebidas,11.0,sim,lactose
+Água com gás,Bebidas,5.0,sim,
+Misto quente,Lanches,13.0,sim,glúten; lactose
+Tapioca de queijo,Lanches,15.0,sim,lactose
+Sanduíche natural,Lanches,16.0,nao,glúten; ovo
+Omelete,Lanches,18.0,sim,ovo

@@ -88,6 +88,24 @@ drop policy if exists "feedback: editar o proprio" on public.feedback;
 create policy "feedback: editar o proprio" on public.feedback
   for update using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- Páginas públicas dos projetos (uma por pessoa e missão). Qualquer pessoa lê; só o dono cria e edita.
+create table if not exists public.showcases (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  mission_id text not null,
+  slug text not null unique check (slug ~ '^[a-z0-9-]{3,80}$'),
+  data jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, mission_id)
+);
+alter table public.showcases enable row level security;
+drop policy if exists "vitrine: leitura publica" on public.showcases;
+create policy "vitrine: leitura publica" on public.showcases for select using (true);
+drop policy if exists "vitrine: criar a propria" on public.showcases;
+create policy "vitrine: criar a propria" on public.showcases for insert with check (user_id = auth.uid());
+drop policy if exists "vitrine: editar a propria" on public.showcases;
+create policy "vitrine: editar a propria" on public.showcases for update using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 -- Acesso pela API do site (supabase-js). Projetos novos do Supabase não liberam
 -- tabelas novas automaticamente: sem estes grants, nada é lido nem salvo.
 -- As políticas de RLS acima continuam decidindo quais linhas cada pessoa vê.
@@ -96,6 +114,9 @@ grant select on public.profiles to authenticated;
 grant select, insert, update on public.progress to authenticated;
 grant select, insert, update on public.feedback to authenticated;
 grant execute on function public.is_admin() to authenticated;
+grant usage on schema public to anon;
+grant select on public.showcases to anon, authenticated;
+grant insert, update on public.showcases to authenticated;
 
 -- Perfis de quem entrou antes deste script existir.
 insert into public.profiles (id, email)

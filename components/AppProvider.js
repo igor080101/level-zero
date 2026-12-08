@@ -12,6 +12,7 @@ export default function AppProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [ready, setReady] = useState(!supabaseConfigured);
   const [progress, setProgress] = useState({});
+  const [loaded, setLoaded] = useState(false);
   const [saveState, setSaveState] = useState("idle");
   const timers = useRef({});
   const latest = useRef({});
@@ -26,16 +27,19 @@ export default function AppProvider({ children }) {
   const uid = session?.user?.id;
 
   useEffect(() => {
-    if (!supabase || !uid) { setProfile(null); setProgress({}); return; }
+    if (!supabase || !uid) { setProfile(null); setProgress({}); setLoaded(false); return; }
     let alive = true;
+    setLoaded(false);
     supabase.from("profiles").select("id,email,name,is_admin").eq("id", uid).maybeSingle()
       .then(({ data }) => { if (alive) setProfile(data); });
     supabase.from("progress").select("mission_id,done,fields,cur").eq("user_id", uid)
-      .then(({ data }) => {
-        if (!alive || !data) return;
+      .then(({ data, error }) => {
+        if (!alive) return;
+        if (error) console.error("Level Zero: erro ao carregar progresso", error);
         const map = {};
-        for (const r of data) map[r.mission_id] = { done: r.done, fields: r.fields || {}, cur: r.cur || 0 };
+        for (const r of data || []) map[r.mission_id] = { done: r.done, fields: r.fields || {}, cur: r.cur || 0 };
         setProgress(map);
+        setLoaded(true);
       });
     return () => { alive = false; };
   }, [uid]);
@@ -67,12 +71,23 @@ export default function AppProvider({ children }) {
     return supabase.from("feedback").upsert({ user_id: uid, mission_id: missionId, rating: rating || null, comment: comment || null, updated_at: new Date().toISOString() });
   }, [uid]);
 
+  // Cria ou atualiza a página pública do projeto. O slug é estável por pessoa e missão.
+  const publishShowcase = useCallback(async (missionId, slug, data) => {
+    if (!uid) return { error: "sem sessão" };
+    const { error } = await supabase.from("showcases").upsert(
+      { user_id: uid, mission_id: missionId, slug, data, updated_at: new Date().toISOString() },
+      { onConflict: "user_id,mission_id" },
+    );
+    if (error) console.error("Level Zero: erro ao publicar", error);
+    return { slug, error };
+  }, [uid]);
+
   const signOut = useCallback(() => supabase?.auth.signOut(), []);
 
   const xp = Object.values(progress).reduce((t, p) => t + p.done.filter(Boolean).length * 250, 0);
 
   return (
-    <Ctx.Provider value={{ session, profile, ready, progress, update, saveFeedback, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
+    <Ctx.Provider value={{ session, profile, ready, loaded, progress, update, saveFeedback, publishShowcase, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
       {children}
     </Ctx.Provider>
   );

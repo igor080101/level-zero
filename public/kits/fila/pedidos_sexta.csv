@@ -1,0 +1,201 @@
+id,canal,recebido_em,pronto_em,itens,erro
+1,app,10:48:22,11:04:17,Suco + X-bacon,sim
+2,app,10:53:31,11:07:57,X-burger,nao
+3,app,10:54:12,11:05:32,X-salada + X-burger,nao
+4,app,11:07:06,11:22:35,Batata frita,nao
+5,balcao,11:12:46,11:28:15,Refrigerante + X-burger + Suco,nao
+6,balcao,11:13:17,11:23:21,Batata frita,sim
+7,balcao,11:14:49,11:27:58,Batata frita,nao
+8,app,11:16:19,11:26:52,X-bacon + Suco + X-burger,nao
+9,app,11:18:13,11:33:30,Suco + Refrigerante,nao
+10,app,11:18:19,11:34:17,Suco,nao
+11,balcao,11:19:03,11:27:52,Suco,nao
+12,balcao,11:19:14,11:34:07,X-salada + Suco,nao
+13,balcao,11:23:29,11:38:31,X-burger + Batata frita + X-salada,sim
+14,balcao,11:23:37,11:36:42,Misto quente + X-salada + Batata frita,nao
+15,app,11:24:10,11:32:41,X-bacon + X-salada,nao
+16,app,11:25:53,11:41:24,Misto quente,nao
+17,app,11:27:02,11:41:07,X-salada + Refrigerante,nao
+18,app,11:28:26,11:41:22,X-burger,nao
+19,balcao,11:29:27,11:39:19,Refrigerante + Suco + X-salada,nao
+20,balcao,11:29:30,11:39:42,Batata frita + Misto quente + X-bacon,nao
+21,app,11:30:11,11:42:44,Batata frita,nao
+22,app,11:30:33,11:41:11,X-bacon,nao
+23,app,11:31:51,11:46:25,Misto quente + Suco,nao
+24,app,11:32:52,11:40:53,X-bacon + X-salada + Suco,nao
+25,app,11:33:30,11:45:58,X-salada + Refrigerante,nao
+26,app,11:35:30,11:48:06,X-bacon + Misto quente,nao
+27,app,11:35:43,11:47:24,Misto quente + Batata frita,nao
+28,balcao,11:36:03,11:51:55,Suco + Refrigerante + X-bacon,nao
+29,app,11:36:42,11:47:51,Suco,nao
+30,app,11:37:19,11:48:43,Batata frita + X-bacon + Refrigerante,nao
+31,app,11:40:20,11:49:29,Suco,nao
+32,balcao,11:40:48,11:54:16,X-burger + Batata frita,nao
+33,app,11:43:28,11:58:37,Suco + Batata frita,nao
+34,app,11:44:35,11:54:05,Misto quente,nao
+35,balcao,11:46:13,12:03:19,X-burger + Batata frita + Refrigerante,nao
+36,app,11:46:13,12:10:48,X-salada + Misto quente + Refrigerante,nao
+37,app,11:46:54,12:11:44,X-salada,sim
+38,app,11:47:37,12:19:18,Suco,nao
+39,balcao,11:48:14,12:02:26,Batata frita,nao
+40,balcao,11:49:46,12:05:44,Suco + Refrigerante,nao
+41,balcao,11:50:40,12:14:16,Batata frita + Refrigerante + X-salada,nao
+42,app,11:50:58,12:20:11,Batata frita + Suco,sim
+43,app,11:52:02,12:08:20,X-salada,nao
+44,balcao,11:53:47,12:15:22,Refrigerante + X-salada + X-burger,sim
+45,balcao,11:54:10,12:25:56,Refrigerante + Misto quente,nao
+46,balcao,11:54:19,12:24:26,Suco,nao
+47,app,11:55:16,12:11:24,X-salada,nao
+48,app,11:55:18,12:18:17,Misto quente + Batata frita,nao
+49,app,11:55:19,12:09:52,X-salada + Misto quente,nao
+50,balcao,11:55:47,12:21:05,X-bacon + X-salada + Suco,nao
+51,balcao,11:56:07,12:19:10,X-bacon + Refrigerante,nao
+52,balcao,11:56:28,12:17:41,X-burger + Refrigerante,nao
+53,balcao,11:56:42,12:16:01,X-burger + Batata frita + Suco,nao
+54,app,11:58:12,12:15:03,Misto quente + Refrigerante + Batata frita,nao
+55,balcao,11:58:17,12:25:29,X-burger,nao
+56,app,12:00:17,12:30:35,Batata frita + X-burger + Misto quente,nao
+57,app,12:00:34,12:18:32,X-salada,nao
+58,balcao,12:00:51,12:17:33,X-bacon + Refrigerante + Batata frita,nao
+59,balcao,12:02:56,12:17:59,X-salada + Refrigerante + X-burger,sim
+60,app,12:03:48,12:19:21,X-bacon + Misto quente + Suco,nao
+61,balcao,12:04:25,12:29:10,X-bacon + Batata frita + Refrigerante,nao
+62,balcao,12:05:46,12:29:52,X-bacon + Refrigerante + Misto quente,nao
+63,app,12:05:52,12:35:05,X-salada + Batata frita + Refrigerante,nao
+64,app,12:11:13,12:26:59,X-burger + X-salada + Suco,nao
+65,balcao,12:11:56,12:28:30,X-burger + X-bacon,nao
+66,app,12:12:17,12:39:33,Suco + X-salada + X-burger,sim
+67,balcao,12:12:52,12:33:45,Suco,nao
+68,balcao,12:13:42,12:35:00,Misto quente + Suco + X-salada,sim
+69,balcao,12:15:13,12:40:02,X-salada,nao
+70,app,12:15:21,12:35:32,Refrigerante,nao
+71,app,12:15:51,12:47:16,Refrigerante + Suco + X-burger,nao
+72,app,12:15:57,12:45:13,Refrigerante + X-salada,nao
+73,balcao,12:16:00,12:44:26,X-salada,nao
+74,app,12:16:23,12:30:49,Suco,nao
+75,balcao,12:17:09,12:43:21,Suco + Misto quente,nao
+76,app,12:17:21,12:48:23,Misto quente,nao
+77,balcao,12:17:36,12:49:06,X-bacon + Suco,sim
+78,balcao,12:19:32,12:39:31,X-salada + X-bacon + Batata frita,sim
+79,balcao,12:20:04,12:34:54,X-burger + Batata frita + X-salada,nao
+80,balcao,12:21:50,12:48:25,Misto quente + X-salada + Refrigerante,nao
+81,balcao,12:23:23,12:50:41,X-burger,nao
+82,balcao,12:29:00,12:56:54,X-burger,nao
+83,app,12:29:53,12:53:37,Batata frita + X-burger,nao
+84,app,12:29:55,12:50:42,X-burger + Misto quente + Refrigerante,nao
+85,app,12:31:35,13:01:00,X-salada + Refrigerante + Batata frita,nao
+86,balcao,12:31:40,13:01:38,Batata frita + X-bacon + Misto quente,nao
+87,app,12:34:08,12:54:14,Batata frita + X-bacon,nao
+88,app,12:34:10,13:03:34,Misto quente + Refrigerante,nao
+89,balcao,12:34:23,12:56:29,Misto quente,nao
+90,app,12:34:31,13:06:23,Batata frita,nao
+91,balcao,12:34:39,13:02:55,Batata frita,nao
+92,balcao,12:35:14,13:06:27,Misto quente + X-bacon + X-burger,nao
+93,app,12:36:01,12:53:56,X-salada,nao
+94,app,12:36:29,13:05:34,X-burger + Batata frita,nao
+95,balcao,12:36:36,12:53:02,X-salada + Batata frita,nao
+96,balcao,12:38:00,13:03:14,X-burger + Refrigerante + Suco,nao
+97,app,12:38:15,12:58:08,Refrigerante + X-salada,nao
+98,app,12:38:26,13:02:04,Batata frita,nao
+99,balcao,12:38:31,13:05:40,Suco + X-salada,nao
+100,balcao,12:38:41,13:07:27,Misto quente,nao
+101,app,12:39:48,12:59:58,Misto quente,nao
+102,balcao,12:41:00,13:00:49,Misto quente + Batata frita + Suco,nao
+103,balcao,12:43:07,13:03:39,X-bacon + Suco + Batata frita,nao
+104,balcao,12:43:07,13:07:22,X-salada + Batata frita,nao
+105,app,12:43:56,13:06:34,Batata frita + Refrigerante + X-bacon,nao
+106,balcao,12:44:43,13:12:53,Suco + Batata frita + Misto quente,sim
+107,app,12:46:33,13:09:26,X-bacon + Misto quente,nao
+108,balcao,12:48:30,13:10:08,Refrigerante + Suco + Batata frita,sim
+109,app,12:49:16,13:06:18,Batata frita + X-salada,nao
+110,app,12:50:01,13:15:44,X-bacon + Batata frita + X-burger,sim
+111,app,12:50:06,13:11:18,Refrigerante,nao
+112,balcao,12:50:12,13:18:12,X-burger + Misto quente,sim
+113,balcao,12:50:51,13:11:52,X-salada,nao
+114,app,12:54:03,13:21:19,X-salada + Misto quente + Suco,nao
+115,app,12:54:34,13:13:04,Refrigerante + X-salada,sim
+116,balcao,12:56:02,13:13:47,X-salada + Batata frita + Suco,nao
+117,balcao,12:56:45,13:11:41,X-salada + Batata frita,nao
+118,balcao,12:56:51,13:12:13,X-salada + X-bacon + Misto quente,nao
+119,app,12:58:46,13:22:56,X-salada,nao
+120,balcao,12:59:40,13:28:08,X-burger + X-salada,nao
+121,app,13:00:10,13:25:22,X-salada,sim
+122,balcao,13:01:58,13:15:58,X-burger + X-salada,nao
+123,balcao,13:02:11,13:11:37,Suco + X-burger + Refrigerante,nao
+124,balcao,13:02:51,13:10:59,X-burger + Suco,nao
+125,app,13:03:12,13:18:47,Suco + X-bacon,nao
+126,app,13:04:16,13:19:18,Suco + Batata frita + Misto quente,nao
+127,app,13:05:07,13:16:16,X-bacon + X-burger + X-salada,sim
+128,balcao,13:05:25,13:17:03,Refrigerante,nao
+129,balcao,13:09:47,13:20:09,Suco,nao
+130,balcao,13:10:19,13:21:28,Batata frita,sim
+131,balcao,13:10:29,13:26:20,X-burger + Refrigerante + Batata frita,nao
+132,app,13:13:23,13:27:36,Suco + X-salada,nao
+133,app,13:14:13,13:23:53,Misto quente + Refrigerante + X-burger,nao
+134,app,13:14:57,13:23:34,Refrigerante,nao
+135,app,13:15:53,13:28:39,X-bacon + Suco,nao
+136,app,13:16:33,13:31:49,X-burger,nao
+137,app,13:17:48,13:28:57,Suco,nao
+138,balcao,13:17:56,13:29:25,Batata frita + X-salada + Refrigerante,nao
+139,app,13:18:03,13:31:02,X-bacon,nao
+140,app,13:18:16,13:29:37,X-salada + Suco + X-burger,nao
+141,app,13:19:36,13:32:21,Misto quente + Batata frita,nao
+142,app,13:19:58,13:28:20,Refrigerante + X-burger,nao
+143,app,13:20:11,13:29:59,Batata frita + Refrigerante + X-salada,nao
+144,app,13:21:53,13:37:44,X-bacon,nao
+145,balcao,13:24:33,13:37:13,Misto quente,sim
+146,balcao,13:26:40,13:37:40,Batata frita + X-bacon,nao
+147,balcao,13:27:10,13:41:41,Suco + X-bacon + Misto quente,nao
+148,app,13:27:32,13:38:40,X-burger + X-bacon,nao
+149,balcao,13:27:33,13:41:30,X-salada + X-burger + Misto quente,nao
+150,app,13:27:39,13:37:46,X-burger,nao
+151,balcao,13:28:04,13:38:13,X-bacon,nao
+152,app,13:28:41,13:40:03,X-bacon + Misto quente + Suco,nao
+153,app,13:29:01,13:41:41,X-salada,sim
+154,app,13:31:07,13:40:11,Refrigerante + Misto quente,sim
+155,balcao,13:31:52,13:47:13,Misto quente,nao
+156,balcao,13:32:25,13:42:04,Misto quente + X-burger,nao
+157,app,13:35:50,13:51:45,Refrigerante,nao
+158,balcao,13:36:12,13:51:18,X-burger + X-bacon + Misto quente,nao
+159,balcao,13:40:51,13:50:09,Refrigerante + X-bacon,nao
+160,balcao,13:42:19,13:53:58,Batata frita + X-salada + X-burger,nao
+161,app,13:43:53,13:52:35,Batata frita,nao
+162,app,13:44:04,13:56:27,X-salada + Misto quente,nao
+163,app,13:44:44,13:57:48,Suco + Refrigerante,nao
+164,balcao,13:52:22,14:07:33,Batata frita + X-salada + Refrigerante,nao
+165,app,13:57:31,14:12:36,Refrigerante + X-burger + Misto quente,nao
+166,balcao,13:58:22,14:10:24,Refrigerante + X-bacon,nao
+167,balcao,13:58:54,14:13:17,Suco + Misto quente,nao
+168,app,14:00:25,14:08:48,Batata frita + Refrigerante,nao
+169,balcao,14:03:02,14:16:27,Refrigerante + Batata frita + X-burger,nao
+170,balcao,14:04:05,14:16:25,Misto quente + X-bacon + X-burger,nao
+171,app,14:05:12,14:15:33,X-bacon,nao
+172,balcao,14:05:15,14:14:14,X-burger + Misto quente,nao
+173,app,14:06:24,14:16:09,Misto quente,nao
+174,balcao,14:06:36,14:22:12,X-burger + X-bacon,nao
+175,app,14:06:38,14:14:52,Batata frita,nao
+176,balcao,14:07:28,14:23:15,Batata frita + Refrigerante + X-burger,nao
+177,app,14:11:25,14:20:47,Refrigerante + Batata frita + Misto quente,nao
+178,app,14:13:05,14:28:54,X-bacon + Suco,nao
+179,balcao,14:13:47,14:27:40,X-bacon + X-burger,nao
+180,app,14:14:35,14:24:27,Suco + X-salada + Batata frita,nao
+181,app,14:16:18,14:30:06,X-bacon + Refrigerante + Batata frita,nao
+182,balcao,14:17:44,14:28:13,Misto quente,nao
+183,balcao,14:22:39,14:30:46,Suco,nao
+184,app,14:24:08,14:37:18,Misto quente + X-bacon,nao
+185,balcao,14:26:03,14:39:11,Misto quente,nao
+186,app,14:28:13,14:39:15,X-salada + Refrigerante,nao
+187,balcao,14:29:47,14:40:10,X-burger + X-bacon + X-salada,nao
+188,app,14:33:31,14:46:08,Batata frita + Refrigerante,nao
+189,app,14:36:32,14:52:22,Suco,nao
+190,balcao,14:38:55,14:54:07,Batata frita + X-bacon + Refrigerante,nao
+191,app,14:40:43,14:50:18,X-burger + Misto quente + Batata frita,nao
+192,balcao,14:41:38,14:50:27,Batata frita + Misto quente + X-bacon,nao
+193,app,14:42:17,14:57:14,Refrigerante + Misto quente + Suco,nao
+194,app,14:47:33,15:02:53,Misto quente,nao
+195,balcao,15:00:33,15:08:41,Misto quente + X-burger + Batata frita,nao
+196,app,15:04:20,15:12:55,X-bacon + X-salada,nao
+197,balcao,15:14:53,15:23:32,X-bacon + X-burger + Suco,nao
+198,balcao,15:19:53,15:30:57,X-bacon + Batata frita,nao
+199,balcao,15:20:45,15:35:26,Suco + X-salada + X-burger,nao
+200,app,15:23:46,15:39:29,Batata frita + X-salada,nao

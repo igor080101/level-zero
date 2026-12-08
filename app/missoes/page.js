@@ -18,7 +18,7 @@ function Catalog() {
       <section className="intro">
         <div>
           <h1>Escolha um problema para resolver</h1>
-          <p>Cada missão é um cliente com uma dor de verdade. Você passa por quatro níveis e sai com o projeto e a história pronta para o recrutador.</p>
+          <p>Cada missão traz um cliente, um kit de dados e um problema de verdade. Você analisa, constrói, se adapta quando o cliente muda de ideia e publica o projeto no LinkedIn.</p>
         </div>
         <div className="how">{LEVELS.map((l, i) => <div key={i}><strong>Nível {i}</strong>{l.t}</div>)}</div>
       </section>
@@ -31,9 +31,9 @@ function Catalog() {
           const n = p ? p.done.filter(Boolean).length : 0;
           return (
             <Link key={m.id} className="card" href={`/missoes/${m.id}`}>
-              <div className="meta"><span className="area">{m.area}</span><span>~{m.h}</span></div>
+              <div className="meta"><span className="area">{m.area}</span><span>{m.h} · kit com {m.kit.length} arquivo{m.kit.length > 1 ? "s" : ""}</span></div>
               <h3>{m.t}</h3>
-              <p>{m.ctx}</p>
+              <p>{m.email.corpo.length > 150 ? m.email.corpo.slice(0, 150).replace(/\s+\S*$/, "") + "…" : m.email.corpo}</p>
               <div className="pips" aria-label={`${n} de 4 níveis`}>
                 {[0, 1, 2, 3].map((i) => <i key={i} className={p?.done[i] ? "on" : ""} />)}
                 <span>{n === 4 ? "Concluída" : n ? "Em andamento" : "Começar"}</span>

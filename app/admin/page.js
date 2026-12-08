@@ -16,18 +16,19 @@ function Dashboard() {
   useEffect(() => {
     Promise.all([
       supabase.from("profiles").select("id,email,name,created_at"),
-      supabase.from("progress").select("user_id,mission_id,done,updated_at"),
+      supabase.from("progress").select("user_id,mission_id,done,fields,updated_at"),
+      supabase.from("showcases").select("user_id,mission_id,slug"),
       supabase.from("feedback").select("user_id,mission_id,rating,comment,updated_at").order("updated_at", { ascending: false }),
-    ]).then(([p, g, f]) => {
-      if (p.error || g.error || f.error) { setErr("Não foi possível carregar os dados."); return; }
-      setData({ users: p.data, prog: g.data, fb: f.data });
+    ]).then(([p, g, sc, f]) => {
+      if (p.error || g.error || f.error || sc.error) { setErr("Não foi possível carregar os dados."); return; }
+      setData({ users: p.data, prog: g.data, fb: f.data, shows: sc.data });
     });
   }, []);
 
   if (err) return <p className="warn">{err}</p>;
   if (!data) return <p className="loading">Carregando métricas…</p>;
 
-  const { users, prog, fb } = data;
+  const { users, prog, fb, shows } = data;
   const started = new Set(prog.map((r) => r.user_id));
   const completedRows = prog.filter((r) => r.done.every(Boolean));
   const completers = new Set(completedRows.map((r) => r.user_id));
@@ -43,19 +44,22 @@ function Dashboard() {
         <div className="kpi"><b>{users.length}</b><span>pessoas cadastradas</span></div>
         <div className="kpi"><b>{started.size}</b><span>começaram uma missão ({pct(started.size, users.length)})</span></div>
         <div className="kpi"><b>{completers.size}</b><span>concluíram os 4 níveis ({pct(completers.size, started.size)} de quem começou)</span></div>
+        <div className="kpi"><b>{shows.length}</b><span>projetos publicados ({prog.filter((r) => r.fields?.sharedAt).length} levados ao LinkedIn)</span></div>
         <div className="kpi"><b>{avg}</b><span>nota média ({rated.length} avaliações)</span></div>
       </div>
 
       <h2>Por missão</h2>
       <div className="scroll" style={{ margin: "12px 0 28px" }}>
         <table>
-          <thead><tr><th>Missão</th><th>Começaram</th><th>Nível 0</th><th>Nível 1</th><th>Nível 2</th><th>Concluíram</th></tr></thead>
+          <thead><tr><th>Missão</th><th>Começaram</th><th>Tentativas por pergunta</th><th>Nível 0</th><th>Nível 1</th><th>Nível 2</th><th>Concluíram</th><th>Publicaram</th></tr></thead>
           <tbody>
             {MISSIONS.map((m) => {
               const rows = prog.filter((r) => r.mission_id === m.id);
               const lv = (i) => rows.filter((r) => r.done[i]).length;
+              const tries = rows.flatMap((r) => Object.values(r.fields?.tries || {}));
+              const tpq = tries.length ? (tries.reduce((a, b) => a + b, 0) / tries.length).toFixed(1) : "–";
               return (
-                <tr key={m.id}><td>{m.t}</td><td className="n">{rows.length}</td><td className="n">{lv(0)}</td><td className="n">{lv(1)}</td><td className="n">{lv(2)}</td><td className="n">{lv(3)}</td></tr>
+                <tr key={m.id}><td>{m.t}</td><td className="n">{rows.length}</td><td className="n">{tpq}</td><td className="n">{lv(0)}</td><td className="n">{lv(1)}</td><td className="n">{lv(2)}</td><td className="n">{lv(3)}</td><td className="n">{shows.filter((x) => x.mission_id === m.id).length}</td></tr>
               );
             })}
           </tbody>

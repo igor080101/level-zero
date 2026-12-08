@@ -1,0 +1,391 @@
+data,prato,quantidade
+2026-08-03,Feijoada,10
+2026-08-03,Frango grelhado,13
+2026-08-03,Strogonoff,10
+2026-08-03,Lasanha,11
+2026-08-03,Salada caesar,8
+2026-08-04,Feijoada,11
+2026-08-04,Frango grelhado,16
+2026-08-04,Strogonoff,10
+2026-08-04,Lasanha,10
+2026-08-04,Salada caesar,9
+2026-08-05,Feijoada,18
+2026-08-05,Frango grelhado,15
+2026-08-05,Strogonoff,11
+2026-08-05,Lasanha,9
+2026-08-05,Salada caesar,8
+2026-08-06,Feijoada,11
+2026-08-06,Frango grelhado,19
+2026-08-06,Strogonoff,14
+2026-08-06,Lasanha,11
+2026-08-06,Salada caesar,8
+2026-08-07,Feijoada,16
+2026-08-07,Frango grelhado,17
+2026-08-07,Strogonoff,13
+2026-08-07,Lasanha,16
+2026-08-07,Salada caesar,11
+2026-08-08,Feijoada,12
+2026-08-08,Frango grelhado,13
+2026-08-08,Strogonoff,12
+2026-08-08,Lasanha,9
+2026-08-08,Salada caesar,7
+2026-08-10,Feijoada,13
+2026-08-10,Frango grelhado,17
+2026-08-10,Strogonoff,12
+2026-08-10,Lasanha,11
+2026-08-10,Salada caesar,7
+2026-08-11,Feijoada,11
+2026-08-11,Frango grelhado,12
+2026-08-11,Strogonoff,10
+2026-08-11,Lasanha,8
+2026-08-11,Salada caesar,7
+2026-08-12,Feijoada,23
+2026-08-12,Frango grelhado,15
+2026-08-12,Strogonoff,11
+2026-08-12,Lasanha,10
+2026-08-12,Salada caesar,10
+2026-08-13,Feijoada,14
+2026-08-13,Frango grelhado,14
+2026-08-13,Strogonoff,14
+2026-08-13,Lasanha,10
+2026-08-13,Salada caesar,8
+2026-08-14,Feijoada,18
+2026-08-14,Frango grelhado,20
+2026-08-14,Strogonoff,16
+2026-08-14,Lasanha,16
+2026-08-14,Salada caesar,12
+2026-08-15,Feijoada,8
+2026-08-15,Frango grelhado,11
+2026-08-15,Strogonoff,8
+2026-08-15,Lasanha,7
+2026-08-15,Salada caesar,7
+2026-08-17,Feijoada,12
+2026-08-17,Frango grelhado,16
+2026-08-17,Strogonoff,11
+2026-08-17,Lasanha,12
+2026-08-17,Salada caesar,8
+2026-08-18,Feijoada,11
+2026-08-18,Frango grelhado,15
+2026-08-18,Strogonoff,10
+2026-08-18,Lasanha,10
+2026-08-18,Salada caesar,9
+2026-08-19,Feijoada,20
+2026-08-19,Frango grelhado,18
+2026-08-19,Strogonoff,12
+2026-08-19,Lasanha,9
+2026-08-19,Salada caesar,7
+2026-08-20,Feijoada,13
+2026-08-20,Frango grelhado,17
+2026-08-20,Strogonoff,11
+2026-08-20,Lasanha,8
+2026-08-20,Salada caesar,8
+2026-08-21,Feijoada,17
+2026-08-21,Frango grelhado,23
+2026-08-21,Strogonoff,17
+2026-08-21,Lasanha,11
+2026-08-21,Salada caesar,12
+2026-08-22,Feijoada,11
+2026-08-22,Frango grelhado,12
+2026-08-22,Strogonoff,10
+2026-08-22,Lasanha,7
+2026-08-22,Salada caesar,7
+2026-08-24,Feijoada,14
+2026-08-24,Frango grelhado,16
+2026-08-24,Strogonoff,10
+2026-08-24,Lasanha,10
+2026-08-24,Salada caesar,7
+2026-08-25,Feijoada,16
+2026-08-25,Frango grelhado,15
+2026-08-25,Strogonoff,13
+2026-08-25,Lasanha,12
+2026-08-25,Salada caesar,7
+2026-08-26,Feijoada,25
+2026-08-26,Frango grelhado,18
+2026-08-26,Strogonoff,13
+2026-08-26,Lasanha,9
+2026-08-26,Salada caesar,8
+2026-08-27,Feijoada,14
+2026-08-27,Frango grelhado,17
+2026-08-27,Strogonoff,13
+2026-08-27,Lasanha,9
+2026-08-27,Salada caesar,6
+2026-08-28,Feijoada,19
+2026-08-28,Frango grelhado,16
+2026-08-28,Strogonoff,15
+2026-08-28,Lasanha,11
+2026-08-28,Salada caesar,12
+2026-08-29,Feijoada,9
+2026-08-29,Frango grelhado,13
+2026-08-29,Strogonoff,10
+2026-08-29,Lasanha,8
+2026-08-29,Salada caesar,8
+2026-08-31,Feijoada,11
+2026-08-31,Frango grelhado,14
+2026-08-31,Strogonoff,12
+2026-08-31,Lasanha,9
+2026-08-31,Salada caesar,7
+2026-09-01,Feijoada,15
+2026-09-01,Frango grelhado,16
+2026-09-01,Strogonoff,13
+2026-09-01,Lasanha,10
+2026-09-01,Salada caesar,8
+2026-09-02,Feijoada,23
+2026-09-02,Frango grelhado,13
+2026-09-02,Strogonoff,10
+2026-09-02,Lasanha,9
+2026-09-02,Salada caesar,9
+2026-09-03,Feijoada,15
+2026-09-03,Frango grelhado,17
+2026-09-03,Strogonoff,10
+2026-09-03,Lasanha,9
+2026-09-03,Salada caesar,9
+2026-09-04,Feijoada,12
+2026-09-04,Frango grelhado,20
+2026-09-04,Strogonoff,13
+2026-09-04,Lasanha,12
+2026-09-04,Salada caesar,10
+2026-09-05,Feijoada,10
+2026-09-05,Frango grelhado,11
+2026-09-05,Strogonoff,10
+2026-09-05,Lasanha,9
+2026-09-05,Salada caesar,7
+2026-09-07,Feijoada,13
+2026-09-07,Frango grelhado,18
+2026-09-07,Strogonoff,10
+2026-09-07,Lasanha,10
+2026-09-07,Salada caesar,7
+2026-09-08,Feijoada,12
+2026-09-08,Frango grelhado,14
+2026-09-08,Strogonoff,12
+2026-09-08,Lasanha,11
+2026-09-08,Salada caesar,8
+2026-09-09,Feijoada,25
+2026-09-09,Frango grelhado,14
+2026-09-09,Strogonoff,13
+2026-09-09,Lasanha,10
+2026-09-09,Salada caesar,6
+2026-09-10,Feijoada,17
+2026-09-10,Frango grelhado,21
+2026-09-10,Strogonoff,16
+2026-09-10,Lasanha,14
+2026-09-10,Salada caesar,8
+2026-09-11,Feijoada,13
+2026-09-11,Frango grelhado,17
+2026-09-11,Strogonoff,11
+2026-09-11,Lasanha,12
+2026-09-11,Salada caesar,12
+2026-09-12,Feijoada,11
+2026-09-12,Frango grelhado,11
+2026-09-12,Strogonoff,9
+2026-09-12,Lasanha,10
+2026-09-12,Salada caesar,8
+2026-09-14,Feijoada,13
+2026-09-14,Frango grelhado,12
+2026-09-14,Strogonoff,10
+2026-09-14,Lasanha,12
+2026-09-14,Salada caesar,8
+2026-09-15,Feijoada,14
+2026-09-15,Frango grelhado,12
+2026-09-15,Strogonoff,12
+2026-09-15,Lasanha,10
+2026-09-15,Salada caesar,9
+2026-09-16,Feijoada,25
+2026-09-16,Frango grelhado,12
+2026-09-16,Strogonoff,10
+2026-09-16,Lasanha,10
+2026-09-16,Salada caesar,8
+2026-09-17,Feijoada,11
+2026-09-17,Frango grelhado,17
+2026-09-17,Strogonoff,10
+2026-09-17,Lasanha,11
+2026-09-17,Salada caesar,9
+2026-09-18,Feijoada,15
+2026-09-18,Frango grelhado,18
+2026-09-18,Strogonoff,16
+2026-09-18,Lasanha,11
+2026-09-18,Salada caesar,10
+2026-09-19,Feijoada,9
+2026-09-19,Frango grelhado,13
+2026-09-19,Strogonoff,8
+2026-09-19,Lasanha,8
+2026-09-19,Salada caesar,7
+2026-09-21,Feijoada,11
+2026-09-21,Frango grelhado,16
+2026-09-21,Strogonoff,12
+2026-09-21,Lasanha,7
+2026-09-21,Salada caesar,6
+2026-09-22,Feijoada,14
+2026-09-22,Frango grelhado,16
+2026-09-22,Strogonoff,13
+2026-09-22,Lasanha,9
+2026-09-22,Salada caesar,7
+2026-09-23,Feijoada,27
+2026-09-23,Frango grelhado,17
+2026-09-23,Strogonoff,15
+2026-09-23,Lasanha,12
+2026-09-23,Salada caesar,7
+2026-09-24,Feijoada,13
+2026-09-24,Frango grelhado,18
+2026-09-24,Strogonoff,15
+2026-09-24,Lasanha,10
+2026-09-24,Salada caesar,8
+2026-09-25,Feijoada,14
+2026-09-25,Frango grelhado,15
+2026-09-25,Strogonoff,13
+2026-09-25,Lasanha,13
+2026-09-25,Salada caesar,8
+2026-09-26,Feijoada,10
+2026-09-26,Frango grelhado,13
+2026-09-26,Strogonoff,11
+2026-09-26,Lasanha,10
+2026-09-26,Salada caesar,6
+2026-09-28,Feijoada,11
+2026-09-28,Frango grelhado,11
+2026-09-28,Strogonoff,12
+2026-09-28,Lasanha,10
+2026-09-28,Salada caesar,7
+2026-09-29,Feijoada,13
+2026-09-29,Frango grelhado,15
+2026-09-29,Strogonoff,10
+2026-09-29,Lasanha,9
+2026-09-29,Salada caesar,10
+2026-09-30,Feijoada,25
+2026-09-30,Frango grelhado,19
+2026-09-30,Strogonoff,13
+2026-09-30,Lasanha,10
+2026-09-30,Salada caesar,8
+2026-10-01,Feijoada,15
+2026-10-01,Frango grelhado,17
+2026-10-01,Strogonoff,14
+2026-10-01,Lasanha,12
+2026-10-01,Salada caesar,7
+2026-10-02,Feijoada,12
+2026-10-02,Frango grelhado,19
+2026-10-02,Strogonoff,15
+2026-10-02,Lasanha,11
+2026-10-02,Salada caesar,10
+2026-10-03,Feijoada,11
+2026-10-03,Frango grelhado,13
+2026-10-03,Strogonoff,10
+2026-10-03,Lasanha,9
+2026-10-03,Salada caesar,7
+2026-10-05,Feijoada,12
+2026-10-05,Frango grelhado,12
+2026-10-05,Strogonoff,11
+2026-10-05,Lasanha,10
+2026-10-05,Salada caesar,8
+2026-10-06,Feijoada,12
+2026-10-06,Frango grelhado,18
+2026-10-06,Strogonoff,10
+2026-10-06,Lasanha,13
+2026-10-06,Salada caesar,10
+2026-10-07,Feijoada,25
+2026-10-07,Frango grelhado,14
+2026-10-07,Strogonoff,10
+2026-10-07,Lasanha,11
+2026-10-07,Salada caesar,7
+2026-10-08,Feijoada,11
+2026-10-08,Frango grelhado,14
+2026-10-08,Strogonoff,13
+2026-10-08,Lasanha,12
+2026-10-08,Salada caesar,7
+2026-10-09,Feijoada,15
+2026-10-09,Frango grelhado,22
+2026-10-09,Strogonoff,14
+2026-10-09,Lasanha,15
+2026-10-09,Salada caesar,8
+2026-10-10,Feijoada,10
+2026-10-10,Frango grelhado,16
+2026-10-10,Strogonoff,9
+2026-10-10,Lasanha,8
+2026-10-10,Salada caesar,7
+2026-10-12,Feijoada,12
+2026-10-12,Frango grelhado,15
+2026-10-12,Strogonoff,11
+2026-10-12,Lasanha,10
+2026-10-12,Salada caesar,8
+2026-10-13,Feijoada,13
+2026-10-13,Frango grelhado,11
+2026-10-13,Strogonoff,13
+2026-10-13,Lasanha,10
+2026-10-13,Salada caesar,8
+2026-10-14,Feijoada,27
+2026-10-14,Frango grelhado,15
+2026-10-14,Strogonoff,10
+2026-10-14,Lasanha,12
+2026-10-14,Salada caesar,8
+2026-10-15,Feijoada,15
+2026-10-15,Frango grelhado,17
+2026-10-15,Strogonoff,11
+2026-10-15,Lasanha,10
+2026-10-15,Salada caesar,8
+2026-10-16,Feijoada,14
+2026-10-16,Frango grelhado,15
+2026-10-16,Strogonoff,13
+2026-10-16,Lasanha,14
+2026-10-16,Salada caesar,10
+2026-10-17,Feijoada,12
+2026-10-17,Frango grelhado,12
+2026-10-17,Strogonoff,10
+2026-10-17,Lasanha,7
+2026-10-17,Salada caesar,7
+2026-10-19,Feijoada,12
+2026-10-19,Frango grelhado,15
+2026-10-19,Strogonoff,11
+2026-10-19,Lasanha,9
+2026-10-19,Salada caesar,7
+2026-10-20,Feijoada,15
+2026-10-20,Frango grelhado,17
+2026-10-20,Strogonoff,10
+2026-10-20,Lasanha,9
+2026-10-20,Salada caesar,8
+2026-10-21,Feijoada,23
+2026-10-21,Frango grelhado,18
+2026-10-21,Strogonoff,13
+2026-10-21,Lasanha,12
+2026-10-21,Salada caesar,8
+2026-10-22,Feijoada,10
+2026-10-22,Frango grelhado,14
+2026-10-22,Strogonoff,11
+2026-10-22,Lasanha,12
+2026-10-22,Salada caesar,7
+2026-10-23,Feijoada,16
+2026-10-23,Frango grelhado,16
+2026-10-23,Strogonoff,15
+2026-10-23,Lasanha,12
+2026-10-23,Salada caesar,9
+2026-10-24,Feijoada,9
+2026-10-24,Frango grelhado,14
+2026-10-24,Strogonoff,11
+2026-10-24,Lasanha,7
+2026-10-24,Salada caesar,7
+2026-10-26,Feijoada,13
+2026-10-26,Frango grelhado,13
+2026-10-26,Strogonoff,8
+2026-10-26,Lasanha,8
+2026-10-26,Salada caesar,8
+2026-10-27,Feijoada,14
+2026-10-27,Frango grelhado,16
+2026-10-27,Strogonoff,14
+2026-10-27,Lasanha,11
+2026-10-27,Salada caesar,9
+2026-10-28,Feijoada,27
+2026-10-28,Frango grelhado,18
+2026-10-28,Strogonoff,13
+2026-10-28,Lasanha,13
+2026-10-28,Salada caesar,9
+2026-10-29,Feijoada,16
+2026-10-29,Frango grelhado,17
+2026-10-29,Strogonoff,12
+2026-10-29,Lasanha,11
+2026-10-29,Salada caesar,10
+2026-10-30,Feijoada,16
+2026-10-30,Frango grelhado,20
+2026-10-30,Strogonoff,13
+2026-10-30,Lasanha,11
+2026-10-30,Salada caesar,9
+2026-10-31,Feijoada,9
+2026-10-31,Frango grelhado,12
+2026-10-31,Strogonoff,8
+2026-10-31,Lasanha,7
+2026-10-31,Salada caesar,7
