@@ -1,70 +1,154 @@
-# Level Zero
+<div align="center">
 
-Plataforma de missões para quem está começando em tecnologia: a pessoa escolhe um problema real de negócio, passa por quatro níveis (entender o problema, construir a solução, medir o impacto e contar a história) e sai com o projeto contado para README, LinkedIn e entrevista.
+# levelzero
 
-**Stack:** Next.js (App Router) + Supabase (login e banco Postgres) + Vercel (hospedagem).
+**Projetos de portfólio que resolvem problemas reais, com a história pronta para a entrevista.**
 
-## O que já existe
+[Acessar o app](https://level-zero-eight.vercel.app) · [Como funciona](#como-funciona) · [Rodar localmente](#rodar-localmente) · [Arquitetura](#arquitetura)
 
-- Login com Google ou link mágico por e-mail.
-- Catálogo de missões com filtro por área e progresso por missão.
-- Área da missão com briefing, validação de cada nível, dicas de entrevistador e XP.
-- Gerador de história em três formatos (README, LinkedIn e STAR).
-- Progresso salvo no banco: a pessoa continua de qualquer dispositivo.
-- Nota e comentário por missão.
-- Página `/admin` com as métricas de validação: cadastros, quem começou, quem concluiu, funil por nível e comentários.
+![Next.js](https://img.shields.io/badge/Next.js-16-16141A?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-16141A?logo=react&logoColor=61DAFB)
+![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Postgres-16141A?logo=supabase&logoColor=3ECF8E)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-16141A?logo=vercel&logoColor=white)
 
-## Colocar no ar (cerca de 15 minutos)
+</div>
 
-### 1. Banco de dados (Supabase)
-1. No painel do Supabase, abra **SQL Editor > New query**.
-2. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**.
+---
 
-Isso cria as tabelas `profiles`, `progress` e `feedback` com as políticas de segurança (RLS): cada pessoa só vê e altera os próprios dados, e só quem é admin lê tudo.
+## Por que o Level Zero existe
 
-### 2. Login
-1. **Authentication > Providers > Email**: deixe ativado (é o link mágico).
-2. **Authentication > Providers > Google**: ative e cole o Client ID e o Client Secret criados no Google Cloud Console (OAuth consent screen + Credentials > OAuth client ID, tipo "Web application"). Em "Authorized redirect URIs" do Google, use a URL que o próprio Supabase mostra nessa tela (termina em `/auth/v1/callback`).
-3. **Authentication > URL Configuration**:
-   - **Site URL**: a URL do site na Vercel (ex.: `https://level-zero.vercel.app`).
-   - **Redirect URLs**: adicione `https://SEU-DOMINIO/missoes` e `http://localhost:3000/missoes`.
+Quem está começando em tecnologia costuma ter projetos de tutorial no portfólio: uma Pokédex, uma lista de tarefas, um clone de streaming. Eles mostram que a pessoa sabe usar uma ferramenta, mas não respondem ao que o recrutador quer saber: **que problema você resolveu, para quem e o que mudou**.
 
-Se quiser subir rápido, pode pular o Google e usar só o e-mail no começo.
+O Level Zero transforma o projeto de portfólio numa **missão**. Cada missão traz um cliente com uma dor de negócio, dados e restrições. A pessoa avança por quatro níveis e termina com o projeto e a narrativa prontos para o README, o LinkedIn e a entrevista.
 
-### 3. Hospedagem (Vercel)
-1. Em vercel.com, **Add New > Project** e importe o repositório `level-zero`.
-2. Em **Environment Variables**, adicione:
-   - `NEXT_PUBLIC_SUPABASE_URL` = a URL do projeto (Supabase > Project Settings > API)
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = a chave `anon` `public` da mesma tela
-3. Clique em **Deploy**. A cada push na branch `main`, o site é atualizado sozinho.
+## Como funciona
 
-A chave `anon` é pública por design: quem protege os dados são as políticas de RLS. **Nunca** coloque a `service_role` key no site nem no repositório.
+| Nível | Etapa | O que a pessoa entrega |
+|:---:|---|---|
+| **0** | Entender o problema | O problema em uma frase, sem citar tecnologia, e quem sofre com ele |
+| **1** | Construir a solução | O escopo mínimo, os critérios de aceite atendidos e a stack usada |
+| **2** | Medir o impacto | Uma métrica de sucesso, com o antes e o depois |
+| **3** | Contar a história | O texto gerado para README, LinkedIn e entrevista no formato STAR |
 
-### 4. Virar admin
-Entre no site uma vez com o seu e-mail. Depois, no SQL Editor do Supabase, rode:
+Cada nível tem validações e dicas de entrevistador. Por exemplo: se a frase do problema cita uma tecnologia, o app avisa que ela descreve a solução, não o problema. Cada nível concluído vale XP.
 
-```sql
-update public.profiles set is_admin = true where email = 'seu-email@exemplo.com';
+## Funcionalidades
+
+- **Login** com Google ou link mágico por e-mail (Supabase Auth)
+- **Catálogo de missões** com filtro por área: Dados, Front-end, Back-end e Produto
+- **Área da missão** com briefing do cliente, trilha de níveis e salvamento automático
+- **Gerador de histórias** em três formatos, com botão de copiar
+- **Perguntas prováveis de entrevista** para cada missão
+- **Portfólio** com as missões concluídas
+- **Avaliação** com nota e comentário por missão
+- **Painel de administração** com métricas de validação: cadastros, ativação, conclusão, funil por nível e comentários
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  U[Navegador] -->|Next.js na Vercel| A[App React]
+  A -->|supabase-js + publishable key| S[(Supabase)]
+  S --> AU[Auth: Google e e-mail]
+  S --> DB[(Postgres com RLS)]
 ```
 
-Recarregue o site: o link **Admin** aparece no menu.
+O app é um front-end Next.js (App Router) que conversa direto com o Supabase pelo `supabase-js`. Não há servidor próprio: a segurança fica no banco, com **Row Level Security**.
 
-## Rodar no seu computador
+### Modelo de dados
+
+| Tabela | Conteúdo | Quem acessa |
+|---|---|---|
+| `profiles` | Um perfil por usuário, criado por gatilho no cadastro, com a flag `is_admin` | A própria pessoa; admins leem todos |
+| `progress` | Progresso por missão: níveis concluídos, respostas e nível atual | A própria pessoa; admins leem todos |
+| `feedback` | Nota de 1 a 5 e comentário por missão | A própria pessoa; admins leem todos |
+
+### Segurança
+
+- Todas as tabelas têm **RLS** ativado: cada pessoa só lê e altera as próprias linhas.
+- A flag `is_admin` não pode ser alterada pelo app: o papel `authenticated` só pode editar a coluna `name` de `profiles`.
+- O acesso à Data API é liberado com `GRANT` explícito, só para o papel `authenticated`, conforme o modelo atual do Supabase.
+- O front-end usa apenas a **publishable key**. A secret key nunca entra no código nem nas variáveis da Vercel.
+
+## Rodar localmente
+
+**Pré-requisitos:** Node.js 20 ou superior e um projeto no Supabase.
 
 ```bash
-cp .env.example .env.local   # e preencha a anon key
+git clone https://github.com/igor080101/level-zero.git
+cd level-zero
+cp .env.example .env.local
 npm install
-npm run dev                  # http://localhost:3000
+npm run dev
 ```
 
-## Estrutura
+O app abre em `http://localhost:3000`.
+
+### Variáveis de ambiente
+
+| Variável | Onde encontrar |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase > botão **Connect**, ou Project Settings > Data API > Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase > Project Settings > API Keys > **Publishable key** (`sb_publishable_...`) |
+
+A variável mantém o nome `ANON_KEY` por compatibilidade, mas deve receber a publishable key, que substitui a antiga anon key com os mesmos privilégios.
+
+## Configurar um ambiente novo
+
+1. **Banco:** rode `supabase/schema.sql` no SQL Editor do Supabase. O script pode ser executado mais de uma vez sem duplicar nada.
+2. **Login:** em Authentication > Sign In / Providers, ative Email e, se quiser, Google. Para o Google, crie um OAuth client do tipo *Web application* no Google Cloud com o redirect `https://<projeto>.supabase.co/auth/v1/callback`.
+3. **URLs:** em Authentication > URL Configuration, defina a *Site URL* do deploy e adicione `<site>/missoes` às *Redirect URLs*.
+4. **Deploy:** importe o repositório na Vercel e configure as duas variáveis de ambiente em **Production** e **Preview**. Variáveis `NEXT_PUBLIC_` entram no build: depois de alterá-las, faça um novo deploy.
+5. **Admin:** entre no app uma vez e rode:
+   ```sql
+   update public.profiles set is_admin = true where email = 'seu-email@exemplo.com';
+   ```
+
+## Estrutura do projeto
 
 ```
-app/                 páginas (landing, entrar, missoes, missoes/[id], portfolio, admin)
-components/          provider de sessão e progresso, cabeçalho, logo, proteção de rotas
-lib/missions.js      missões, validação de cada nível e gerador de histórias
-lib/supabase.js      cliente do Supabase
-supabase/schema.sql  tabelas, gatilho de perfil e políticas de segurança
+app/
+  page.js              landing
+  entrar/              login com Google e link mágico
+  missoes/             catálogo
+  missoes/[id]/        área da missão com os quatro níveis
+  portfolio/           missões concluídas
+  admin/               métricas de validação
+components/
+  AppProvider.js       sessão, perfil, progresso e salvamento automático
+  Guard.js             proteção de rotas e da área de admin
+  Header.js, Logo.js   navegação e identidade visual
+lib/
+  missions.js          missões, validação dos níveis e gerador de histórias
+  supabase.js          cliente do Supabase
+supabase/
+  schema.sql           tabelas, gatilho, políticas de RLS e grants
 ```
 
-Para criar uma missão nova, adicione um objeto em `MISSIONS` dentro de `lib/missions.js`.
+## Criar uma missão
+
+As missões ficam em `lib/missions.js`. Cada uma é um objeto com:
+
+| Campo | Descrição |
+|---|---|
+| `id`, `area`, `t`, `h` | Identificador, área, título e tempo estimado |
+| `cli`, `ctx`, `dor`, `dados`, `rest` | O briefing: cliente, contexto, dor, dados disponíveis e restrições |
+| `feats` | Funcionalidades candidatas ao MVP, das essenciais às que são escopo demais |
+| `crit` | Critérios de aceite |
+| `mets` | Métricas de impacto que a pessoa pode escolher |
+| `qs` | Perguntas prováveis de entrevista |
+
+As missões atuais usam clientes e dados fictícios, criados para o exercício.
+
+## Próximos passos
+
+- [ ] Ampliar o catálogo de missões nas quatro áreas
+- [ ] Revisão do portfólio por mentores e simulação de entrevista
+- [ ] Missões patrocinadas por empresas com problemas reais
+- [ ] Versão em espanhol
+
+---
+
+<div align="center">
+Feito por <a href="https://github.com/igor080101">Igor</a> · Level Zero
+</div>
