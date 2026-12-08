@@ -16,7 +16,7 @@ const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[
 const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
 
 function Page() {
-  const { session, profile, reloadProfile, progress, xp } = useApp();
+  const { session, profile, profileState, reloadProfile, progress, xp } = useApp();
   const [form, setForm] = useState(null);
   const [shows, setShows] = useState([]);
   const [msg, setMsg] = useState("");
@@ -25,23 +25,33 @@ function Page() {
   const [copied, setCopied] = useState("");
 
   useEffect(() => {
-    if (!profile || form) return;
+    if (form || profileState === "loading" || profileState === "error") return;
+    // Perfil sem linha no banco ("missing") ou banco desatualizado: começa com o que houver.
     setForm({
-      name: profile.name || "",
-      handle: profile.handle || slugify(profile.name || session.user.email.split("@")[0]),
-      headline: profile.headline || "",
-      seeking: profile.seeking || "",
-      contact_url: profile.contact_url || "",
-      featured: profile.featured || [],
-      is_public: Boolean(profile.is_public),
+      name: profile?.name || "",
+      handle: profile?.handle || slugify(profile?.name || session.user.email.split("@")[0]),
+      headline: profile?.headline || "",
+      seeking: profile?.seeking || "",
+      contact_url: profile?.contact_url || "",
+      featured: profile?.featured || [],
+      is_public: Boolean(profile?.is_public),
     });
-  }, [profile, form, session]);
+  }, [profile, profileState, form, session]);
 
   useEffect(() => {
     supabase.from("showcases").select("mission_id,slug").eq("user_id", session.user.id).then(({ data }) => setShows(data || []));
   }, [session]);
 
+  if (profileState === "error") {
+    return (
+      <div className="empty">
+        <p>Não foi possível carregar seu perfil agora.</p>
+        <button className="btn gold" type="button" onClick={reloadProfile}>Tentar de novo</button>
+      </div>
+    );
+  }
   if (!form) return <p className="loading">Carregando…</p>;
+  const outdated = profileState === "outdated";
 
   const set = (k, v) => { setForm((f) => ({ ...f, [k]: v })); setMsg(""); setErr(""); };
   const save = async (next = form, okMsg) => {
@@ -50,10 +60,13 @@ function Page() {
     if (!/^[a-z0-9-]{3,30}$/.test(next.handle)) { setErr("O endereço precisa ter de 3 a 30 caracteres: letras minúsculas, números e hífen."); return false; }
     if (next.contact_url && !/^https:\/\/\S+$/.test(next.contact_url)) { setErr("O link de contato precisa começar com https://"); return false; }
     setBusy(true);
-    const { error } = await supabase.from("profiles").update({
+    if (outdated) { setErr("O perfil público ainda não está disponível. Tente de novo em alguns minutos."); return false; }
+    // upsert: cria a linha do perfil se ela ainda não existir (contas criadas antes do gatilho).
+    const { error } = await supabase.from("profiles").upsert({
+      id: session.user.id, email: session.user.email,
       name: next.name.trim(), handle: next.handle, headline: next.headline.trim() || null, seeking: next.seeking.trim() || null,
       contact_url: next.contact_url.trim() || null, featured: next.featured, is_public: next.is_public,
-    }).eq("id", session.user.id);
+    }, { onConflict: "id" });
     setBusy(false);
     if (error) {
       setErr(error.code === "23505" ? "Esse endereço já está em uso. Escolha outro." : "Não foi possível salvar agora. Tente de novo.");
@@ -81,8 +94,8 @@ function Page() {
   };
 
   const host = typeof window !== "undefined" ? window.location.host : "";
-  const publicUrl = typeof window !== "undefined" ? `${window.location.origin}/u/${profile.handle || form.handle}` : "";
-  const isLive = profile.is_public && profile.handle;
+  const publicUrl = typeof window !== "undefined" ? `${window.location.origin}/u/${profile?.handle || form.handle}` : "";
+  const isLive = Boolean(profile?.is_public && profile?.handle);
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(publicUrl); setCopied("Link copiado."); } catch { setCopied("Selecione o link e copie."); }
   };
@@ -97,21 +110,26 @@ function Page() {
         <div className="avatar" aria-hidden="true">{initials(form.name || session.user.email)}</div>
         <div className="ml-id">
           <div className="row"><span className="lvl">Nível {level}</span><span className="saved">{xp.toLocaleString("pt-BR")} XP · {completed.length} {completed.length === 1 ? "missão concluída" : "missões concluídas"}</span></div>
-          <h1>{profile.name || "Meu Level"}</h1>
-          {profile.headline && <p className="saved">{profile.headline}</p>}
+          <h1>{profile?.name || "Meu Level"}</h1>
+          {profile?.headline && <p className="saved">{profile.headline}</p>}
         </div>
         <div className={`ml-status ${isLive ? "on" : ""}`}>
           <b>{isLive ? "Público" : "Privado"}</b>
-          <span>{isLive ? `${host}/u/${profile.handle}` : "Só você vê. Deixe público para mandar a recrutadores."}</span>
+          <span>{isLive ? `${host}/u/${profile?.handle}` : "Só você vê. Deixe público para mandar a recrutadores."}</span>
           <div className="actions">
             <button className={`btn sm ${isLive ? "line" : "gold"}`} type="button" onClick={togglePublic} disabled={busy}>{isLive ? "Deixar privado" : "Deixar público"}</button>
-            {isLive && <a className="btn sm" href={`/u/${profile.handle}`} target="_blank" rel="noopener">Ver como recrutador</a>}
+            {isLive && <a className="btn sm" href={`/u/${profile?.handle}`} target="_blank" rel="noopener">Ver como recrutador</a>}
             {isLive && <button className="btn sm line" type="button" onClick={copyLink}>Copiar link</button>}
           </div>
           <span className="copied-dark" aria-live="polite">{copied}</span>
         </div>
       </section>
 
+      {outdated && (
+        <p className="tip">{profile?.is_admin
+          ? <><b>O banco está desatualizado.</b> Rode de novo o arquivo supabase/schema.sql no SQL Editor do Supabase para liberar o perfil público.</>
+          : "O perfil público está sendo atualizado. Seus projetos aparecem normalmente."}</p>
+      )}
       <p className="warn" role="alert">{err}</p>
       {msg && <p className="ok" role="status" style={{ marginTop: -18 }}>{msg}</p>}
 

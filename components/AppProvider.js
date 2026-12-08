@@ -6,11 +6,26 @@ const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 
 const PROFILE_COLS = "id,email,name,is_admin,handle,is_public,headline,seeking,contact_url,featured";
+const BASE_COLS = "id,email,name,is_admin";
+
+// Carrega o perfil e diz em que estado ele está:
+// ok, missing (a linha não existe), outdated (o banco não tem as colunas novas) ou error.
+async function fetchProfile(uid) {
+  const full = await supabase.from("profiles").select(PROFILE_COLS).eq("id", uid).maybeSingle();
+  if (!full.error) return { data: full.data, state: full.data ? "ok" : "missing" };
+  console.error("Level Zero: erro ao carregar perfil", full.error);
+  if (full.error.code === "42703" || /column/i.test(full.error.message || "")) {
+    const base = await supabase.from("profiles").select(BASE_COLS).eq("id", uid).maybeSingle();
+    if (!base.error) return { data: base.data, state: "outdated" };
+  }
+  return { data: null, state: "error" };
+}
 const empty = () => ({ done: [false, false, false, false], fields: {}, cur: 0 });
 
 export default function AppProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [profileState, setProfileState] = useState("loading");
   const [ready, setReady] = useState(!supabaseConfigured);
   const [progress, setProgress] = useState({});
   const [loaded, setLoaded] = useState(false);
@@ -28,11 +43,11 @@ export default function AppProvider({ children }) {
   const uid = session?.user?.id;
 
   useEffect(() => {
-    if (!supabase || !uid) { setProfile(null); setProgress({}); setLoaded(false); return; }
+    if (!supabase || !uid) { setProfile(null); setProfileState("loading"); setProgress({}); setLoaded(false); return; }
     let alive = true;
     setLoaded(false);
-    supabase.from("profiles").select(PROFILE_COLS).eq("id", uid).maybeSingle()
-      .then(({ data }) => { if (alive) setProfile(data); });
+    setProfileState("loading");
+    fetchProfile(uid).then(({ data, state }) => { if (alive) { setProfile(data); setProfileState(state); } });
     supabase.from("progress").select("mission_id,done,fields,cur").eq("user_id", uid)
       .then(({ data, error }) => {
         if (!alive) return;
@@ -85,8 +100,9 @@ export default function AppProvider({ children }) {
 
   const reloadProfile = useCallback(async () => {
     if (!uid) return;
-    const { data } = await supabase.from("profiles").select(PROFILE_COLS).eq("id", uid).maybeSingle();
+    const { data, state } = await fetchProfile(uid);
     setProfile(data);
+    setProfileState(state);
   }, [uid]);
 
   const signOut = useCallback(() => supabase?.auth.signOut(), []);
@@ -94,7 +110,7 @@ export default function AppProvider({ children }) {
   const xp = Object.values(progress).reduce((t, p) => t + p.done.filter(Boolean).length * 250, 0);
 
   return (
-    <Ctx.Provider value={{ session, profile, ready, loaded, progress, update, saveFeedback, publishShowcase, reloadProfile, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
+    <Ctx.Provider value={{ session, profile, profileState, ready, loaded, progress, update, saveFeedback, publishShowcase, reloadProfile, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
       {children}
     </Ctx.Provider>
   );
