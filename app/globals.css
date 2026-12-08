@@ -323,3 +323,9 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 .dash-sec{display:grid;gap:14px}
 .dash-level{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:2px solid var(--line);border-radius:18px;padding:22px}
 @media(max-width:520px){.lshot{box-shadow:8px 8px 0 #FFC21A;margin-right:8px}}
+.lpillars{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lpillars div{background:#FFFFFF;border-radius:18px;padding:24px;display:grid;gap:10px;align-content:start}
+.lpillars p{color:var(--mut)}
+#por-que h2{max-width:24ch}
+.lin{justify-self:start}
+@media(max-width:820px){.lpillars{grid-template-columns:minmax(0,1fr)}}
