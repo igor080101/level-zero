@@ -7,8 +7,8 @@ const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 const LINKEDIN = "https://www.linkedin.com/in/igor-oliveira-brito1/";
 
 const PILLARS = [
-  { t: "Problemas reais, não tutoriais", d: "Você trabalha a partir de um cliente, de dados e de uma dor de negócio. É o mesmo ponto de partida de um time de verdade." },
-  { t: "Prova, não promessa", d: "O que você entrega é conferido. No fim, seu trabalho vira uma página pública que qualquer recrutador pode abrir." },
+  { t: "Problemas de negócio, não tutoriais", d: "Cenários simulados a partir de dores que empresas de verdade têm, com cliente, dados e restrições. O mesmo ponto de partida de um time de verdade." },
+  { t: "Seu raciocínio à mostra", d: "Como você entendeu o problema, o que decidiu construir, o que deixou de fora e como mediria o resultado. É isso que a entrevista quer ouvir." },
   { t: "Uma história para contar", d: "Cada projeto sai com o problema, a decisão e o impacto organizados, prontos para o currículo, o LinkedIn e a entrevista." },
 ];
 
@@ -19,7 +19,7 @@ export default function Landing() {
         <div className="lwrap lhero-grid">
           <div className="lhero-txt">
             <h1>Experiência prática para quem está começando em tecnologia.</h1>
-            <p>Resolva problemas reais de negócio, construa projetos que se explicam sozinhos e chegue à entrevista com provas do que você sabe fazer.</p>
+            <p>Resolva problemas de negócio em cenários realistas, construa projetos que se explicam sozinhos e chegue à entrevista mostrando como você pensa.</p>
             <div className="cta">
               <Link className="btn gold" href="/entrar">Começar agora</Link>
               <a className="btn line" href="#por-que">Saiba mais</a>
@@ -53,8 +53,8 @@ export default function Landing() {
       <section className="lband ldark">
         <div className="lwrap lgive">
           <div>
-            <h2>Um portfólio com provas</h2>
-            <p className="llead">Seu perfil reúne os projetos que você concluiu e mostra o que eles comprovam. Os números vêm do seu trabalho; você só escreve a sua apresentação.</p>
+            <h2>Um portfólio que mostra como você pensa</h2>
+            <p className="llead">Cada projeto mostra o problema, as decisões e o impacto esperado, deixando claro que o cenário é simulado. O que você entrega é conferido, e os números do perfil vêm do seu trabalho.</p>
             <ul className="lchecks">
               <li>Uma página pública para cada projeto</li>
               <li>Um perfil com o que você já provou</li>
@@ -69,7 +69,7 @@ export default function Landing() {
               <div><b>83%</b><span>acerto de primeira</span></div>
               <div><b>4</b><span>repositórios verificados</span></div>
             </div>
-            <div className="lproj"><span>Estoque que avisa antes de acabar</span><b>Compras de emergência: 3 → 1</b></div>
+            <div className="lproj"><span>Estoque que avisa antes de acabar</span><b>Compras de emergência: 3 → 1 (estimado)</b></div>
           </div>
         </div>
       </section>
