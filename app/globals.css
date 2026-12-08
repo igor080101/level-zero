@@ -186,7 +186,7 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 .xpline{display:flex;align-items:center;gap:12px;max-width:460px;flex-wrap:wrap;font-size:14px;font-weight:600}
 .xpline .bar{flex:1 1 160px;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
 .xpline .bar i{display:block;height:100%;background:var(--gold)}
-.fstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fstats div{background:#16141A;color:#F4F2EC;border-radius:18px;padding:20px;display:grid;gap:4px;align-content:start}
 .fstats b{font:700 34px "Space Grotesk",sans-serif;color:var(--gold)}
 .fstats .t{font-weight:600;font-size:15px}
@@ -416,3 +416,15 @@ pre.txt.small{font-size:13px;max-height:260px;overflow:auto}
 @media(max-width:980px){.mission{grid-template-columns:minmax(0,1fr)}.desk{position:static}.chat{height:calc(100dvh - 120px);min-height:460px}}
 @media(max-width:560px){.bub{max-width:90%;font-size:14px}.chat-level{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chip-q{flex:none}.reply:has(textarea){grid-template-columns:minmax(0,1fr)}.composer{padding:10px 12px;gap:8px}.chat-body{padding:16px 12px}}
 .chip-q.stuck{border-color:var(--gold);background:var(--gold);color:#16141A;font-weight:600}
+
+/* Arquivos gerados por pessoa e análise feita por IA */
+.as-link{font:inherit;cursor:pointer;color:var(--ink);text-align:left}
+.desk .kit .as-link{background:none;border:0;padding:0;font-weight:600}
+.ai-card{max-width:min(560px,92%)}
+.ai-card ol{margin:6px 0 4px;padding-left:20px;display:grid;gap:6px}
+.ai-card li{line-height:1.45}
+.pick-claims{display:grid;gap:8px}
+.claim-btn{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.claim-btn span{flex:none;width:22px;height:22px;border-radius:999px;background:var(--ink);color:var(--gold);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.claim-btn:hover{border-color:var(--ink);background:var(--soft)}
+.box blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--gold);background:var(--soft);border-radius:8px;font-style:italic}

@@ -65,6 +65,8 @@ export default async function Showcase({ params }) {
           <span className="badge">✓ {d.selos?.checkpoints || 3} análises dos dados conferidas</span>
           {d.selos?.repo && <span className="badge">✓ Repositório verificado no GitHub</span>}
           <span className="badge">✓ Adaptou-se a uma mudança de requisito</span>
+          {d.selos?.ia && <span className="badge">✓ Encontrou o erro numa análise feita por IA</span>}
+          {d.selos?.dadosProprios && <span className="badge">✓ Dados próprios, diferentes dos de outras pessoas</span>}
         </div>
       </header>
 
@@ -89,6 +91,15 @@ export default async function Showcase({ params }) {
         </ul>
         {d.stack && <p className="saved">Tecnologias: {d.stack}</p>}
       </section>
+
+      {d.revisaoIA?.explicacao && (
+        <section className="box">
+          <h2>Revisão de uma análise feita por IA</h2>
+          <p className="saved">O cliente recebeu uma análise gerada por IA, com um erro escondido. A frase errada era:</p>
+          <blockquote>“{d.revisaoIA.frase}”</blockquote>
+          <p>{d.revisaoIA.explicacao}</p>
+        </section>
+      )}
 
       {d.reviravolta?.resposta && (
         <section className="box">
