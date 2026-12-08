@@ -106,6 +106,47 @@ create policy "vitrine: criar a propria" on public.showcases for insert with che
 drop policy if exists "vitrine: editar a propria" on public.showcases;
 create policy "vitrine: editar a propria" on public.showcases for update using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- Ficha de nível: campos públicos do perfil, escolhidos pela própria pessoa.
+alter table public.profiles add column if not exists handle text;
+alter table public.profiles add column if not exists is_public boolean not null default false;
+alter table public.profiles add column if not exists headline text;
+alter table public.profiles add column if not exists seeking text;
+alter table public.profiles add column if not exists contact_url text;
+alter table public.profiles add column if not exists featured text[] not null default '{}';
+create unique index if not exists profiles_handle_key on public.profiles (handle);
+alter table public.profiles drop constraint if exists profiles_handle_format;
+alter table public.profiles add constraint profiles_handle_format check (handle is null or handle ~ '^[a-z0-9-]{3,30}$');
+alter table public.profiles drop constraint if exists profiles_text_limits;
+alter table public.profiles add constraint profiles_text_limits check (
+  coalesce(length(headline), 0) <= 280 and coalesce(length(seeking), 0) <= 120
+  and (contact_url is null or contact_url ~ '^https://') and cardinality(featured) <= 3);
+
+-- Dados da ficha pública. Só devolve perfis marcados como públicos e só campos seguros:
+-- nada de respostas das perguntas, e-mail ou textos privados das missões.
+create or replace function public.public_profile(p_handle text)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'profile', jsonb_build_object(
+      'name', p.name, 'handle', p.handle, 'headline', p.headline, 'seeking', p.seeking,
+      'contact_url', p.contact_url, 'featured', to_jsonb(p.featured), 'since', p.created_at),
+    'progress', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'mission_id', pr.mission_id, 'done', to_jsonb(pr.done), 'updated_at', pr.updated_at,
+        'doneAt', pr.fields -> 'doneAt', 'firstTry', pr.fields -> 'firstTry', 'tries', pr.fields -> 'tries',
+        'repoOk', coalesce((pr.fields -> 'repoCheck' ->> 'ok')::boolean, false),
+        'twistResp', pr.fields ->> 'twistResp', 'rubric', pr.fields -> 'rubric',
+        'nfeats', case when jsonb_typeof(pr.fields -> 'feats') = 'array' then jsonb_array_length(pr.fields -> 'feats') else 0 end))
+      from public.progress pr where pr.user_id = p.id), '[]'::jsonb),
+    'showcases', coalesce((
+      select jsonb_agg(jsonb_build_object('mission_id', s.mission_id, 'slug', s.slug, 'data', s.data, 'updated_at', s.updated_at))
+      from public.showcases s where s.user_id = p.id), '[]'::jsonb))
+  from public.profiles p
+  where p.handle = lower(p_handle) and p.is_public;
+$$;
+grant update (name, handle, is_public, headline, seeking, contact_url, featured) on public.profiles to authenticated;
+revoke all on function public.public_profile(text) from public;
+grant execute on function public.public_profile(text) to anon, authenticated;
+
 -- Acesso pela API do site (supabase-js). Projetos novos do Supabase não liberam
 -- tabelas novas automaticamente: sem estes grants, nada é lido nem salvo.
 -- As políticas de RLS acima continuam decidindo quais linhas cada pessoa vê.

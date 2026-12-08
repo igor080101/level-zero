@@ -19,6 +19,7 @@ export default function Header() {
           <nav aria-label="Principal">
             <Link href="/missoes" aria-current={on("/missoes")}>Missões</Link>
             <Link href="/portfolio" aria-current={on("/portfolio")}>Meu portfólio</Link>
+            <Link href="/perfil" aria-current={on("/perfil")}>Minha ficha</Link>
             {profile?.is_admin && <Link href="/admin" aria-current={on("/admin")}>Admin</Link>}
           </nav>
         )}
