@@ -46,7 +46,7 @@ function Mission() {
   const next = () => {
     const e = checkLevel(L, m, f);
     if (e) { setWarn(e); return; }
-    if (L === 3 && done) { router.push("/portfolio"); return; }
+    if (L === 3 && done) { router.push("/perfil"); return; }
     update(id, (s) => {
       s.done[L] = true;
       s.fields.doneAt = { ...(s.fields.doneAt || {}), [L]: new Date().toISOString() };

@@ -215,3 +215,22 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 .ffoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px}
 .perfil{max-width:720px;margin:0 auto;display:grid;gap:18px}
 @media(max-width:900px){.fstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Meu Level */
+.meulevel{display:grid;gap:26px}
+.ml-head{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ml-id{flex:999 1 320px;min-width:0;display:grid;gap:8px}
+.ml-status{flex:1 1 320px;min-width:0;background:var(--soft);border-radius:18px;padding:18px;display:grid;gap:6px}
+.ml-status.on{background:#16141A;color:#F4F2EC}
+.ml-status b{font:700 18px "Space Grotesk",sans-serif}
+.ml-status span{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.ml-status.on span{color:#D9D4E0}
+.ml-status.on .btn.line{color:#F4F2EC;box-shadow:inset 0 0 0 2px #34303D}
+.ml-status.on .btn:not(.line){background:#F4F2EC;color:#16141A}
+.copied-dark{font-size:13px}
+.ml-sec{display:grid;gap:14px}
+.ml-card{gap:12px}
+.ml-card .meta{align-items:center}
+.star{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--line);font-size:20px;cursor:pointer}
+.star.on{background:var(--gold);border-color:var(--gold);color:#16141A}
+.ml-form{gap:14px}

@@ -30,11 +30,11 @@ const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w)
 export async function generateMetadata({ params }) {
   const { handle } = await params;
   const raw = await getProfile(handle);
-  if (!raw) return { title: "Ficha não encontrada · Level Zero" };
+  if (!raw) return { title: "Perfil não encontrado · Level Zero" };
   const f = buildFicha(raw);
   const name = raw.profile.name || handle;
   const description = `${f.hours}h de prática em projetos reais, ${f.completed} missões concluídas. ${raw.profile.headline || ""}`.slice(0, 200);
-  return { title: `${name} · Ficha de nível`, description, openGraph: { title: `${name} · Ficha de nível no Level Zero`, description, type: "profile" } };
+  return { title: `${name} · Level Zero`, description, openGraph: { title: `${name} no Level Zero`, description, type: "profile" } };
 }
 
 export default async function Ficha({ params }) {
@@ -44,8 +44,8 @@ export default async function Ficha({ params }) {
     return (
       <div className="empty">
         <Logo size={48} />
-        <h2>Ficha não encontrada</h2>
-        <p>O endereço pode estar errado, ou a pessoa ainda não deixou a ficha pública.</p>
+        <h2>Perfil não encontrado</h2>
+        <p>O endereço pode estar errado, ou a pessoa ainda não deixou o Level dela público.</p>
         <Link className="btn gold" href="/">Conhecer o Level Zero</Link>
       </div>
     );
