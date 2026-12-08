@@ -43,7 +43,18 @@ export default function Chat({ entries, client, m, f, onBusy, footer }) {
     }, 900 + Math.min(1300, String(next.t || "").length * 10));
   }, [pending.length, typing]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { end.current?.scrollIntoView({ block: "end", behavior: "smooth" }); }, [shown.size, typing, footer]);
+  // Rola só a conversa (não a página) até a última mensagem, também quando a caixa de resposta muda de tamanho.
+  useEffect(() => {
+    const box = end.current?.parentElement;
+    if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }, [shown.size, typing, footer]);
+  useEffect(() => {
+    const box = end.current?.parentElement;
+    if (!box || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => box.scrollTo({ top: box.scrollHeight }));
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
 
   const visible = entries.filter((x) => shown.has(x.id));
   return (
