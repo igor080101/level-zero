@@ -6,7 +6,8 @@ import Guard from "@/components/Guard";
 import Logo from "@/components/Logo";
 import { useApp } from "@/components/AppProvider";
 import { supabase } from "@/lib/supabase";
-import { LEVELS, MISSIONS, TECH, XP_PER_LEVEL, checkLevel, stories } from "@/lib/missions";
+import { LEVELS, MISSIONS, RUBRIC, TECH, XP_PER_LEVEL, checkAnswer, checkLevel, kitUrl, stories } from "@/lib/missions";
+import { verifyRepo } from "@/lib/verify";
 
 export default function MissionPage() {
   return <Guard><Mission /></Guard>;
@@ -16,7 +17,7 @@ function Mission() {
   const { id } = useParams();
   const router = useRouter();
   const m = MISSIONS.find((x) => x.id === id);
-  const { progress, update, saveState, empty } = useApp();
+  const { progress, update, saveState, empty, loaded } = useApp();
   const p = progress[id] || empty();
   const f = p.fields;
   const unlocked = (i) => i === 0 || p.done[i - 1];
@@ -24,9 +25,16 @@ function Mission() {
   const done = p.done.every(Boolean);
   const [warn, setWarn] = useState("");
 
+  // Marca o início da missão uma única vez, depois que o progresso salvo carregou.
+  useEffect(() => {
+    if (m && loaded && !f.startedAt) update(id, (s) => { s.fields.startedAt = new Date().toISOString(); return s; }, true);
+  }, [m, loaded, f.startedAt, id, update]);
+
   if (!m) return <div className="empty"><p>Missão não encontrada.</p><Link className="btn gold" href="/missoes">Ver missões</Link></div>;
+  if (!loaded) return <p className="loading">Carregando sua missão…</p>;
 
   const setField = (k, v) => update(id, (s) => { s.fields[k] = v; return s; });
+  const setFields = (obj) => update(id, (s) => { Object.assign(s.fields, obj); return s; });
   const toggle = (k, i) => update(id, (s) => {
     const arr = new Set(s.fields[k] || []);
     arr.has(i) ? arr.delete(i) : arr.add(i);
@@ -44,8 +52,8 @@ function Mission() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const liveWarn = L === 0 && TECH.test(f.prob || "") ? "Sua frase cita tecnologia. Tente descrever só a dor do cliente." :
-    L === 1 && (f.feats || []).length > 3 ? "Mais de 3 itens: tem certeza que tudo isso é essencial?" : "";
+  const liveWarn = L === 0 && TECH.test(f.prob || "") ? "Sua frase cita tecnologia ou ferramenta. Descreva só a dor do cliente." :
+    L === 1 && (f.feats || []).length > 3 ? "Mais de 3 itens: tem certeza de que tudo isso é essencial?" : "";
 
   return (
     <div className="ws">
@@ -55,70 +63,124 @@ function Mission() {
           {LEVELS.map((l, i) => (
             <button key={i} type="button" className={`step ${p.done[i] ? "done" : ""}`} disabled={!unlocked(i)} aria-current={i === L ? "step" : undefined} onClick={() => go(i)}>
               <span className="n">{p.done[i] ? "✓" : i}</span>
-              <span className="t">{l.t}<small>{l.s}</small></span>
+              <span className="t">{l.t}<small>{l.s} · {m.time[i]}</small></span>
             </button>
           ))}
         </div>
       </aside>
       <section className="panel">
         <div className="head">
-          <div className="meta"><span className="area">{m.area}</span><span>~{m.h}</span><span>Nível {L} de 3</span>
-            <span className="saved" aria-live="polite">{saveState === "saving" ? "Salvando…" : saveState === "saved" ? "Salvo" : saveState === "error" ? "Erro ao salvar, tente de novo" : ""}</span>
+          <div className="meta"><span className="area">{m.area}</span><span>{m.h} no total</span><span>Nível {L} de 3 · ~{m.time[L]}</span>
+            <span className="saved" aria-live="polite">{saveState === "saving" ? "Salvando…" : saveState === "saved" ? "Salvo" : saveState === "error" ? "Erro ao salvar" : ""}</span>
           </div>
           <h1>{m.t}</h1>
         </div>
         {done && L === 3 && (
-          <div className="win"><Logo size={56} color="#16141A" /><h2>Missão concluída. +1000 XP</h2><p>Copie a história, publique e coloque no currículo.</p></div>
+          <div className="win"><Logo size={56} color="#16141A" /><h2>Missão concluída. +1000 XP</h2><p>Publique o projeto e compartilhe no LinkedIn abaixo.</p></div>
         )}
-        {L === 0 && <Level0 m={m} f={f} setField={setField} />}
-        {L === 1 && <Level1 m={m} f={f} setField={setField} toggle={toggle} />}
+        {L === 0 && <Level0 m={m} f={f} setField={setField} setFields={setFields} />}
+        {L === 1 && <Level1 m={m} f={f} setField={setField} setFields={setFields} toggle={toggle} />}
         {L === 2 && <Level2 m={m} f={f} setField={setField} />}
-        {L === 3 && <Level3 m={m} f={f} id={id} />}
+        {L === 3 && <Level3 m={m} f={f} id={id} setField={setField} setFields={setFields} done={done} />}
         <p className="warn" role="alert">{warn || liveWarn}</p>
         <div className="actions">
           {L > 0 && <button className="btn line" type="button" onClick={() => go(L - 1)}>Voltar</button>}
-          <button className="btn gold" type="button" onClick={next}>
-            {L === 3 ? (done ? "Ver no portfólio" : "Concluir missão") : `Concluir nível ${L} · +${XP_PER_LEVEL} XP`}
-          </button>
+          {!(L === 3 && done) && (
+            <button className="btn gold" type="button" onClick={next}>
+              {L === 3 ? "Concluir missão · +" + XP_PER_LEVEL + " XP" : `Concluir nível ${L} · +${XP_PER_LEVEL} XP`}
+            </button>
+          )}
         </div>
       </section>
     </div>
   );
 }
 
-const Field = ({ k, f, setField, label, hint, area, ph }) => (
+const Field = ({ k, f, setField, label, hint, area, ph, type = "text" }) => (
   <label>
     <span>{label} {hint && <small>{hint}</small>}</span>
     {area
       ? <textarea value={f[k] || ""} placeholder={ph} onChange={(e) => setField(k, e.target.value)} />
-      : <input value={f[k] || ""} placeholder={ph} onChange={(e) => setField(k, e.target.value)} />}
+      : <input type={type} value={f[k] || ""} placeholder={ph} onChange={(e) => setField(k, e.target.value)} />}
   </label>
 );
 
-function Level0({ m, f, setField }) {
+// ---------------------------------------------------------------- Nível 0
+function Level0({ m, f, setField, setFields }) {
+  const answers = f.answers || {};
+  const allOk = m.checks.every((c, i) => checkAnswer(c, answers[i]));
   return (
     <>
-      <div className="brief">
-        <h3>Briefing do cliente</h3>
-        <dl>
-          <dt>Cliente</dt><dd>{m.cli}</dd>
-          <dt>Contexto</dt><dd>{m.ctx}</dd>
-          <dt>A dor</dt><dd>{m.dor}</dd>
-          <dt>Dados</dt><dd>{m.dados}</dd>
-          <dt>Restrições</dt><dd>{m.rest}</dd>
-        </dl>
+      <div className="mail">
+        <div className="mailhead"><b>De:</b> {m.email.de}<br /><b>Assunto:</b> {m.email.assunto}</div>
+        <p>{m.email.corpo}</p>
+        <p className="saved"><b>Restrição:</b> {m.rest}</p>
       </div>
       <div className="box">
-        <h3>Escreva o problema em uma frase</h3>
-        <Field k="prob" f={f} setField={setField} label="Qual é o problema?" hint="Fale da dor, não da tecnologia" area ph="Ex.: o cliente perde X porque Y, e isso custa Z." />
-        <Field k="quem" f={f} setField={setField} label="Quem sofre com isso?" ph="Ex.: a dona, que faz as compras" />
-        <p className="tip"><b>Dica de entrevistador:</b> se a sua frase tem nome de linguagem ou ferramenta, ela descreve a solução, não o problema.</p>
+        <h3>Kit da missão <span>Baixe e analise com a ferramenta que preferir</span></h3>
+        <ul className="kit">
+          {m.kit.map((k) => (
+            <li key={k.f}><a className="btn line sm" href={kitUrl(m, k.f)} download>⬇ {k.f}</a><span>{k.d}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div className="box">
+        <h3>Perguntas de verificação <span>Só dá para responder analisando os dados</span></h3>
+        {m.checks.map((c, i) => <Check key={i} c={c} i={i} f={f} setFields={setFields} />)}
+      </div>
+      <div className={`box ${allOk ? "" : "locked"}`} aria-disabled={!allOk}>
+        <h3>Escreva o problema em uma frase {!allOk && <span>Libera quando as três respostas estiverem certas</span>}</h3>
+        <fieldset disabled={!allOk} style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 16 }}>
+          <Field k="prob" f={f} setField={setField} label="Qual é o problema?" hint="Use os números que você encontrou. Sem citar tecnologia." area ph="Ex.: a cantina faz 3 compras de emergência por semana porque só descobre a falta na hora de cozinhar." />
+          <Field k="quem" f={f} setField={setField} label="Quem sofre com isso?" ph="Ex.: a dona, que faz as compras de cabeça" />
+        </fieldset>
+        <p className="tip"><b>Dica de entrevistador:</b> uma frase de problema com um número (quanto, quantas vezes, quanto custa) vale mais do que um parágrafo genérico.</p>
       </div>
     </>
   );
 }
 
-function Level1({ m, f, setField, toggle }) {
+function Check({ c, i, f, setFields }) {
+  const saved = (f.answers || {})[i];
+  const tries = (f.tries || {})[i] || 0;
+  const [val, setVal] = useState(saved ?? "");
+  const ok = checkAnswer(c, saved);
+  const submit = (e) => {
+    e.preventDefault();
+    if (val === "") return;
+    setFields({ answers: { ...(f.answers || {}), [i]: val }, tries: { ...(f.tries || {}), [i]: tries + 1 } });
+  };
+  return (
+    <form className={`check ${ok ? "ok" : ""}`} onSubmit={submit}>
+      <p><b>{i + 1}.</b> {c.q}</p>
+      <div className="row">
+        {c.type === "choice" ? (
+          <select value={val} onChange={(e) => setVal(e.target.value)} disabled={ok} aria-label={`Resposta da pergunta ${i + 1}`}>
+            <option value="">Escolha…</option>
+            {c.opts.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        ) : (
+          <span className="unit"><input inputMode="decimal" value={val} onChange={(e) => setVal(e.target.value)} disabled={ok} aria-label={`Resposta da pergunta ${i + 1}`} placeholder="0" /><small>{c.unit}</small></span>
+        )}
+        {!ok && <button className="btn sm" type="submit">Conferir</button>}
+        <span className="res" aria-live="polite">
+          {ok ? "✓ Correto" : saved !== undefined && saved !== "" ? `Ainda não. Tentativa ${tries}.` : ""}
+        </span>
+      </div>
+    </form>
+  );
+}
+
+// ---------------------------------------------------------------- Nível 1
+function Level1({ m, f, setField, setFields, toggle }) {
+  const [checking, setChecking] = useState(false);
+  const [msg, setMsg] = useState(f.repoCheck?.msg || "");
+  const check = async () => {
+    setChecking(true); setMsg("Consultando o GitHub…");
+    const r = await verifyRepo(f.repo, f.startedAt);
+    setChecking(false); setMsg(r.msg);
+    setFields({ repoCheck: r.ok ? { ok: true, repo: r.repo, at: r.at, msg: r.msg } : null });
+  };
   return (
     <>
       <div className="box">
@@ -128,61 +190,132 @@ function Level1({ m, f, setField, toggle }) {
             <label key={i} className="opt"><input type="checkbox" checked={(f.feats || []).includes(i)} onChange={() => toggle("feats", i)} />{x}</label>
           ))}
         </div>
-        <p className="tip"><b>Regra do jogo:</b> o MVP é o menor produto que resolve a dor. Mais de 3 itens geralmente é escopo demais para um primeiro projeto.</p>
       </div>
       <div className="box">
-        <h3>Critérios de aceite <span>Marque quando funcionar</span></h3>
+        <h3>Entrega <span>{m.deliver === "product" ? "Links abertos para quem tiver o link" : "O link é verificado no GitHub"}</span></h3>
+        {m.deliver === "product" ? (
+          <>
+            <Field k="link1" f={f} setField={setField} label={m.links[0]} hint="Google Sheets, Notion, Docs…" ph="https://" type="url" />
+            <Field k="link2" f={f} setField={setField} label={m.links[1]} ph="https://" type="url" />
+          </>
+        ) : (
+          <>
+            <label>
+              <span>Repositório no GitHub <small>público, com README</small></span>
+              <div className="row">
+                <input type="url" value={f.repo || ""} placeholder="https://github.com/usuario/repositorio" onChange={(e) => { setFields({ repo: e.target.value.trim(), repoCheck: null }); setMsg(""); }} />
+                <button className="btn sm" type="button" onClick={check} disabled={checking || !f.repo}>{checking ? "Verificando…" : "Verificar"}</button>
+              </div>
+            </label>
+            <p className={f.repoCheck?.ok ? "ok" : "saved"} aria-live="polite">{f.repoCheck?.ok ? "✓ " + f.repoCheck.msg : msg}</p>
+            <Field k="demo" f={f} setField={setField} label="Link do site publicado" hint={m.deliver === "web" ? "obrigatório: Vercel, Netlify, GitHub Pages…" : "opcional"} ph="https://" type="url" />
+            <Field k="stack" f={f} setField={setField} label="Tecnologias" ph="Ex.: Python, pandas e Streamlit" />
+          </>
+        )}
+      </div>
+      <div className="box">
+        <h3>Critérios de aceite <span>Marque quando estiver atendido</span></h3>
         <div className="opts">
           {m.crit.map((x, i) => (
             <label key={i} className="opt"><input type="checkbox" checked={(f.crit || []).includes(i)} onChange={() => toggle("crit", i)} />{x}</label>
           ))}
         </div>
-        <div className="two">
-          <Field k="stack" f={f} setField={setField} label="Tecnologias" ph="Ex.: Python, SQL e Streamlit" />
-          <Field k="repo" f={f} setField={setField} label="Link do repositório" hint="opcional" ph="https://github.com/..." />
-        </div>
+        <Field k="testes" f={f} setField={setField} label="Como você testou esses critérios?" area ph="Ex.: rodei com os dados de outubro e conferi à mão três ingredientes; abri a lista num celular Android antigo." />
       </div>
     </>
   );
 }
 
+// ---------------------------------------------------------------- Nível 2
 function Level2({ m, f, setField }) {
   return (
-    <div className="box">
-      <h3>Qual número prova que funcionou?</h3>
-      <div className="opts">
-        {m.mets.map((x) => (
-          <label key={x} className="opt"><input type="radio" name="met" checked={f.met === x} onChange={() => setField("met", x)} />{x}</label>
-        ))}
+    <>
+      <div className="twist" role="note">
+        <p className="eyebrow">Mensagem nova do cliente</p>
+        <h3>{m.twist.t}</h3>
+        <p>{m.twist.d}</p>
       </div>
-      <div className="two">
-        <Field k="antes" f={f} setField={setField} label="Antes" ph="Ex.: 3 por semana" />
-        <Field k="depois" f={f} setField={setField} label="Depois" hint="ou o esperado" ph="Ex.: 1 por semana" />
+      <div className="box">
+        <Field k="twistResp" f={f} setField={setField} label="O que você mudou por causa disso?" hint="Na solução e, se for código, em qual commit" area ph="Ex.: tirei a regra fixa de 2 dias e passei a calcular a data da próxima entrega…" />
       </div>
-      <Field k="como" f={f} setField={setField} label="Como você mediu ou mediria?" area ph="Ex.: simulei 4 semanas com os dados de vendas e contei quantas vezes o estoque zerou." />
-      <p className="tip"><b>Sem cliente real?</b> Tudo bem. Use os dados de exemplo da missão e deixe claro que é uma simulação. Recrutador valoriza quem pensa em medir.</p>
-    </div>
+      <div className="box">
+        <h3>Qual número prova que funcionou?</h3>
+        <div className="opts">
+          {m.mets.map((x) => (
+            <label key={x} className="opt"><input type="radio" name="met" checked={f.met === x} onChange={() => setField("met", x)} />{x}</label>
+          ))}
+        </div>
+        <div className="two">
+          <Field k="antes" f={f} setField={setField} label="Antes" hint="dos dados do kit" ph="Ex.: 3 por semana" />
+          <Field k="depois" f={f} setField={setField} label="Depois" hint="medido ou simulado" ph="Ex.: 1 por semana" />
+        </div>
+        <Field k="como" f={f} setField={setField} label="Como você mediu ou simulou?" area ph="Ex.: rodei o alerta nas últimas 4 semanas do arquivo e contei em quantos dias ele teria avisado antes de zerar." />
+        <p className="tip"><b>Sem cliente real?</b> Simule com os dados do kit e diga que é uma simulação. Recrutador valoriza quem pensa em medir.</p>
+      </div>
+    </>
   );
 }
 
-function Level3({ m, f, id }) {
-  const { saveFeedback, session } = useApp();
-  const T = useMemo(() => stories(m, f), [m, f]);
+// ---------------------------------------------------------------- Nível 3
+function Level3({ m, f, id, setField, setFields, done }) {
+  const { saveFeedback, session, publishShowcase, profile } = useApp();
+  const rubric = f.rubric || {};
+  const rated = RUBRIC.every((r) => rubric[r.k]);
+  const slug = f.slug;
+  const publicUrl = slug && typeof window !== "undefined" ? `${window.location.origin}/p/${slug}` : "";
+  const T = useMemo(() => stories(m, f, publicUrl), [m, f, publicUrl]);
+  const [post, setPost] = useState(f.post || "");
   const [tab, setTab] = useState("readme");
   const [copied, setCopied] = useState("");
+  const [pubMsg, setPubMsg] = useState("");
+  const [busy, setBusy] = useState(false);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [fbMsg, setFbMsg] = useState("");
+  const [name, setName] = useState(f.author || profile?.name || "");
 
   useEffect(() => {
     supabase.from("feedback").select("rating,comment").eq("user_id", session.user.id).eq("mission_id", id).maybeSingle()
       .then(({ data }) => { if (data) { setRating(data.rating || 0); setComment(data.comment || ""); } });
   }, [id, session]);
 
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(T[tab]); setCopied("Copiado."); }
-    catch { setCopied("Selecione o texto e copie."); }
+  const postText = post || T.linkedin;
+
+  const copy = async (text, label) => {
+    try { await navigator.clipboard.writeText(text); setCopied(label); }
+    catch { setCopied("Não deu para copiar: selecione o texto e copie."); }
   };
+
+  const publish = async () => {
+    if (!name.trim()) { setPubMsg("Diga como seu nome vai aparecer na página."); return; }
+    setBusy(true); setPubMsg("Publicando…");
+    const s = slug || `${id}-${Math.random().toString(36).slice(2, 8)}`;
+    const feats = (f.feats || []).map((i) => m.feats[i]);
+    const data = {
+      autor: name.trim(), titulo: m.t, area: m.area, cliente: m.cli,
+      problema: f.prob, quem: f.quem, solucao: feats, stack: f.stack || "",
+      metrica: f.met, antes: f.antes, depois: f.depois, como: f.como,
+      reviravolta: { titulo: m.twist.t, descricao: m.twist.d, resposta: f.twistResp },
+      links: { repo: f.repo || "", demo: f.demo || "", link1: f.link1 || "", link2: f.link2 || "", rotulos: m.links || [] },
+      selos: { checkpoints: m.checks.length, repo: Boolean(f.repoCheck?.ok), reviravolta: true },
+    };
+    const { error } = await publishShowcase(id, s, data);
+    setBusy(false);
+    if (error) { setPubMsg("Não foi possível publicar agora. Tente de novo."); return; }
+    setFields({ slug: s, author: name.trim(), publishedAt: new Date().toISOString() });
+    setPubMsg("Página publicada.");
+  };
+
+  // A cópia começa antes de abrir a aba, ainda com a página em foco; a aba abre no mesmo clique para não ser bloqueada.
+  const shareLinkedIn = () => {
+    const copying = navigator.clipboard?.writeText(postText);
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(publicUrl)}`, "_blank", "noopener");
+    Promise.resolve(copying)
+      .then(() => setCopied("Texto do post copiado. No LinkedIn, cole e publique."))
+      .catch(() => setCopied("Não deu para copiar: selecione o texto acima e copie."));
+    setField("sharedAt", new Date().toISOString());
+  };
+
   const sendFb = async (r = rating) => {
     const { error } = await saveFeedback(id, r, comment);
     setFbMsg(error ? "Não deu para salvar agora." : "Obrigado! Sua resposta foi salva.");
@@ -190,22 +323,73 @@ function Level3({ m, f, id }) {
 
   return (
     <>
-      <div className="story">
-        <div className="tabs" role="tablist">
-          {[["readme", "README"], ["linkedin", "LinkedIn"], ["star", "Entrevista (STAR)"]].map(([k, n]) => (
-            <button key={k} className="tab" role="tab" aria-selected={k === tab} type="button" onClick={() => { setTab(k); setCopied(""); }}>{n}</button>
-          ))}
-        </div>
-        <div className="txt" role="tabpanel">{T[tab]}</div>
-        <div className="actions" style={{ marginTop: 16 }}>
-          <button className="btn gold" type="button" onClick={copy}>Copiar texto</button>
-          <span className="copied" aria-live="polite">{copied}</span>
-        </div>
-      </div>
       <div className="box">
-        <h3>Perguntas que vão te fazer sobre esse projeto</h3>
-        <ol className="qs">{m.qs.map((q) => <li key={q}>{q}</li>)}</ol>
+        <h3>Autoavaliação <span>Antes de ver a resposta modelo</span></h3>
+        {RUBRIC.map((r) => (
+          <div key={r.k} className="rub">
+            <div><b>{r.t}</b><p className="saved">{r.d}</p></div>
+            <div className="stars" role="group" aria-label={`${r.t}, nota de 1 a 5`}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button key={n} type="button" aria-pressed={rubric[r.k] === n} onClick={() => setField("rubric", { ...rubric, [r.k]: n })}>{n}</button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
+
+      {rated ? (
+        <div className="box">
+          <h3>Resposta modelo <span>Compare com o que você fez</span></h3>
+          <div className="cmp">
+            {[["Problema", f.prob, m.model.prob], ["Escopo", (f.feats || []).map((i) => m.feats[i]).join("; "), m.model.escopo], ["Métrica", f.met ? `${f.met}: ${f.antes} → ${f.depois}` : "", m.model.metrica], ["Reviravolta", f.twistResp, m.model.twist]].map(([t, mine, model]) => (
+              <div key={t} className="cmprow">
+                <b>{t}</b>
+                <div><small>Você</small><p>{mine || "—"}</p></div>
+                <div><small>Modelo</small><p>{model}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="tip">A resposta modelo libera depois da autoavaliação nos quatro critérios.</p>
+      )}
+
+      {done && (
+        <>
+          <div className="box">
+            <h3>Publicar o projeto <span>Uma página pública com problema, solução e links</span></h3>
+            <label><span>Seu nome na página</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Como você assina no LinkedIn" /></label>
+            <div className="actions">
+              <button className="btn gold" type="button" onClick={publish} disabled={busy}>{slug ? "Atualizar página pública" : "Publicar página do projeto"}</button>
+              {slug && <a className="btn line" href={`/p/${slug}`} target="_blank" rel="noopener">Ver página</a>}
+              <span className="saved" aria-live="polite">{pubMsg}</span>
+            </div>
+          </div>
+          <div className="story">
+            <h3 style={{ marginBottom: 12 }}>Post para o LinkedIn</h3>
+            <textarea className="post" value={postText} onChange={(e) => { setPost(e.target.value); setField("post", e.target.value); }} aria-label="Texto do post, editável" />
+            <div className="actions" style={{ marginTop: 14 }}>
+              <button className="btn gold" type="button" onClick={shareLinkedIn} disabled={!slug}>Publicar no LinkedIn</button>
+              {post && <button className="btn sm" type="button" onClick={() => { setPost(""); setField("post", ""); }}>Restaurar texto sugerido</button>}
+              <span className="copied" aria-live="polite">{slug ? copied : "Publique a página primeiro: o post leva o link dela."}</span>
+            </div>
+            <p className="hint">O botão copia o texto e abre o LinkedIn com o link da página. No LinkedIn, cole o texto (Ctrl+V) e publique.</p>
+          </div>
+          <div className="box">
+            <h3>Para o repositório e a entrevista</h3>
+            <div className="tabs light" role="tablist">
+              {[["readme", "README"], ["star", "Entrevista (STAR)"]].map(([k, n]) => (
+                <button key={k} className="tab" role="tab" aria-selected={k === tab} type="button" onClick={() => { setTab(k); setCopied(""); }}>{n}</button>
+              ))}
+            </div>
+            <pre className="txt">{T[tab]}</pre>
+            <div className="actions"><button className="btn line sm" type="button" onClick={() => copy(T[tab], "Copiado.")}>Copiar</button></div>
+            <h3 style={{ marginTop: 8 }}>Perguntas que vão te fazer</h3>
+            <ol className="qs">{m.qs.map((q) => <li key={q}>{q}</li>)}</ol>
+          </div>
+        </>
+      )}
+
       <div className="box">
         <h3>Essa missão te ajudou? <span>Sua nota melhora o Level Zero</span></h3>
         <div className="stars" role="group" aria-label="Nota de 1 a 5">

@@ -1,0 +1,501 @@
+consulta_id,paciente_id,data,hora,especialidade,confirmou,compareceu
+1,P1154,2026-09-07,09:00,Ortopedia,sim,sim
+2,P1339,2026-09-21,15:30,Clínica geral,nao,sim
+3,P1273,2026-09-25,08:30,Pediatria,sim,sim
+4,P1237,2026-09-03,11:00,Ortopedia,sim,nao
+5,P1099,2026-09-25,11:00,Clínica geral,sim,sim
+6,P1210,2026-09-28,12:30,Clínica geral,sim,nao
+7,P1084,2026-09-24,11:30,Dermatologia,sim,sim
+8,P1357,2026-10-06,14:30,Clínica geral,sim,sim
+9,P1040,2026-10-08,12:00,Dermatologia,sim,sim
+10,P1064,2026-10-23,09:30,Dermatologia,sim,sim
+11,P1280,2026-10-21,13:00,Pediatria,sim,sim
+12,P1089,2026-09-18,12:00,Clínica geral,sim,sim
+13,P1214,2026-09-16,13:30,Dermatologia,nao,nao
+14,P1341,2026-10-06,11:30,Ortopedia,sim,sim
+15,P1137,2026-09-21,15:00,Pediatria,sim,sim
+16,P1348,2026-10-13,13:30,Ortopedia,sim,sim
+17,P1285,2026-10-08,09:30,Dermatologia,sim,sim
+18,P1062,2026-09-12,14:00,Pediatria,nao,sim
+19,P1364,2026-09-19,11:30,Ortopedia,sim,sim
+20,P1217,2026-10-22,08:30,Pediatria,nao,sim
+21,P1201,2026-09-29,13:00,Clínica geral,sim,sim
+22,P1046,2026-09-04,16:00,Ortopedia,sim,sim
+23,P1359,2026-10-12,13:00,Dermatologia,nao,sim
+24,P1276,2026-10-26,11:00,Dermatologia,nao,nao
+25,P1007,2026-10-03,14:00,Pediatria,sim,sim
+26,P1358,2026-09-17,12:30,Clínica geral,nao,sim
+27,P1162,2026-10-05,09:00,Dermatologia,sim,sim
+28,P1154,2026-10-14,09:00,Pediatria,nao,sim
+29,P1246,2026-10-29,15:30,Clínica geral,nao,sim
+30,P1280,2026-09-02,10:30,Clínica geral,nao,nao
+31,P1036,2026-09-26,08:00,Clínica geral,nao,sim
+32,P1242,2026-10-07,12:30,Dermatologia,sim,sim
+33,P1319,2026-09-14,14:00,Dermatologia,nao,sim
+34,P1178,2026-10-26,15:00,Clínica geral,nao,sim
+35,P1271,2026-10-20,13:00,Clínica geral,sim,sim
+36,P1337,2026-10-12,15:30,Clínica geral,nao,sim
+37,P1051,2026-09-18,13:00,Pediatria,sim,sim
+38,P1229,2026-09-08,14:00,Dermatologia,sim,sim
+39,P1131,2026-10-12,09:00,Pediatria,nao,sim
+40,P1301,2026-10-13,15:00,Clínica geral,nao,nao
+41,P1242,2026-09-22,16:30,Clínica geral,sim,sim
+42,P1201,2026-10-03,16:00,Clínica geral,sim,sim
+43,P1000,2026-09-01,14:30,Ortopedia,sim,sim
+44,P1392,2026-09-07,10:30,Dermatologia,nao,sim
+45,P1148,2026-10-24,08:00,Ortopedia,sim,sim
+46,P1068,2026-09-29,13:30,Pediatria,sim,sim
+47,P1391,2026-09-19,12:30,Clínica geral,nao,sim
+48,P1059,2026-10-01,16:30,Dermatologia,sim,sim
+49,P1110,2026-09-17,13:00,Ortopedia,nao,sim
+50,P1120,2026-10-13,11:30,Ortopedia,sim,sim
+51,P1038,2026-09-23,11:30,Ortopedia,sim,sim
+52,P1139,2026-09-09,13:30,Clínica geral,nao,sim
+53,P1307,2026-10-22,12:30,Dermatologia,sim,sim
+54,P1348,2026-10-23,16:00,Dermatologia,nao,nao
+55,P1339,2026-09-28,15:00,Pediatria,sim,sim
+56,P1315,2026-10-10,09:00,Clínica geral,sim,sim
+57,P1169,2026-09-17,16:00,Dermatologia,nao,sim
+58,P1337,2026-10-07,11:30,Ortopedia,nao,sim
+59,P1171,2026-09-23,13:30,Clínica geral,sim,sim
+60,P1087,2026-10-21,11:30,Clínica geral,nao,sim
+61,P1093,2026-10-06,14:30,Clínica geral,nao,sim
+62,P1382,2026-09-25,14:30,Ortopedia,sim,sim
+63,P1178,2026-09-11,15:00,Dermatologia,sim,sim
+64,P1127,2026-09-12,09:30,Clínica geral,sim,sim
+65,P1068,2026-09-14,12:00,Ortopedia,sim,sim
+66,P1324,2026-09-12,10:00,Dermatologia,sim,sim
+67,P1228,2026-10-26,17:00,Pediatria,sim,sim
+68,P1090,2026-10-26,12:00,Dermatologia,nao,sim
+69,P1238,2026-10-08,09:30,Dermatologia,nao,sim
+70,P1050,2026-10-20,15:30,Clínica geral,sim,sim
+71,P1087,2026-10-24,08:00,Clínica geral,nao,sim
+72,P1363,2026-10-07,11:00,Ortopedia,nao,sim
+73,P1093,2026-10-24,13:30,Clínica geral,sim,sim
+74,P1220,2026-09-23,10:30,Dermatologia,sim,sim
+75,P1043,2026-09-11,08:30,Pediatria,sim,sim
+76,P1116,2026-09-15,12:30,Pediatria,nao,sim
+77,P1252,2026-09-07,08:30,Dermatologia,sim,nao
+78,P1223,2026-09-29,09:30,Clínica geral,nao,nao
+79,P1200,2026-10-16,10:30,Dermatologia,sim,nao
+80,P1366,2026-10-28,11:30,Clínica geral,sim,sim
+81,P1053,2026-09-11,17:00,Clínica geral,nao,sim
+82,P1027,2026-10-19,17:00,Pediatria,sim,sim
+83,P1281,2026-09-23,12:00,Pediatria,sim,sim
+84,P1391,2026-09-16,15:00,Clínica geral,sim,nao
+85,P1351,2026-10-29,11:30,Pediatria,nao,sim
+86,P1054,2026-09-16,11:30,Dermatologia,sim,nao
+87,P1173,2026-09-04,16:30,Dermatologia,sim,sim
+88,P1166,2026-10-15,13:30,Dermatologia,nao,nao
+89,P1399,2026-10-21,08:00,Clínica geral,nao,sim
+90,P1210,2026-09-10,14:30,Ortopedia,sim,sim
+91,P1141,2026-09-14,16:00,Dermatologia,nao,sim
+92,P1099,2026-09-11,12:30,Clínica geral,sim,sim
+93,P1358,2026-10-21,11:00,Clínica geral,sim,sim
+94,P1139,2026-10-12,11:00,Pediatria,sim,sim
+95,P1109,2026-09-28,11:30,Clínica geral,sim,sim
+96,P1043,2026-09-11,14:00,Clínica geral,nao,nao
+97,P1166,2026-10-29,16:30,Clínica geral,sim,sim
+98,P1358,2026-10-26,11:00,Pediatria,nao,sim
+99,P1023,2026-10-29,16:30,Ortopedia,sim,sim
+100,P1290,2026-09-17,14:00,Pediatria,sim,sim
+101,P1366,2026-09-04,17:00,Clínica geral,sim,sim
+102,P1323,2026-10-02,14:00,Clínica geral,nao,sim
+103,P1197,2026-09-14,12:00,Pediatria,sim,sim
+104,P1099,2026-09-24,16:00,Pediatria,sim,sim
+105,P1136,2026-09-14,14:00,Dermatologia,nao,sim
+106,P1116,2026-10-10,16:30,Clínica geral,nao,nao
+107,P1326,2026-09-28,12:30,Clínica geral,sim,sim
+108,P1092,2026-09-04,14:30,Dermatologia,sim,sim
+109,P1113,2026-09-28,15:30,Clínica geral,sim,sim
+110,P1071,2026-09-07,08:00,Ortopedia,sim,sim
+111,P1268,2026-10-02,08:30,Ortopedia,nao,sim
+112,P1350,2026-09-12,14:00,Ortopedia,sim,sim
+113,P1121,2026-10-26,15:30,Ortopedia,nao,sim
+114,P1294,2026-10-02,15:30,Clínica geral,sim,sim
+115,P1295,2026-10-03,17:30,Dermatologia,sim,nao
+116,P1333,2026-10-30,14:30,Clínica geral,nao,sim
+117,P1027,2026-10-21,12:30,Clínica geral,sim,sim
+118,P1121,2026-10-05,12:00,Dermatologia,sim,sim
+119,P1317,2026-10-13,09:30,Pediatria,sim,sim
+120,P1089,2026-10-13,10:30,Dermatologia,sim,sim
+121,P1186,2026-10-01,14:30,Pediatria,sim,sim
+122,P1339,2026-09-12,16:00,Ortopedia,nao,nao
+123,P1331,2026-10-28,15:00,Ortopedia,nao,sim
+124,P1085,2026-10-02,08:00,Ortopedia,sim,sim
+125,P1105,2026-09-15,13:00,Pediatria,nao,sim
+126,P1246,2026-10-06,17:30,Dermatologia,sim,sim
+127,P1129,2026-10-09,12:00,Pediatria,sim,sim
+128,P1054,2026-10-19,16:30,Pediatria,sim,sim
+129,P1001,2026-09-22,15:30,Clínica geral,sim,sim
+130,P1180,2026-10-07,10:00,Clínica geral,sim,sim
+131,P1057,2026-09-25,15:00,Dermatologia,nao,sim
+132,P1061,2026-10-06,17:00,Clínica geral,nao,nao
+133,P1205,2026-10-27,11:00,Pediatria,nao,sim
+134,P1379,2026-10-13,12:00,Ortopedia,sim,sim
+135,P1246,2026-10-01,14:30,Dermatologia,nao,sim
+136,P1226,2026-10-10,09:30,Dermatologia,sim,sim
+137,P1127,2026-10-21,17:00,Pediatria,nao,sim
+138,P1003,2026-10-26,15:30,Ortopedia,nao,sim
+139,P1020,2026-09-21,11:00,Pediatria,sim,sim
+140,P1203,2026-09-07,08:30,Clínica geral,sim,sim
+141,P1341,2026-10-05,10:00,Clínica geral,sim,sim
+142,P1119,2026-09-18,13:00,Dermatologia,sim,sim
+143,P1146,2026-10-27,17:30,Clínica geral,nao,sim
+144,P1370,2026-10-02,15:00,Clínica geral,nao,sim
+145,P1097,2026-09-12,16:30,Clínica geral,nao,sim
+146,P1306,2026-09-16,17:30,Clínica geral,sim,sim
+147,P1271,2026-10-13,17:00,Dermatologia,nao,sim
+148,P1252,2026-09-07,15:30,Clínica geral,sim,sim
+149,P1171,2026-09-18,17:30,Clínica geral,nao,sim
+150,P1157,2026-09-23,11:00,Clínica geral,nao,sim
+151,P1020,2026-09-21,17:30,Clínica geral,sim,sim
+152,P1265,2026-09-02,13:30,Clínica geral,sim,sim
+153,P1274,2026-10-10,12:00,Clínica geral,nao,nao
+154,P1290,2026-09-28,09:30,Dermatologia,sim,sim
+155,P1304,2026-10-30,09:00,Pediatria,nao,nao
+156,P1299,2026-09-30,14:00,Clínica geral,nao,sim
+157,P1289,2026-10-12,15:30,Dermatologia,nao,sim
+158,P1287,2026-10-26,11:00,Pediatria,nao,nao
+159,P1383,2026-10-24,11:00,Pediatria,nao,nao
+160,P1045,2026-09-23,13:30,Ortopedia,nao,sim
+161,P1205,2026-09-22,10:00,Clínica geral,sim,sim
+162,P1084,2026-10-21,17:30,Ortopedia,nao,nao
+163,P1263,2026-10-14,12:00,Ortopedia,sim,sim
+164,P1261,2026-09-14,15:00,Clínica geral,sim,sim
+165,P1367,2026-10-19,14:00,Ortopedia,sim,sim
+166,P1115,2026-10-14,17:30,Dermatologia,sim,sim
+167,P1135,2026-10-26,16:30,Dermatologia,sim,sim
+168,P1078,2026-10-14,12:30,Ortopedia,nao,nao
+169,P1169,2026-10-24,10:30,Ortopedia,sim,sim
+170,P1219,2026-10-05,12:00,Clínica geral,sim,sim
+171,P1204,2026-10-29,08:00,Dermatologia,nao,sim
+172,P1080,2026-10-23,12:00,Clínica geral,sim,nao
+173,P1063,2026-10-08,13:00,Pediatria,sim,sim
+174,P1191,2026-10-27,13:30,Dermatologia,sim,sim
+175,P1027,2026-09-16,16:00,Dermatologia,nao,nao
+176,P1331,2026-09-02,11:30,Pediatria,sim,sim
+177,P1221,2026-10-17,11:00,Ortopedia,sim,sim
+178,P1003,2026-10-21,10:00,Pediatria,nao,sim
+179,P1311,2026-09-04,08:30,Clínica geral,nao,sim
+180,P1117,2026-09-02,08:00,Dermatologia,sim,sim
+181,P1089,2026-10-27,17:00,Pediatria,nao,nao
+182,P1303,2026-10-26,10:00,Clínica geral,sim,sim
+183,P1139,2026-10-01,11:30,Dermatologia,nao,nao
+184,P1330,2026-10-15,11:30,Pediatria,sim,sim
+185,P1165,2026-09-22,13:00,Clínica geral,nao,sim
+186,P1211,2026-10-10,17:00,Pediatria,nao,sim
+187,P1065,2026-09-07,16:00,Clínica geral,nao,sim
+188,P1169,2026-10-19,11:30,Pediatria,nao,sim
+189,P1254,2026-10-17,09:30,Ortopedia,sim,sim
+190,P1321,2026-10-12,17:00,Ortopedia,nao,nao
+191,P1113,2026-10-30,11:30,Dermatologia,nao,sim
+192,P1230,2026-10-01,12:00,Ortopedia,nao,nao
+193,P1086,2026-09-26,14:30,Dermatologia,nao,sim
+194,P1280,2026-09-07,14:30,Pediatria,sim,sim
+195,P1226,2026-10-03,12:30,Dermatologia,nao,sim
+196,P1270,2026-09-21,16:00,Clínica geral,sim,sim
+197,P1258,2026-10-07,08:30,Ortopedia,nao,nao
+198,P1300,2026-10-07,16:30,Clínica geral,sim,sim
+199,P1383,2026-09-02,16:30,Clínica geral,nao,nao
+200,P1121,2026-10-02,13:30,Pediatria,sim,sim
+201,P1394,2026-10-12,10:30,Ortopedia,sim,sim
+202,P1321,2026-10-12,16:00,Pediatria,sim,sim
+203,P1138,2026-09-23,13:30,Dermatologia,sim,sim
+204,P1246,2026-09-08,17:00,Pediatria,sim,sim
+205,P1112,2026-10-24,17:00,Ortopedia,sim,sim
+206,P1241,2026-09-09,17:30,Dermatologia,sim,sim
+207,P1152,2026-10-29,15:00,Clínica geral,nao,sim
+208,P1205,2026-10-02,08:00,Ortopedia,sim,sim
+209,P1062,2026-10-26,17:00,Clínica geral,sim,sim
+210,P1273,2026-10-15,17:00,Dermatologia,sim,sim
+211,P1064,2026-09-05,10:30,Pediatria,nao,sim
+212,P1393,2026-09-11,17:00,Ortopedia,sim,sim
+213,P1301,2026-09-02,13:30,Ortopedia,nao,sim
+214,P1224,2026-10-03,17:30,Pediatria,nao,sim
+215,P1330,2026-09-12,09:30,Pediatria,sim,nao
+216,P1091,2026-10-19,12:30,Pediatria,nao,sim
+217,P1284,2026-10-21,10:00,Dermatologia,nao,sim
+218,P1234,2026-10-22,13:00,Pediatria,nao,sim
+219,P1233,2026-10-13,17:30,Pediatria,nao,sim
+220,P1340,2026-09-26,12:30,Dermatologia,sim,sim
+221,P1002,2026-09-08,11:30,Pediatria,sim,nao
+222,P1192,2026-10-19,16:00,Pediatria,nao,nao
+223,P1328,2026-09-28,14:00,Pediatria,sim,sim
+224,P1310,2026-10-20,13:30,Clínica geral,sim,sim
+225,P1370,2026-09-09,17:00,Clínica geral,nao,sim
+226,P1161,2026-09-07,14:00,Ortopedia,nao,nao
+227,P1325,2026-09-19,09:30,Pediatria,nao,sim
+228,P1203,2026-09-26,14:30,Dermatologia,sim,sim
+229,P1113,2026-10-15,11:00,Clínica geral,nao,nao
+230,P1397,2026-09-14,08:00,Clínica geral,sim,nao
+231,P1248,2026-10-17,13:00,Ortopedia,nao,nao
+232,P1341,2026-09-28,08:00,Pediatria,sim,sim
+233,P1101,2026-10-09,09:30,Pediatria,sim,sim
+234,P1050,2026-09-17,16:30,Clínica geral,nao,sim
+235,P1132,2026-09-03,09:30,Dermatologia,sim,nao
+236,P1038,2026-10-07,15:00,Dermatologia,sim,sim
+237,P1202,2026-09-07,14:00,Clínica geral,nao,sim
+238,P1033,2026-09-07,11:00,Pediatria,sim,sim
+239,P1036,2026-10-26,10:30,Clínica geral,sim,sim
+240,P1125,2026-09-26,10:30,Dermatologia,sim,sim
+241,P1166,2026-09-09,12:00,Clínica geral,nao,sim
+242,P1307,2026-10-26,11:00,Pediatria,nao,sim
+243,P1329,2026-10-19,15:00,Ortopedia,sim,sim
+244,P1311,2026-09-04,16:30,Pediatria,nao,sim
+245,P1270,2026-09-22,14:30,Ortopedia,sim,sim
+246,P1034,2026-09-17,08:00,Ortopedia,nao,sim
+247,P1347,2026-10-08,14:30,Dermatologia,nao,sim
+248,P1338,2026-09-29,09:30,Clínica geral,nao,sim
+249,P1077,2026-10-13,13:30,Pediatria,sim,sim
+250,P1273,2026-10-24,15:00,Dermatologia,sim,sim
+251,P1253,2026-09-07,17:30,Ortopedia,sim,sim
+252,P1348,2026-10-06,15:00,Ortopedia,sim,sim
+253,P1121,2026-10-26,16:00,Ortopedia,nao,nao
+254,P1176,2026-09-16,09:30,Pediatria,nao,sim
+255,P1339,2026-10-12,09:30,Pediatria,nao,sim
+256,P1020,2026-09-28,09:30,Clínica geral,nao,sim
+257,P1352,2026-10-19,15:30,Dermatologia,sim,nao
+258,P1154,2026-09-08,16:30,Dermatologia,sim,sim
+259,P1371,2026-09-28,08:00,Ortopedia,sim,sim
+260,P1284,2026-09-14,12:00,Clínica geral,sim,sim
+261,P1392,2026-09-09,09:00,Pediatria,sim,sim
+262,P1110,2026-09-12,12:30,Dermatologia,nao,sim
+263,P1260,2026-09-12,12:30,Clínica geral,sim,sim
+264,P1238,2026-10-12,08:30,Ortopedia,sim,sim
+265,P1136,2026-09-24,12:30,Clínica geral,nao,sim
+266,P1263,2026-09-23,14:00,Ortopedia,sim,nao
+267,P1072,2026-10-13,10:30,Clínica geral,sim,sim
+268,P1259,2026-09-29,13:30,Clínica geral,sim,sim
+269,P1350,2026-10-22,09:00,Ortopedia,nao,sim
+270,P1365,2026-09-30,15:00,Pediatria,nao,sim
+271,P1072,2026-10-01,09:00,Ortopedia,sim,sim
+272,P1231,2026-09-10,17:30,Clínica geral,nao,sim
+273,P1000,2026-10-05,09:00,Dermatologia,sim,sim
+274,P1397,2026-10-13,10:00,Pediatria,sim,sim
+275,P1276,2026-09-28,08:30,Dermatologia,nao,sim
+276,P1314,2026-10-20,12:30,Clínica geral,sim,sim
+277,P1266,2026-10-26,10:30,Pediatria,sim,sim
+278,P1378,2026-09-14,11:00,Dermatologia,sim,sim
+279,P1117,2026-10-24,17:30,Pediatria,sim,sim
+280,P1101,2026-10-26,15:30,Clínica geral,sim,sim
+281,P1101,2026-10-19,09:30,Dermatologia,sim,sim
+282,P1085,2026-10-26,14:00,Clínica geral,nao,sim
+283,P1037,2026-10-10,13:00,Clínica geral,nao,sim
+284,P1152,2026-09-29,11:00,Clínica geral,sim,sim
+285,P1025,2026-10-19,13:00,Dermatologia,sim,sim
+286,P1184,2026-10-07,08:30,Pediatria,nao,nao
+287,P1166,2026-10-23,11:30,Ortopedia,sim,sim
+288,P1055,2026-10-12,17:00,Pediatria,sim,sim
+289,P1309,2026-09-15,09:00,Pediatria,sim,sim
+290,P1234,2026-10-27,11:30,Ortopedia,sim,sim
+291,P1014,2026-09-16,09:00,Dermatologia,nao,nao
+292,P1143,2026-09-15,16:30,Ortopedia,nao,sim
+293,P1340,2026-10-12,14:30,Clínica geral,nao,nao
+294,P1270,2026-10-12,08:30,Clínica geral,sim,sim
+295,P1277,2026-10-24,17:30,Clínica geral,sim,sim
+296,P1328,2026-10-28,15:30,Dermatologia,sim,sim
+297,P1254,2026-09-07,11:00,Clínica geral,sim,sim
+298,P1250,2026-10-21,10:00,Pediatria,sim,sim
+299,P1371,2026-10-02,12:00,Clínica geral,sim,sim
+300,P1285,2026-09-03,16:00,Clínica geral,nao,sim
+301,P1335,2026-10-07,12:00,Clínica geral,nao,nao
+302,P1016,2026-09-30,12:30,Clínica geral,sim,sim
+303,P1378,2026-10-28,11:30,Clínica geral,sim,sim
+304,P1335,2026-10-12,08:30,Dermatologia,sim,nao
+305,P1017,2026-09-30,09:00,Clínica geral,sim,sim
+306,P1135,2026-09-14,08:30,Clínica geral,sim,sim
+307,P1039,2026-10-22,10:30,Pediatria,sim,sim
+308,P1154,2026-09-05,15:00,Clínica geral,nao,sim
+309,P1246,2026-10-12,09:30,Ortopedia,sim,sim
+310,P1248,2026-10-16,16:30,Clínica geral,sim,sim
+311,P1008,2026-10-16,11:30,Pediatria,nao,nao
+312,P1077,2026-09-16,08:00,Pediatria,sim,sim
+313,P1361,2026-10-30,09:30,Ortopedia,sim,sim
+314,P1178,2026-10-06,13:30,Ortopedia,nao,sim
+315,P1018,2026-09-30,15:30,Ortopedia,sim,sim
+316,P1116,2026-09-21,11:30,Clínica geral,nao,sim
+317,P1085,2026-09-28,12:30,Ortopedia,nao,sim
+318,P1002,2026-09-25,16:00,Clínica geral,sim,sim
+319,P1349,2026-10-29,13:00,Clínica geral,sim,sim
+320,P1384,2026-10-15,11:00,Dermatologia,nao,sim
+321,P1296,2026-09-08,15:00,Pediatria,sim,sim
+322,P1006,2026-10-15,12:00,Dermatologia,nao,nao
+323,P1311,2026-10-13,15:00,Ortopedia,sim,sim
+324,P1285,2026-10-15,11:00,Pediatria,nao,sim
+325,P1062,2026-09-18,11:00,Dermatologia,sim,sim
+326,P1042,2026-10-01,11:00,Pediatria,nao,sim
+327,P1102,2026-09-02,10:00,Ortopedia,sim,sim
+328,P1391,2026-09-25,16:30,Clínica geral,nao,sim
+329,P1095,2026-09-19,09:00,Dermatologia,nao,nao
+330,P1200,2026-10-23,14:30,Clínica geral,sim,sim
+331,P1156,2026-10-19,13:00,Ortopedia,nao,sim
+332,P1187,2026-09-18,16:30,Clínica geral,sim,sim
+333,P1369,2026-09-19,14:00,Pediatria,sim,sim
+334,P1352,2026-10-24,12:00,Dermatologia,sim,sim
+335,P1098,2026-09-08,08:30,Dermatologia,nao,sim
+336,P1371,2026-09-25,11:00,Clínica geral,nao,sim
+337,P1140,2026-09-03,12:30,Ortopedia,sim,sim
+338,P1256,2026-10-19,17:30,Clínica geral,nao,sim
+339,P1090,2026-09-25,12:30,Clínica geral,sim,sim
+340,P1006,2026-10-09,12:30,Pediatria,sim,sim
+341,P1339,2026-10-10,16:00,Pediatria,nao,sim
+342,P1388,2026-09-25,10:00,Clínica geral,sim,sim
+343,P1156,2026-09-28,08:00,Clínica geral,sim,nao
+344,P1095,2026-10-10,16:30,Ortopedia,sim,sim
+345,P1282,2026-09-21,16:30,Ortopedia,nao,sim
+346,P1014,2026-10-27,08:00,Clínica geral,nao,sim
+347,P1280,2026-10-13,10:30,Dermatologia,sim,sim
+348,P1099,2026-09-09,13:30,Pediatria,nao,sim
+349,P1027,2026-09-08,15:00,Ortopedia,sim,sim
+350,P1069,2026-10-21,10:30,Clínica geral,nao,nao
+351,P1393,2026-09-30,13:00,Clínica geral,sim,sim
+352,P1011,2026-10-12,11:00,Clínica geral,nao,sim
+353,P1212,2026-10-26,09:00,Clínica geral,sim,sim
+354,P1297,2026-10-05,09:00,Clínica geral,nao,sim
+355,P1245,2026-09-21,15:30,Pediatria,sim,nao
+356,P1057,2026-09-01,12:30,Clínica geral,nao,nao
+357,P1134,2026-10-30,10:30,Ortopedia,sim,sim
+358,P1003,2026-09-25,08:00,Clínica geral,nao,sim
+359,P1005,2026-10-05,17:30,Clínica geral,sim,sim
+360,P1356,2026-09-10,13:30,Dermatologia,sim,sim
+361,P1145,2026-09-14,13:30,Clínica geral,sim,sim
+362,P1079,2026-10-01,09:30,Dermatologia,sim,sim
+363,P1154,2026-10-22,15:00,Pediatria,nao,sim
+364,P1169,2026-09-17,17:30,Clínica geral,sim,nao
+365,P1138,2026-09-14,16:00,Pediatria,nao,nao
+366,P1384,2026-10-13,12:30,Clínica geral,sim,sim
+367,P1154,2026-09-07,11:00,Dermatologia,nao,sim
+368,P1281,2026-09-15,16:00,Dermatologia,nao,sim
+369,P1389,2026-10-20,14:00,Ortopedia,sim,sim
+370,P1290,2026-09-07,14:30,Ortopedia,nao,sim
+371,P1178,2026-10-12,13:00,Ortopedia,sim,sim
+372,P1307,2026-09-07,08:30,Pediatria,sim,sim
+373,P1019,2026-09-17,16:00,Pediatria,nao,sim
+374,P1345,2026-10-01,14:30,Clínica geral,sim,sim
+375,P1382,2026-10-22,08:30,Clínica geral,sim,sim
+376,P1386,2026-10-01,14:30,Ortopedia,nao,nao
+377,P1019,2026-10-14,12:00,Ortopedia,sim,sim
+378,P1026,2026-09-01,14:30,Clínica geral,sim,sim
+379,P1363,2026-10-08,11:30,Clínica geral,nao,sim
+380,P1390,2026-10-17,10:30,Pediatria,nao,sim
+381,P1277,2026-10-05,12:30,Dermatologia,nao,sim
+382,P1328,2026-10-10,16:00,Pediatria,sim,sim
+383,P1167,2026-09-23,15:30,Ortopedia,nao,sim
+384,P1176,2026-09-24,12:30,Clínica geral,sim,sim
+385,P1303,2026-09-17,17:30,Clínica geral,sim,sim
+386,P1076,2026-09-25,12:30,Ortopedia,sim,sim
+387,P1217,2026-10-19,10:30,Dermatologia,sim,sim
+388,P1047,2026-09-01,12:00,Clínica geral,nao,sim
+389,P1395,2026-10-28,17:00,Pediatria,nao,sim
+390,P1338,2026-10-30,11:30,Clínica geral,sim,sim
+391,P1239,2026-09-15,13:00,Clínica geral,sim,sim
+392,P1287,2026-09-02,09:30,Ortopedia,nao,sim
+393,P1233,2026-10-23,12:00,Clínica geral,sim,sim
+394,P1170,2026-09-21,09:00,Clínica geral,sim,sim
+395,P1090,2026-10-09,13:00,Clínica geral,sim,sim
+396,P1147,2026-10-05,09:30,Pediatria,sim,sim
+397,P1054,2026-10-17,13:30,Ortopedia,nao,nao
+398,P1242,2026-09-22,10:30,Clínica geral,sim,sim
+399,P1155,2026-10-12,12:30,Pediatria,sim,sim
+400,P1326,2026-09-24,14:30,Pediatria,nao,sim
+401,P1299,2026-10-20,11:00,Clínica geral,nao,sim
+402,P1130,2026-09-21,08:30,Clínica geral,sim,sim
+403,P1166,2026-09-03,17:30,Clínica geral,nao,sim
+404,P1066,2026-10-12,16:30,Ortopedia,nao,sim
+405,P1024,2026-10-03,12:00,Clínica geral,sim,sim
+406,P1071,2026-09-17,15:30,Clínica geral,sim,sim
+407,P1379,2026-09-01,13:30,Clínica geral,nao,sim
+408,P1145,2026-10-27,08:30,Pediatria,nao,sim
+409,P1012,2026-10-05,08:30,Pediatria,sim,sim
+410,P1079,2026-10-26,13:00,Pediatria,nao,sim
+411,P1296,2026-09-10,10:00,Ortopedia,nao,sim
+412,P1315,2026-10-27,08:00,Pediatria,sim,sim
+413,P1378,2026-10-07,09:30,Clínica geral,sim,sim
+414,P1121,2026-09-05,15:00,Clínica geral,sim,sim
+415,P1046,2026-10-21,11:30,Clínica geral,sim,sim
+416,P1311,2026-09-16,08:00,Ortopedia,nao,sim
+417,P1230,2026-10-27,14:00,Clínica geral,sim,sim
+418,P1062,2026-10-12,14:30,Pediatria,sim,sim
+419,P1371,2026-09-17,11:00,Clínica geral,nao,nao
+420,P1398,2026-09-18,11:00,Pediatria,sim,sim
+421,P1315,2026-10-16,08:30,Clínica geral,nao,nao
+422,P1182,2026-10-19,16:00,Pediatria,nao,sim
+423,P1183,2026-09-25,12:30,Ortopedia,sim,sim
+424,P1285,2026-10-02,08:00,Ortopedia,sim,sim
+425,P1261,2026-10-14,15:30,Clínica geral,nao,sim
+426,P1228,2026-09-24,15:30,Clínica geral,sim,sim
+427,P1120,2026-09-11,10:00,Ortopedia,nao,sim
+428,P1135,2026-09-17,08:30,Clínica geral,sim,sim
+429,P1373,2026-10-21,11:00,Dermatologia,sim,sim
+430,P1105,2026-10-22,14:30,Clínica geral,nao,sim
+431,P1122,2026-09-02,10:00,Ortopedia,sim,sim
+432,P1045,2026-09-08,13:30,Clínica geral,nao,nao
+433,P1260,2026-10-12,14:00,Clínica geral,sim,sim
+434,P1054,2026-10-19,12:00,Clínica geral,nao,sim
+435,P1142,2026-09-10,15:30,Ortopedia,nao,sim
+436,P1087,2026-09-11,10:00,Pediatria,sim,sim
+437,P1100,2026-09-09,10:00,Dermatologia,sim,sim
+438,P1227,2026-10-30,14:30,Pediatria,nao,sim
+439,P1176,2026-10-06,08:00,Clínica geral,sim,sim
+440,P1045,2026-10-23,08:30,Clínica geral,sim,sim
+441,P1045,2026-10-29,13:00,Clínica geral,sim,sim
+442,P1170,2026-09-21,14:30,Ortopedia,sim,sim
+443,P1319,2026-09-21,11:00,Clínica geral,sim,sim
+444,P1155,2026-09-29,15:30,Dermatologia,nao,nao
+445,P1022,2026-10-12,12:00,Clínica geral,sim,sim
+446,P1233,2026-09-14,16:30,Dermatologia,sim,sim
+447,P1292,2026-09-28,13:00,Pediatria,sim,sim
+448,P1007,2026-10-08,17:30,Clínica geral,sim,sim
+449,P1293,2026-09-29,14:00,Clínica geral,nao,sim
+450,P1187,2026-09-03,14:00,Clínica geral,nao,sim
+451,P1220,2026-09-28,10:00,Dermatologia,sim,nao
+452,P1184,2026-09-05,09:00,Clínica geral,nao,sim
+453,P1378,2026-10-10,13:00,Pediatria,sim,sim
+454,P1084,2026-09-30,12:00,Dermatologia,sim,sim
+455,P1191,2026-10-05,11:00,Pediatria,sim,sim
+456,P1339,2026-09-07,12:00,Pediatria,nao,sim
+457,P1210,2026-10-26,13:00,Clínica geral,nao,sim
+458,P1275,2026-10-16,17:30,Clínica geral,sim,sim
+459,P1048,2026-10-20,16:30,Clínica geral,sim,sim
+460,P1359,2026-09-29,11:30,Ortopedia,sim,sim
+461,P1274,2026-10-30,15:30,Pediatria,nao,nao
+462,P1379,2026-10-03,09:00,Dermatologia,sim,sim
+463,P1251,2026-10-07,16:00,Ortopedia,nao,sim
+464,P1062,2026-09-12,13:30,Clínica geral,nao,nao
+465,P1287,2026-09-04,09:30,Clínica geral,sim,sim
+466,P1014,2026-09-28,13:00,Pediatria,sim,sim
+467,P1162,2026-10-12,15:00,Ortopedia,sim,sim
+468,P1296,2026-09-22,11:00,Clínica geral,nao,nao
+469,P1001,2026-10-21,08:30,Ortopedia,sim,sim
+470,P1039,2026-10-24,11:30,Pediatria,nao,sim
+471,P1296,2026-10-20,13:30,Clínica geral,nao,sim
+472,P1371,2026-09-14,15:00,Ortopedia,sim,sim
+473,P1328,2026-10-13,16:30,Pediatria,sim,sim
+474,P1189,2026-09-03,12:30,Pediatria,sim,sim
+475,P1174,2026-10-27,08:00,Pediatria,nao,nao
+476,P1256,2026-10-26,16:00,Ortopedia,sim,sim
+477,P1002,2026-10-17,16:30,Dermatologia,sim,sim
+478,P1031,2026-10-05,12:00,Clínica geral,sim,sim
+479,P1122,2026-10-23,16:30,Ortopedia,sim,sim
+480,P1101,2026-10-02,17:30,Ortopedia,nao,sim
+481,P1281,2026-10-01,17:00,Ortopedia,sim,sim
+482,P1263,2026-09-01,16:00,Dermatologia,sim,sim
+483,P1246,2026-10-03,08:00,Clínica geral,sim,sim
+484,P1013,2026-09-22,13:30,Clínica geral,sim,sim
+485,P1321,2026-09-10,14:30,Clínica geral,sim,sim
+486,P1139,2026-10-10,15:00,Clínica geral,sim,sim
+487,P1176,2026-10-08,09:30,Clínica geral,sim,sim
+488,P1153,2026-10-26,17:30,Pediatria,sim,nao
+489,P1268,2026-09-03,09:30,Clínica geral,sim,sim
+490,P1282,2026-09-16,16:30,Dermatologia,sim,sim
+491,P1091,2026-09-30,10:00,Ortopedia,sim,sim
+492,P1059,2026-09-12,09:00,Dermatologia,nao,nao
+493,P1275,2026-10-09,16:30,Ortopedia,nao,sim
+494,P1079,2026-09-24,08:00,Dermatologia,sim,sim
+495,P1004,2026-10-06,12:30,Ortopedia,nao,nao
+496,P1335,2026-10-02,14:30,Clínica geral,nao,sim
+497,P1347,2026-09-26,15:30,Pediatria,nao,sim
+498,P1295,2026-09-09,13:00,Clínica geral,sim,sim
+499,P1273,2026-10-08,12:00,Clínica geral,sim,sim
+500,P1071,2026-09-28,09:00,Ortopedia,sim,nao

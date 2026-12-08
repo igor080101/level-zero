@@ -40,7 +40,7 @@ function List() {
               </div>
               <h2>{m.t}</h2>
               <p style={{ color: "var(--mut)" }}>{f.prob}</p>
-              <div className="actions"><Link className="btn line" href={`/missoes/${id}`}>Abrir história</Link></div>
+              <div className="actions">{f.slug && <a className="btn gold" href={`/p/${f.slug}`} target="_blank" rel="noopener">Página pública</a>}<Link className="btn line" href={`/missoes/${id}`}>{f.slug ? "Abrir missão" : "Publicar projeto"}</Link></div>
             </article>
           );
         })}

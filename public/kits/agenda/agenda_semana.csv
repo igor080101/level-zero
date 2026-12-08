@@ -1,0 +1,212 @@
+data,dia_semana,barbeiro,inicio,servico,cliente
+2026-11-16,segunda,Diego,09:30,Barba,Gui
+2026-11-16,segunda,Diego,09:50,Corte,Caio
+2026-11-16,segunda,Diego,10:50,Corte,Gui
+2026-11-16,segunda,Diego,11:35,Barba,Nico
+2026-11-16,segunda,Diego,11:55,Corte,Otávio
+2026-11-16,segunda,Diego,12:25,Corte,Fábio
+2026-11-16,segunda,Diego,13:40,Corte + barba,Caio
+2026-11-16,segunda,Diego,14:55,Corte,Paulo
+2026-11-16,segunda,Diego,14:55,Corte,Rui
+2026-11-16,segunda,Diego,15:25,Corte + barba,João
+2026-11-16,segunda,Diego,16:40,Corte + barba,Davi
+2026-11-16,segunda,Diego,17:55,Corte,Kaio
+2026-11-16,segunda,Léo,09:15,Corte,Caio
+2026-11-16,segunda,Léo,10:15,Barba,Kaio
+2026-11-16,segunda,Léo,10:35,Barba,Vitor
+2026-11-16,segunda,Léo,11:10,Barba,Otávio
+2026-11-16,segunda,Léo,11:30,Corte + barba,Igor
+2026-11-16,segunda,Léo,12:30,Barba,Caio
+2026-11-16,segunda,Léo,12:50,Corte + barba,João
+2026-11-16,segunda,Léo,14:20,Barba,Otávio
+2026-11-16,segunda,Léo,14:40,Corte + barba,Lucas
+2026-11-16,segunda,Léo,15:25,Corte + barba,Lucas
+2026-11-16,segunda,Léo,16:10,Barba,Paulo
+2026-11-16,segunda,Léo,16:30,Corte,João
+2026-11-16,segunda,Léo,17:00,Corte + barba,Matheus
+2026-11-16,segunda,Léo,18:00,Corte + barba,Paulo
+2026-11-16,segunda,Rafa,09:00,Corte + barba,Matheus
+2026-11-16,segunda,Rafa,10:30,Corte,Saulo
+2026-11-16,segunda,Rafa,11:00,Corte,Bruno
+2026-11-16,segunda,Rafa,12:00,Corte,Caio
+2026-11-16,segunda,Rafa,12:45,Corte,Hugo
+2026-11-16,segunda,Rafa,13:15,Barba,Bruno
+2026-11-16,segunda,Rafa,14:05,Corte,Hugo
+2026-11-16,segunda,Rafa,15:20,Barba,Bruno
+2026-11-16,segunda,Rafa,16:10,Barba,Bruno
+2026-11-16,segunda,Rafa,16:30,Corte,Edu
+2026-11-16,segunda,Rafa,17:00,Corte,Saulo
+2026-11-16,segunda,Rafa,17:30,Barba,Saulo
+2026-11-17,terça,Diego,09:00,Corte,Saulo
+2026-11-17,terça,Diego,09:45,Corte,Matheus
+2026-11-17,terça,Diego,10:15,Corte,Matheus
+2026-11-17,terça,Diego,10:45,Corte,Gui
+2026-11-17,terça,Diego,11:30,Corte,Kaio
+2026-11-17,terça,Diego,12:30,Corte,Ana
+2026-11-17,terça,Diego,12:30,Corte,Ana
+2026-11-17,terça,Diego,13:30,Corte,Davi
+2026-11-17,terça,Diego,14:00,Barba,Caio
+2026-11-17,terça,Diego,14:20,Barba,Edu
+2026-11-17,terça,Diego,15:25,Corte,Lucas
+2026-11-17,terça,Diego,16:25,Corte,Davi
+2026-11-17,terça,Diego,16:55,Corte + barba,Otávio
+2026-11-17,terça,Diego,17:55,Corte,Caio
+2026-11-17,terça,Diego,18:25,Corte,Kaio
+2026-11-17,terça,Léo,09:45,Corte,Ana
+2026-11-17,terça,Léo,10:15,Corte + barba,Rui
+2026-11-17,terça,Léo,11:00,Corte,Saulo
+2026-11-17,terça,Léo,11:30,Corte + barba,João
+2026-11-17,terça,Léo,13:00,Corte + barba,Igor
+2026-11-17,terça,Léo,14:15,Corte,Fábio
+2026-11-17,terça,Léo,14:45,Corte + barba,Saulo
+2026-11-17,terça,Léo,15:00,Barba,Hugo
+2026-11-17,terça,Léo,16:00,Corte + barba,Kaio
+2026-11-17,terça,Léo,17:30,Corte,Gui
+2026-11-17,terça,Léo,18:00,Corte + barba,Hugo
+2026-11-17,terça,Rafa,09:15,Barba,Edu
+2026-11-17,terça,Rafa,09:50,Corte + barba,Igor
+2026-11-17,terça,Rafa,11:20,Corte,Lucas
+2026-11-17,terça,Rafa,12:35,Corte + barba,Hugo
+2026-11-17,terça,Rafa,13:20,Corte,Edu
+2026-11-17,terça,Rafa,13:50,Barba,Ana
+2026-11-17,terça,Rafa,14:25,Corte + barba,Fábio
+2026-11-17,terça,Rafa,15:10,Corte,Edu
+2026-11-17,terça,Rafa,15:55,Barba,Vitor
+2026-11-17,terça,Rafa,16:45,Corte,Edu
+2026-11-17,terça,Rafa,18:00,Corte + barba,Vitor
+2026-11-18,quarta,Diego,09:00,Corte + barba,Fábio
+2026-11-18,quarta,Diego,09:45,Corte,Téo
+2026-11-18,quarta,Diego,10:30,Corte + barba,Edu
+2026-11-18,quarta,Diego,11:45,Corte + barba,Paulo
+2026-11-18,quarta,Diego,13:15,Corte + barba,Edu
+2026-11-18,quarta,Diego,14:30,Barba,Ana
+2026-11-18,quarta,Diego,14:50,Corte + barba,Davi
+2026-11-18,quarta,Diego,16:05,Corte + barba,Edu
+2026-11-18,quarta,Diego,17:05,Corte + barba,Gui
+2026-11-18,quarta,Diego,17:50,Corte,Gui
+2026-11-18,quarta,Diego,18:20,Barba,Téo
+2026-11-18,quarta,Léo,09:15,Corte + barba,Bruno
+2026-11-18,quarta,Léo,10:45,Corte,Otávio
+2026-11-18,quarta,Léo,12:00,Barba,Rui
+2026-11-18,quarta,Léo,12:35,Corte + barba,Rui
+2026-11-18,quarta,Léo,13:20,Barba,Rui
+2026-11-18,quarta,Léo,13:30,Barba,Matheus
+2026-11-18,quarta,Léo,14:10,Corte,Otávio
+2026-11-18,quarta,Léo,14:40,Barba,Edu
+2026-11-18,quarta,Léo,15:00,Corte,Vitor
+2026-11-18,quarta,Léo,16:15,Corte,Bruno
+2026-11-18,quarta,Léo,16:45,Barba,Rui
+2026-11-18,quarta,Léo,17:35,Corte,Davi
+2026-11-18,quarta,Rafa,09:00,Corte + barba,Ana
+2026-11-18,quarta,Rafa,09:45,Corte,Gui
+2026-11-18,quarta,Rafa,11:00,Barba,Lucas
+2026-11-18,quarta,Rafa,11:35,Corte + barba,Lucas
+2026-11-18,quarta,Rafa,12:20,Corte,Davi
+2026-11-18,quarta,Rafa,12:50,Corte,Kaio
+2026-11-18,quarta,Rafa,13:20,Corte,Vitor
+2026-11-18,quarta,Rafa,13:50,Corte,Lucas
+2026-11-18,quarta,Rafa,15:05,Corte,Davi
+2026-11-18,quarta,Rafa,15:50,Corte + barba,Gui
+2026-11-18,quarta,Rafa,16:50,Corte + barba,Nico
+2026-11-18,quarta,Rafa,18:20,Corte,Matheus
+2026-11-19,quinta,Diego,09:45,Barba,Edu
+2026-11-19,quinta,Diego,10:05,Corte + barba,Otávio
+2026-11-19,quinta,Diego,10:50,Corte + barba,Davi
+2026-11-19,quinta,Diego,11:50,Corte + barba,Fábio
+2026-11-19,quinta,Diego,13:20,Corte + barba,Fábio
+2026-11-19,quinta,Diego,14:50,Corte,Rui
+2026-11-19,quinta,Diego,15:35,Corte,Gui
+2026-11-19,quinta,Diego,16:05,Corte,Lucas
+2026-11-19,quinta,Diego,16:35,Corte,Otávio
+2026-11-19,quinta,Diego,17:20,Corte + barba,Matheus
+2026-11-19,quinta,Diego,18:05,Barba,João
+2026-11-19,quinta,Léo,09:00,Corte + barba,Hugo
+2026-11-19,quinta,Léo,09:10,Barba,Edu
+2026-11-19,quinta,Léo,09:45,Corte,Igor
+2026-11-19,quinta,Léo,10:15,Corte + barba,Fábio
+2026-11-19,quinta,Léo,11:00,Corte + barba,Nico
+2026-11-19,quinta,Léo,12:30,Corte + barba,Igor
+2026-11-19,quinta,Léo,13:30,Corte,Rui
+2026-11-19,quinta,Léo,14:30,Corte,Kaio
+2026-11-19,quinta,Léo,15:00,Corte,Fábio
+2026-11-19,quinta,Léo,15:45,Corte + barba,Igor
+2026-11-19,quinta,Léo,16:30,Barba,Igor
+2026-11-19,quinta,Léo,16:50,Barba,Hugo
+2026-11-19,quinta,Léo,17:10,Corte,Davi
+2026-11-19,quinta,Léo,17:55,Corte,Saulo
+2026-11-19,quinta,Rafa,09:00,Corte,Davi
+2026-11-19,quinta,Rafa,10:00,Corte,Ana
+2026-11-19,quinta,Rafa,10:30,Corte,Vitor
+2026-11-19,quinta,Rafa,11:30,Barba,Gui
+2026-11-19,quinta,Rafa,12:35,Corte,Rui
+2026-11-19,quinta,Rafa,13:35,Corte + barba,Rui
+2026-11-19,quinta,Rafa,14:20,Barba,Igor
+2026-11-19,quinta,Rafa,15:10,Corte + barba,Gui
+2026-11-19,quinta,Rafa,16:10,Corte,Davi
+2026-11-19,quinta,Rafa,16:55,Corte,Caio
+2026-11-19,quinta,Rafa,17:10,Barba,Davi
+2026-11-19,quinta,Rafa,18:10,Corte,Caio
+2026-11-19,quinta,Rafa,18:40,Barba,Davi
+2026-11-19,quinta,Rafa,18:40,Corte,Téo
+2026-11-20,sexta,Diego,09:00,Corte + barba,Kaio
+2026-11-20,sexta,Diego,09:45,Corte + barba,Edu
+2026-11-20,sexta,Diego,10:45,Corte + barba,Bruno
+2026-11-20,sexta,Diego,11:30,Corte,Igor
+2026-11-20,sexta,Diego,12:15,Corte,Caio
+2026-11-20,sexta,Diego,13:30,Corte + barba,Rui
+2026-11-20,sexta,Diego,15:00,Corte + barba,Vitor
+2026-11-20,sexta,Diego,15:45,Barba,Bruno
+2026-11-20,sexta,Diego,16:20,Corte,Igor
+2026-11-20,sexta,Diego,17:05,Corte,Lucas
+2026-11-20,sexta,Diego,17:35,Corte + barba,Saulo
+2026-11-20,sexta,Diego,18:20,Corte,João
+2026-11-20,sexta,Léo,09:00,Corte,Caio
+2026-11-20,sexta,Léo,09:45,Corte,Gui
+2026-11-20,sexta,Léo,10:15,Barba,Ana
+2026-11-20,sexta,Léo,10:35,Corte,Caio
+2026-11-20,sexta,Léo,11:05,Corte,Bruno
+2026-11-20,sexta,Léo,11:50,Corte,João
+2026-11-20,sexta,Léo,13:05,Corte,Téo
+2026-11-20,sexta,Léo,14:05,Corte + barba,Edu
+2026-11-20,sexta,Léo,15:35,Corte + barba,Vitor
+2026-11-20,sexta,Léo,16:35,Corte + barba,Paulo
+2026-11-20,sexta,Léo,17:20,Corte,Vitor
+2026-11-20,sexta,Rafa,09:00,Barba,Bruno
+2026-11-20,sexta,Rafa,09:50,Corte + barba,Davi
+2026-11-20,sexta,Rafa,10:35,Corte,Fábio
+2026-11-20,sexta,Rafa,11:05,Corte + barba,João
+2026-11-20,sexta,Rafa,12:20,Corte + barba,João
+2026-11-20,sexta,Rafa,13:20,Barba,Fábio
+2026-11-20,sexta,Rafa,13:40,Corte,Ana
+2026-11-20,sexta,Rafa,14:10,Corte,Ana
+2026-11-20,sexta,Rafa,15:25,Barba,Gui
+2026-11-20,sexta,Rafa,16:15,Corte,Otávio
+2026-11-20,sexta,Rafa,16:45,Barba,Nico
+2026-11-20,sexta,Rafa,17:50,Corte,Matheus
+2026-11-21,sábado,Diego,09:30,Corte,Ana
+2026-11-21,sábado,Diego,10:45,Barba,Hugo
+2026-11-21,sábado,Diego,11:20,Corte,Otávio
+2026-11-21,sábado,Diego,11:50,Corte + barba,Rui
+2026-11-21,sábado,Diego,13:05,Corte,Rui
+2026-11-21,sábado,Diego,13:35,Corte + barba,Paulo
+2026-11-21,sábado,Diego,14:20,Corte + barba,Igor
+2026-11-21,sábado,Diego,15:05,Corte + barba,Gui
+2026-11-21,sábado,Diego,15:50,Corte + barba,Otávio
+2026-11-21,sábado,Léo,09:00,Corte,João
+2026-11-21,sábado,Léo,09:30,Barba,Gui
+2026-11-21,sábado,Léo,09:50,Barba,Kaio
+2026-11-21,sábado,Léo,10:10,Barba,João
+2026-11-21,sábado,Léo,11:00,Barba,Ana
+2026-11-21,sábado,Léo,11:35,Corte,Igor
+2026-11-21,sábado,Léo,12:50,Corte,Gui
+2026-11-21,sábado,Léo,14:05,Corte,Rui
+2026-11-21,sábado,Léo,14:35,Corte,Otávio
+2026-11-21,sábado,Léo,15:05,Corte + barba,Saulo
+2026-11-21,sábado,Léo,15:50,Corte,Caio
+2026-11-21,sábado,Rafa,09:45,Corte + barba,Nico
+2026-11-21,sábado,Rafa,11:15,Corte + barba,Rui
+2026-11-21,sábado,Rafa,12:00,Corte + barba,Rui
+2026-11-21,sábado,Rafa,13:15,Corte + barba,Ana
+2026-11-21,sábado,Rafa,14:45,Barba,Hugo
+2026-11-21,sábado,Rafa,15:05,Corte,Edu
+2026-11-21,sábado,Rafa,16:20,Corte,Davi

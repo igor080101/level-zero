@@ -23,23 +23,30 @@ O Level Zero transforma o projeto de portfólio numa **missão**. Cada missão t
 
 ## Como funciona
 
-| Nível | Etapa | O que a pessoa entrega |
-|:---:|---|---|
-| **0** | Entender o problema | O problema em uma frase, sem citar tecnologia, e quem sofre com ele |
-| **1** | Construir a solução | O escopo mínimo, os critérios de aceite atendidos e a stack usada |
-| **2** | Medir o impacto | Uma métrica de sucesso, com o antes e o depois |
-| **3** | Contar a história | O texto gerado para README, LinkedIn e entrevista no formato STAR |
+Cada missão traz um cliente fictício com um problema real, um **kit de dados** para baixar e quatro níveis:
 
-Cada nível tem validações e dicas de entrevistador. Por exemplo: se a frase do problema cita uma tecnologia, o app avisa que ela descreve a solução, não o problema. Cada nível concluído vale XP.
+| Nível | Etapa | O que a pessoa entrega | Como é validado |
+|:---:|---|---|---|
+| **0** | Entender o problema | Três respostas tiradas dos dados e o problema em uma frase | As respostas são conferidas com os dados do kit |
+| **1** | Construir a solução | Repositório no GitHub (e site publicado no Front-end) ou dois documentos em Produto | O app consulta o GitHub: repositório público, com README e commits feitos durante a missão |
+| **2** | Medir e se adaptar | Resposta a uma mudança de requisito do cliente e a métrica de antes e depois | Campos obrigatórios com conteúdo mínimo |
+| **3** | Avaliar e publicar | Autoavaliação em uma rubrica, comparação com a resposta modelo e a página pública do projeto | A resposta modelo só libera depois da autoavaliação |
+
+No fim, a pessoa publica uma **página pública do projeto** (`/p/<slug>`) e compartilha no LinkedIn com o post já escrito.
+
+São 12 missões, três por área: Dados, Front-end, Back-end e Produto.
 
 ## Funcionalidades
 
 - **Login** com Google ou link mágico por e-mail (Supabase Auth)
-- **Catálogo de missões** com filtro por área: Dados, Front-end, Back-end e Produto
-- **Área da missão** com briefing do cliente, trilha de níveis e salvamento automático
-- **Gerador de histórias** em três formatos, com botão de copiar
-- **Perguntas prováveis de entrevista** para cada missão
-- **Portfólio** com as missões concluídas
+- **12 missões** com filtro por área, briefing em forma de e-mail do cliente e kit de dados em CSV
+- **Perguntas de verificação** com resposta conferida a partir dos dados
+- **Verificação do repositório** pela API pública do GitHub
+- **Reviravolta** no meio da missão, como num projeto real
+- **Rubrica de autoavaliação** e **resposta modelo** para comparar
+- **Página pública do projeto** e compartilhamento no LinkedIn
+- **README e resposta STAR** gerados a partir do que a pessoa fez
+- **Portfólio** com as missões concluídas e os links públicos
 - **Avaliação** com nota e comentário por missão
 - **Painel de administração** com métricas de validação: cadastros, ativação, conclusão, funil por nível e comentários
 
@@ -62,6 +69,7 @@ O app é um front-end Next.js (App Router) que conversa direto com o Supabase pe
 | `profiles` | Um perfil por usuário, criado por gatilho no cadastro, com a flag `is_admin` | A própria pessoa; admins leem todos |
 | `progress` | Progresso por missão: níveis concluídos, respostas e nível atual | A própria pessoa; admins leem todos |
 | `feedback` | Nota de 1 a 5 e comentário por missão | A própria pessoa; admins leem todos |
+| `showcases` | Página pública de cada projeto publicado | Qualquer pessoa lê; só o dono cria e edita |
 
 ### Segurança
 
@@ -118,31 +126,41 @@ components/
   AppProvider.js       sessão, perfil, progresso e salvamento automático
   Guard.js             proteção de rotas e da área de admin
   Header.js, Logo.js   navegação e identidade visual
+  p/[slug]/            página pública do projeto
 lib/
-  missions.js          missões, validação dos níveis e gerador de histórias
+  missions.js          missões, verificação das respostas, validação dos níveis e gerador de histórias
+  verify.js            verificação do repositório no GitHub
   supabase.js          cliente do Supabase
+public/kits/           kits de dados de cada missão (CSV)
+scripts/gerar_kits.py  gera os kits e imprime as respostas
 supabase/
   schema.sql           tabelas, gatilho, políticas de RLS e grants
 ```
 
 ## Criar uma missão
 
-As missões ficam em `lib/missions.js`. Cada uma é um objeto com:
+As missões ficam em `lib/missions.js` e os dados em `public/kits/<missao>/`.
+
+1. Escreva o gerador dos dados em `scripts/gerar_kits.py` (os dados são fictícios e usam semente fixa, para serem reprodutíveis).
+2. Rode `python3 scripts/gerar_kits.py`: ele grava os CSVs e imprime as respostas das perguntas de verificação.
+3. Crie o objeto da missão em `lib/missions.js`:
 
 | Campo | Descrição |
 |---|---|
-| `id`, `area`, `t`, `h` | Identificador, área, título e tempo estimado |
-| `cli`, `ctx`, `dor`, `dados`, `rest` | O briefing: cliente, contexto, dor, dados disponíveis e restrições |
-| `feats` | Funcionalidades candidatas ao MVP, das essenciais às que são escopo demais |
-| `crit` | Critérios de aceite |
-| `mets` | Métricas de impacto que a pessoa pode escolher |
+| `id`, `area`, `t`, `h`, `time` | Identificador, área, título, tempo total e tempo de cada nível |
+| `cli`, `email`, `rest` | Cliente, e-mail do cliente com o pedido e a restrição principal |
+| `kit` | Arquivos do kit e a descrição de cada um |
+| `checks` | Perguntas de verificação: numéricas (`ans`, `tol`, `unit`) ou de escolha (`opts`, `ans`) |
+| `deliver`, `links` | `code` (repositório), `web` (repositório e site) ou `product` (dois links com estes rótulos) |
+| `feats`, `crit`, `mets` | Funcionalidades candidatas ao MVP, critérios de aceite e métricas |
+| `twist` | A mudança de requisito do nível 2 |
+| `model` | A resposta modelo: problema, escopo, métrica e reviravolta |
 | `qs` | Perguntas prováveis de entrevista |
-
-As missões atuais usam clientes e dados fictícios, criados para o exercício.
 
 ## Próximos passos
 
-- [ ] Ampliar o catálogo de missões nas quatro áreas
+- [ ] Correção automática do código por testes, etapa por etapa
+- [ ] Feedback por IA no problema e na história
 - [ ] Revisão do portfólio por mentores e simulação de entrevista
 - [ ] Missões patrocinadas por empresas com problemas reais
 - [ ] Versão em espanhol
