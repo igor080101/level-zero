@@ -100,6 +100,7 @@ O app abre em `http://localhost:3000`.
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase > botão **Connect**, ou Project Settings > Data API > Project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase > Project Settings > API Keys > **Publishable key** (`sb_publishable_...`) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Opcional. E-mail mostrado na faixa "Para empresas" da landing; sem ele, a faixa não aparece |
 
 A variável mantém o nome `ANON_KEY` por compatibilidade, mas deve receber a publishable key, que substitui a antiga anon key com os mesmos privilégios.
 
