@@ -144,6 +144,11 @@ returns jsonb language sql stable security definer set search_path = public as $
   where p.handle = lower(p_handle) and p.is_public;
 $$;
 grant update (name, handle, is_public, headline, seeking, contact_url, featured) on public.profiles to authenticated;
+-- Contas criadas antes do gatilho de perfil podem criar a própria linha (nunca como admin).
+drop policy if exists "perfil: criar o proprio" on public.profiles;
+create policy "perfil: criar o proprio" on public.profiles
+  for insert with check (id = auth.uid());
+grant insert (id, email, name, handle, is_public, headline, seeking, contact_url, featured) on public.profiles to authenticated;
 revoke all on function public.public_profile(text) from public;
 grant execute on function public.public_profile(text) to anon, authenticated;
 
