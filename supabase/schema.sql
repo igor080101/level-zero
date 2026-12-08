@@ -88,5 +88,19 @@ drop policy if exists "feedback: editar o proprio" on public.feedback;
 create policy "feedback: editar o proprio" on public.feedback
   for update using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- Acesso pela API do site (supabase-js). Projetos novos do Supabase não liberam
+-- tabelas novas automaticamente: sem estes grants, nada é lido nem salvo.
+-- As políticas de RLS acima continuam decidindo quais linhas cada pessoa vê.
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, update on public.progress to authenticated;
+grant select, insert, update on public.feedback to authenticated;
+grant execute on function public.is_admin() to authenticated;
+
+-- Perfis de quem entrou antes deste script existir.
+insert into public.profiles (id, email)
+select id, email from auth.users
+on conflict (id) do nothing;
+
 -- Depois do seu primeiro login no site, torne-se admin (troque pelo seu e-mail):
 -- update public.profiles set is_admin = true where email = 'seu-email@exemplo.com';
