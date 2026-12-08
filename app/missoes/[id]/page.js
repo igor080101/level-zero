@@ -6,7 +6,7 @@ import Guard from "@/components/Guard";
 import Chat from "@/components/Chat";
 import { useApp } from "@/components/AppProvider";
 import { supabase } from "@/lib/supabase";
-import { CLIENT_FAQ, MISSIONS, RUBRIC, XP_PER_LEVEL, clientName, kitUrl, stories } from "@/lib/missions";
+import { BUILD, CLIENT_FAQ, MISSIONS, RUBRIC, XP_PER_LEVEL, clientName, kitUrl, stories } from "@/lib/missions";
 import { LEVEL_TITLES, buildSteps } from "@/lib/conversa";
 import { verifyRepo } from "@/lib/verify";
 
@@ -104,6 +104,15 @@ function Mission() {
 
   const ask = (q, a) => say(q, [a], { asked: [...(f.asked || []), q] });
 
+  // "Estou travado": primeiro uma dica específica do passo; depois, um empurrão genérico.
+  const stuck = () => {
+    if (!current?.hint) return;
+    const used = (f.hintUsed || {})[current.id];
+    say("Estou travado nesta parte.", [used
+      ? "Tenta quebrar em pedaços menores: resolve só a primeira parte, confere e depois segue. Se ajudar, me conta onde exatamente parou."
+      : `Calma, acontece. Uma dica: ${current.hint}`], { hints: (f.hints || 0) + 1, hintUsed: { ...(f.hintUsed || {}), [current.id]: true } });
+  };
+
   if (!m) return <div className="empty"><p>Missão não encontrada.</p><Link className="btn gold" href="/missoes">Ver missões</Link></div>;
   if (!loaded) return <p className="loading">Carregando sua missão…</p>;
 
@@ -125,8 +134,9 @@ function Mission() {
           footer={allDone ? <Final m={m} f={f} id={id} /> : null} />
         {!allDone && current && !busy && (
           <footer className="composer">
-            {faq.length > 0 && (
+            {(faq.length > 0 || current.hint) && (
               <div className="chips" aria-label={`Perguntar para ${client}`}>
+                {current.hint && <button type="button" className="chip-q stuck" onClick={stuck}>Estou travado</button>}
                 {faq.map(([q, a]) => <button key={q} type="button" className="chip-q" onClick={() => ask(q, a)}>{q}</button>)}
               </div>
             )}
@@ -147,6 +157,12 @@ function Mission() {
           <h3>Arquivos</h3>
           <ul className="kit">{m.kit.map((k) => <li key={k.f}><a href={kitUrl(m, k.f)} download>⬇ {k.f}</a><span>{k.d}</span></li>)}</ul>
         </div>
+        {levelNow >= 1 && (BUILD[m.id] || []).length > 0 && (
+          <div className="box">
+            <h3>Etapas de construção</h3>
+            <ul className="checks">{BUILD[m.id].map(([t], i) => <li key={t} className={((f.build || {})[i] || "").length >= 20 ? "ok" : ""}>{t}</li>)}</ul>
+          </div>
+        )}
         <div className="box">
           <h3>Entregas</h3>
           <ul className="checks">
@@ -215,14 +231,15 @@ function Composer({ step, f, working, onSubmit, onRubric }) {
   }
   if (k === "ack") return <button className="btn gold" type="button" onClick={() => onSubmit(step.input.label)}>{step.input.label}</button>;
 
-  const area = k === "textarea";
+  const area = k === "textarea" || k === "milestone";
   return (
     <form className="reply" onSubmit={send}>
       {area
         ? <textarea value={v} onChange={(e) => setV(e.target.value)} placeholder={step.input.ph} aria-label="Sua resposta"
             onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(e); }} />
         : <span className="unit-in"><input value={v} onChange={(e) => setV(e.target.value)} placeholder={step.input.ph || (k === "num" ? "0" : "")} inputMode={k === "num" ? "decimal" : undefined} type={k === "url" || k === "repo" ? "url" : "text"} aria-label="Sua resposta" />{step.input.unit && <small>{step.input.unit}</small>}</span>}
-      <button className="btn gold" type="submit" disabled={working}>{working ? "Verificando…" : k === "repo" ? "Enviar e verificar" : "Enviar"}</button>
+      <button className="btn gold" type="submit" disabled={working}>{working ? "Verificando…" : k === "repo" ? "Enviar e verificar" : k === "milestone" ? "Concluí esta etapa" : "Enviar"}</button>
+      {k === "milestone" && <small className="hint-key">Etapa: {step.input.title}</small>}
       {area && <small className="hint-key">Ctrl + Enter para enviar</small>}
     </form>
   );

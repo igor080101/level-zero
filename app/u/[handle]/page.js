@@ -133,7 +133,7 @@ export default async function Ficha({ params }) {
                 <span className="area">{s.data.area}</span>
                 <h3>{s.data.titulo}</h3>
                 <p>{s.data.problema}</p>
-                {s.data.metrica && <div className="imp"><span>{s.data.metrica}</span><b>{s.data.antes} → {s.data.depois}</b></div>}
+                {s.data.metrica && <div className="imp"><span>{s.data.metrica} · estimado</span><b>{s.data.antes} → {s.data.depois}</b></div>}
                 <div className="badges">
                   <span className="badge">✓ {s.data.selos?.checkpoints || 3}/{s.data.selos?.checkpoints || 3} análises</span>
                   {s.verifiedRepo && <span className="badge">✓ Repositório</span>}
@@ -157,7 +157,7 @@ export default async function Ficha({ params }) {
       )}
 
       <footer className="ffoot">
-        <span>Números, competências e projetos vêm do que {first} fez e foi verificado no Level Zero. Só a apresentação é escrita pela pessoa.</span>
+        <span>Números, competências e projetos vêm do que {first} fez no Level Zero, em cenários simulados. Só a apresentação é escrita pela pessoa.</span>
         <Link href="/">Conhecer o Level Zero</Link>
       </footer>
     </div>

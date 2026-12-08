@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   if (!s) return { title: "Projeto não encontrado · Level Zero" };
   const d = s.data;
   const title = `${d.titulo} · projeto de ${d.autor}`;
-  const description = d.metrica && d.antes && d.depois ? `${d.metrica}: de ${d.antes} para ${d.depois}. ${d.problema || ""}`.slice(0, 200) : (d.problema || "").slice(0, 200);
+  const description = `Cenário simulado. ${d.problema || ""}`.slice(0, 200);
   return { title, description, openGraph: { title, description, type: "article", siteName: "Level Zero" } };
 }
 
@@ -60,7 +60,7 @@ export default async function Showcase({ params }) {
           <span className="area">{d.area}</span><span>Projeto de {d.autor}</span>
         </div>
         <h1>{d.titulo}</h1>
-        <p style={{ color: "#D9D4E0" }}>Cliente: {d.cliente}</p>
+        <p style={{ color: "#D9D4E0" }}>Cenário simulado · cliente fictício: {d.cliente}</p>
         <div className="badges">
           <span className="badge">✓ {d.selos?.checkpoints || 3} análises dos dados conferidas</span>
           {d.selos?.repo && <span className="badge">✓ Repositório verificado no GitHub</span>}
@@ -72,7 +72,7 @@ export default async function Showcase({ params }) {
         <section className="kv" aria-label="Impacto">
           <div><span>Métrica</span><b style={{ fontSize: 17 }}>{d.metrica}</b></div>
           <div><span>Antes</span><b>{d.antes}</b></div>
-          <div><span>Depois</span><b>{d.depois}</b></div>
+          <div><span>Depois (estimado)</span><b>{d.depois}</b></div>
         </section>
       )}
 
@@ -83,7 +83,7 @@ export default async function Showcase({ params }) {
       </section>
 
       <section className="box">
-        <h2>A solução</h2>
+        <h2>O que foi construído</h2>
         <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 6 }}>
           {(d.solucao || []).map((x) => <li key={x}>{x}</li>)}
         </ul>
@@ -100,7 +100,7 @@ export default async function Showcase({ params }) {
 
       {d.como && (
         <section className="box">
-          <h2>Como o impacto foi medido</h2>
+          <h2>Como o impacto foi estimado</h2>
           <p>{d.como}</p>
         </section>
       )}
@@ -115,7 +115,7 @@ export default async function Showcase({ params }) {
       )}
 
       <p className="sample" style={{ textAlign: "center" }}>
-        Projeto feito numa missão do <Link href="/">Level Zero</Link>. Cliente e dados fictícios, problema real.
+        Projeto feito num cenário simulado do <Link href="/">Level Zero</Link>. Cliente e dados são fictícios; o problema, as decisões e o código são da pessoa.
       </p>
     </article>
   );
