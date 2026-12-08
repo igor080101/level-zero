@@ -4,7 +4,6 @@ import Logo from "./Logo";
 // Landing para visitantes. Fala do resultado para a pessoa, não do funcionamento interno,
 // e não cita quantidades nem categorias de missões: o catálogo pode mudar sem mexer aqui.
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
-const LINKEDIN = "https://www.linkedin.com/in/igor-oliveira-brito1/";
 
 const PILLARS = [
   { t: "Problemas de negócio, não tutoriais", d: "Cenários simulados a partir de dores que empresas de verdade têm, com cliente, dados e restrições. O mesmo ponto de partida de um time de verdade." },
@@ -75,15 +74,12 @@ export default function Landing() {
       </section>
 
       <section className="lband">
-        <div className="lwrap lstory">
-          <img src="/igor.jpg" alt="Igor Brito, criador do Level Zero, sorrindo, de óculos e camisa polo, em preto e branco" width="240" height="428" />
+        <div className="lwrap lstory solo">
           <div>
             <p className="eyebrow-l">Por que o Level Zero existe</p>
-            <h2>Eu só consegui o primeiro emprego em produto no penúltimo mês da faculdade.</h2>
-            <p>E não foi pelo diploma: foi por um trabalho voluntário de produto, que me deu um problema real para contar na entrevista. Hoje, com mais de 5 anos em produto digital, estou do outro lado da mesa e vejo a mesma coisa: quem mostra o problema que resolveu sai na frente.</p>
-            <p>O Level Zero existe para que isso não dependa de sorte.</p>
-            <p className="lsign">Igor Brito</p>
-            <a className="btn line sm lin" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Ver perfil no LinkedIn</a>
+            <h2>Quem está começando ouve que falta experiência. E não tem onde ganhá-la.</h2>
+            <p>Com a IA, os portfólios ficaram parecidos. Numa entrevista, o que ainda diferencia alguém é mostrar como pensou: que problema viu, o que decidiu fazer e o que deixou de fora.</p>
+            <p>O Level Zero existe para que essa experiência não dependa de sorte nem de indicação.</p>
           </div>
         </div>
       </section>
