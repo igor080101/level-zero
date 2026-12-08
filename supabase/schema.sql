@@ -135,6 +135,8 @@ returns jsonb language sql stable security definer set search_path = public as $
         'doneAt', pr.fields -> 'doneAt', 'firstTry', pr.fields -> 'firstTry', 'tries', pr.fields -> 'tries',
         'repoOk', coalesce((pr.fields -> 'repoCheck' ->> 'ok')::boolean, false),
         'twistResp', pr.fields ->> 'twistResp', 'rubric', pr.fields -> 'rubric',
+        'twistIdx', case when jsonb_typeof(pr.fields -> 'seed') = 'number' and (pr.fields ->> 'seed')::bigint % 2 = 1 then 1 else 0 end,
+        'aiFound', coalesce(length(pr.fields ->> 'aiWhy'), 0) >= 40,
         'nfeats', case when jsonb_typeof(pr.fields -> 'feats') = 'array' then jsonb_array_length(pr.fields -> 'feats') else 0 end))
       from public.progress pr where pr.user_id = p.id), '[]'::jsonb),
     'showcases', coalesce((

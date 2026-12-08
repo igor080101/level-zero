@@ -1,4 +1,9 @@
-"""Gera os kits de dados das missões em public/kits/<missao>/ e imprime as respostas dos checkpoints.
+"""Gerador original dos kits fixos em public/kits/<missao>/.
+
+Hoje cada pessoa recebe dados próprios (lib/kits.js). Estes kits continuam servindo
+às missões começadas antes disso; os fatos deles ficam em lib/kits-legado.js
+(rode node scripts/testar_kits.mjs se mudar algum CSV).
+
 
 Uso: python3 scripts/gerar_kits.py
 Os dados são fictícios e reprodutíveis (semente fixa). Se mudar algo aqui,

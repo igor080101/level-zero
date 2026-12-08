@@ -63,6 +63,7 @@ export default async function Ficha({ params }) {
     [f.firstTryPct === null ? "–" : `${f.firstTryPct}%`, "de acerto de primeira", `${f.firstTries} ${pl(f.firstTries, "pergunta", "perguntas")} sobre os dados`],
     [String(f.repos), pl(f.repos, "repositório verificado", "repositórios verificados"), "públicos, com README, no GitHub"],
     [String(f.twists), pl(f.twists, "mudança de requisito", "mudanças de requisito"), "resolvidas no meio da missão"],
+    [String(f.aiFound), pl(f.aiFound, "erro de IA encontrado", "erros de IA encontrados"), "em análises que pareciam certas"],
   ];
   const contact = safe(p.contact_url);
 

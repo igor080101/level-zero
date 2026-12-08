@@ -23,11 +23,11 @@ O Level Zero transforma o projeto de portfólio numa **missão**. Cada missão t
 
 ## Como funciona
 
-Cada missão traz um cliente fictício com um problema real, um **kit de dados** para baixar e quatro níveis:
+Cada missão traz um cliente fictício com um problema real, um **kit de dados próprio** para baixar (cada pessoa recebe números diferentes) e quatro níveis:
 
 | Nível | Etapa | O que a pessoa entrega | Como é validado |
 |:---:|---|---|---|
-| **0** | Entender o problema | Três respostas tiradas dos dados e o problema em uma frase | As respostas são conferidas com os dados do kit |
+| **0** | Entender o problema | Três respostas tiradas dos dados, o erro escondido numa análise feita por IA e o problema em uma frase | As respostas são conferidas com os dados daquela pessoa |
 | **1** | Construir a solução | Repositório no GitHub (e site publicado no Front-end) ou dois documentos em Produto | O app consulta o GitHub: repositório público, com README e commits feitos durante a missão |
 | **2** | Medir e se adaptar | Resposta a uma mudança de requisito do cliente e a métrica de antes e depois | Campos obrigatórios com conteúdo mínimo |
 | **3** | Avaliar e publicar | Autoavaliação em uma rubrica, comparação com a resposta modelo e a página pública do projeto | A resposta modelo só libera depois da autoavaliação |
@@ -40,9 +40,11 @@ São 12 missões, três por área: Dados, Front-end, Back-end e Produto.
 
 - **Login** com Google ou link mágico por e-mail (Supabase Auth)
 - **12 missões** com filtro por área, briefing em forma de e-mail do cliente e kit de dados em CSV
+- **Dados por pessoa**: a mesma história com números diferentes, então a resposta de um não serve para outro
 - **Perguntas de verificação** com resposta conferida a partir dos dados
+- **Revisão de análise feita por IA**: o cliente recebe uma análise convincente com um erro (base errada, período errado, definição errada) e a pessoa precisa achar e explicar
 - **Verificação do repositório** pela API pública do GitHub
-- **Reviravolta** no meio da missão, como num projeto real
+- **Reviravolta** no meio da missão, sorteada entre duas por missão
 - **Rubrica de autoavaliação** e **resposta modelo** para comparar
 - **Página pública do projeto** e compartilhamento no LinkedIn
 - **README e resposta STAR** gerados a partir do que a pessoa fez
@@ -133,34 +135,40 @@ components/
   perfil/              Meu Level: projetos, destaques e perfil
   portfolio/           redireciona para /perfil
 lib/
-  missions.js          missões, competências, verificação das respostas, validação dos níveis e gerador de histórias
+  missions.js          missões, competências, versão de cada pessoa (variantOf) e gerador de histórias
+  kits.js              geradores dos dados por pessoa e a análise que tira as respostas deles
+  kits-legado.js       fatos dos kits fixos, para missões começadas antes dos dados por pessoa
+  conversa.js          roteiro da conversa com o cliente
   ficha.js             cálculo dos números do perfil público
   verify.js            verificação do repositório no GitHub
   supabase.js          cliente do Supabase
-public/kits/           kits de dados de cada missão (CSV)
-scripts/gerar_kits.py  gera os kits e imprime as respostas
+public/kits/           kits fixos (missões começadas antes dos dados por pessoa)
+scripts/testar_kits.mjs confere os geradores e grava lib/kits-legado.js
+scripts/gerar_kits.py  gerador original dos kits fixos
 supabase/
   schema.sql           tabelas, gatilho, políticas de RLS e grants
 ```
 
 ## Criar uma missão
 
-As missões ficam em `lib/missions.js` e os dados em `public/kits/<missao>/`.
+As missões ficam em `lib/missions.js` e os dados são gerados por pessoa em `lib/kits.js`.
 
-1. Escreva o gerador dos dados em `scripts/gerar_kits.py` (os dados são fictícios e usam semente fixa, para serem reprodutíveis).
-2. Rode `python3 scripts/gerar_kits.py`: ele grava os CSVs e imprime as respostas das perguntas de verificação.
-3. Crie o objeto da missão em `lib/missions.js`:
+1. Em `lib/kits.js`, escreva `gen(R)`, que monta os arquivos com o sorteio `R`, e `analyze(files)`, que tira dos arquivos os fatos usados nas perguntas e na análise da IA.
+2. Crie o objeto da missão em `lib/missions.js` (campos abaixo). As perguntas, a reação do cliente e a análise da IA são funções desses fatos.
+3. Rode `node scripts/testar_kits.mjs`: ele gera 300 variações de cada missão e confere se as respostas existem, se estão entre as opções e se a frase errada da IA é mesmo errada.
 
 | Campo | Descrição |
 |---|---|
 | `id`, `area`, `t`, `h`, `time` | Identificador, área, título, tempo total e tempo de cada nível |
 | `cli`, `email`, `rest` | Cliente, e-mail do cliente com o pedido e a restrição principal |
 | `kit` | Arquivos do kit e a descrição de cada um |
-| `checks` | Perguntas de verificação: numéricas (`ans`, `tol`, `unit`) ou de escolha (`opts`, `ans`) |
+| `checks(x)` | Perguntas de verificação a partir dos fatos `x`: numéricas (`ans`, `tol`, `unit`) ou de escolha (`opts`, `ans`) |
+| `react(x)` | O que o cliente diz quando a pessoa acerta as três perguntas |
+| `ai(x)` | Análise feita por IA: duas frases certas (`ok`), uma errada (`bad`), a explicação do erro (`why`) e `valid` |
 | `deliver`, `links` | `code` (repositório), `web` (repositório e site) ou `product` (dois links com estes rótulos) |
 | `feats`, `crit`, `mets` | Funcionalidades candidatas ao MVP, critérios de aceite e métricas |
-| `twist` | A mudança de requisito do nível 2 |
-| `model` | A resposta modelo: problema, escopo, métrica e reviravolta |
+| `twist`, `twist2` | As duas mudanças de requisito possíveis no nível 2; cada pessoa recebe uma |
+| `model`, `modelX(x)` | A resposta modelo; `modelX` troca os textos que citam números dos dados |
 | `qs` | Perguntas prováveis de entrevista |
 
 ## Próximos passos

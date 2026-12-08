@@ -6,7 +6,9 @@ import Guard from "@/components/Guard";
 import Chat from "@/components/Chat";
 import { useApp } from "@/components/AppProvider";
 import { supabase } from "@/lib/supabase";
-import { BUILD, CLIENT_FAQ, MISSIONS, RUBRIC, XP_PER_LEVEL, clientName, kitUrl, stories } from "@/lib/missions";
+import { BUILD, CLIENT_FAQ, MISSIONS, RUBRIC, XP_PER_LEVEL, clientName, stories, variantOf } from "@/lib/missions";
+import { newSeed } from "@/lib/kits";
+import KitLinks from "@/components/KitLinks";
 import { LEVEL_TITLES, buildSteps } from "@/lib/conversa";
 import { verifyRepo } from "@/lib/verify";
 
@@ -22,8 +24,10 @@ function Mission() {
   const { progress, update, saveState, lastSaved, empty, loaded, profile, session } = useApp();
   const p = progress[id] || empty();
   const f = p.fields;
-  const steps = useMemo(() => (m ? buildSteps(m) : []), [m]);
-  const current = steps.find((s) => !s.done(f));
+  const v = useMemo(() => (m ? variantOf(m, f.seed) : null), [m, f.seed]);
+  const steps = useMemo(() => (m ? buildSteps(m, v) : []), [m, v]);
+  // Passos de um nível já concluído não voltam a ser pedidos (ex.: passos novos em missões antigas).
+  const current = steps.find((s) => !p.done[s.level] && !s.done(f));
   const allDone = p.done.every(Boolean);
   const [busy, setBusy] = useState(false);
   const [working, setWorking] = useState(false);
@@ -36,12 +40,16 @@ function Mission() {
   // Avança a conversa: saudação, níveis concluídos, mudança de requisito e a pergunta do passo atual.
   useEffect(() => {
     if (!m || !loaded) return;
+    // Primeira visita: sorteia os dados desta pessoa antes de qualquer mensagem.
+    if (!f.startedAt) {
+      update(id, (s) => { s.fields.startedAt = new Date().toISOString(); if (s.fields.seed == null) s.fields.seed = newSeed(); return s; }, true);
+      return;
+    }
     const log = f.log || [];
     const has = (k) => log.some((e) => e.k === k);
     const add = [];
     const t0 = Date.now();
     const push = (e) => add.push({ ...e, id: `${t0}-${add.length}`, at: new Date(t0 + add.length).toISOString() });
-    if (!f.startedAt) push({ k: "start", from: "sys", kind: "hidden" });
     if (!has("greet")) {
       push({ k: "greet", from: "client", t: `${first ? `Oi, ${first}!` : "Oi!"} ${m.email.corpo}` });
       push({ k: "files", from: "client", kind: "files" });
@@ -53,21 +61,21 @@ function Mission() {
       if (!newDone[L] && levelSteps.every((s) => s.done(f)) && (L === 0 || newDone[L - 1])) {
         newDone[L] = true;
         push({ k: `done${L}`, from: "sys", kind: "divider", t: L < 3 ? `Nível ${L} concluído · +${XP_PER_LEVEL} XP · agora: ${LEVEL_TITLES[L + 1]}` : `Missão concluída · +${XP_PER_LEVEL} XP` });
-        if (L === 1 && !has("twist")) push({ k: "twist", from: "client", kind: "twist", t: `Ah, uma coisa mudou por aqui. ${m.twist.d}` });
+        if (L === 1 && !has("twist")) push({ k: "twist", from: "client", kind: "twist", t: `Ah, uma coisa mudou por aqui. ${v.twist.d}` });
         if (L === 3 && !has("finish")) push({ k: "finish", from: "client", t: `Valeu${first ? ", " + first : ""}! Vou mostrar o resultado para todo mundo aqui.` });
       }
     }
-    const cur = steps.find((s) => !s.done(f));
+    const cur = steps.find((s) => !newDone[s.level] && !s.done(f));
     if (cur && !has(`ask:${cur.id}`) && newDone.slice(0, cur.level).every(Boolean)) {
-      cur.ask.forEach((a, i) => push(typeof a === "string"
-        ? { k: i === cur.ask.length - 1 ? `ask:${cur.id}` : `ask:${cur.id}:${i}`, from: cur.sys ? "sys" : "client", t: a }
-        : { k: `ask:${cur.id}`, from: "sys", ...a }));
+      cur.ask.forEach((a, i) => {
+        const k = i === cur.ask.length - 1 ? `ask:${cur.id}` : `ask:${cur.id}:${i}`;
+        push(typeof a === "string" ? { k, from: cur.sys ? "sys" : "client", t: a } : { k, from: "sys", ...a });
+      });
     }
     const levelsChanged = newDone.some((d, i) => d !== p.done[i]);
     if (!add.length && !levelsChanged) return;
     if (levelsChanged) setXpPop(Date.now());
     update(id, (s) => {
-      if (!s.fields.startedAt) s.fields.startedAt = new Date(t0).toISOString();
       s.fields.log = [...(s.fields.log || []), ...add.filter((e) => e.kind !== "hidden")];
       s.fields.doneAt = { ...(s.fields.doneAt || {}) };
       newDone.forEach((d, L) => { if (d && !s.done[L]) { s.done[L] = true; s.fields.doneAt[L] = new Date(t0).toISOString(); } });
@@ -75,7 +83,7 @@ function Mission() {
       if (newDone.every(Boolean)) s.cur = 3;
       return s;
     }, true);
-  }, [m, loaded, f, p.done, steps, first, id, update]);
+  }, [m, v, loaded, f, p.done, steps, first, id, update]);
 
   const say = useCallback((me, replies, patch) => {
     const t0 = Date.now();
@@ -130,8 +138,8 @@ function Mission() {
           <div><b>{client}</b><small>{busy ? "digitando…" : m.cli.split(",")[0]}</small></div>
           <span className="chat-level">{allDone ? "Missão concluída" : `Nível ${levelNow} · ${LEVEL_TITLES[levelNow]}`}</span>
         </header>
-        <Chat entries={entries} client={client} m={m} f={f} onBusy={setBusy}
-          footer={allDone ? <Final m={m} f={f} id={id} /> : null} />
+        <Chat entries={entries} client={client} m={m} v={v} f={f} onBusy={setBusy}
+          footer={allDone ? <Final m={m} v={v} f={f} id={id} /> : null} />
         {!allDone && current && !busy && (
           <footer className="composer">
             {(faq.length > 0 || current.hint) && (
@@ -155,7 +163,8 @@ function Mission() {
         </div>
         <div className="box">
           <h3>Arquivos</h3>
-          <ul className="kit">{m.kit.map((k) => <li key={k.f}><a href={kitUrl(m, k.f)} download>⬇ {k.f}</a><span>{k.d}</span></li>)}</ul>
+          <KitLinks m={m} v={v} list />
+          {!v.legacy && <p className="saved">Estes dados são só seus: cada pessoa recebe números diferentes.</p>}
         </div>
         {levelNow >= 1 && (BUILD[m.id] || []).length > 0 && (
           <div className="box">
@@ -166,6 +175,7 @@ function Mission() {
         <div className="box">
           <h3>Entregas</h3>
           <ul className="checks">
+            {!(p.done[0] && !f.aiWhy) && <li className={(f.aiWhy || "").length >= 40 ? "ok" : ""}>Erro da análise da IA encontrado</li>}
             <li className={f.prob ? "ok" : ""}>Problema em uma frase</li>
             {m.deliver === "product"
               ? m.links.map((l, i) => <li key={l} className={f[`link${i + 1}`] ? "ok" : ""}>{l}</li>)
@@ -175,7 +185,7 @@ function Mission() {
             <li className={f.depois ? "ok" : ""}>Métrica de impacto</li>
           </ul>
         </div>
-        {allDone && <Material m={m} f={f} id={id} />}
+        {allDone && <Material m={m} v={v} f={f} id={id} />}
       </aside>
 
       {xpPop > 0 && <span key={xpPop} className="xppop" aria-hidden="true">+{XP_PER_LEVEL} XP</span>}
@@ -200,6 +210,9 @@ function Composer({ step, f, working, onSubmit, onRubric }) {
   const send = (e) => { e?.preventDefault(); const val = String(v).trim(); if (!val) return; onSubmit(val); };
   const toggle = (i) => setSel((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i].sort((a, b) => a - b)));
 
+  if (k === "pick") {
+    return <div className="pick-claims">{step.input.opts.map((o, i) => <button key={i} type="button" className="claim-btn" onClick={() => onSubmit(i)}><span>{i + 1}</span>{o}</button>)}</div>;
+  }
   if (k === "choice") {
     return <div className="opts-row">{step.input.opts.map((o) => <button key={o} type="button" className="opt-btn" onClick={() => onSubmit(o)}>{o}</button>)}</div>;
   }
@@ -246,11 +259,11 @@ function Composer({ step, f, working, onSubmit, onRubric }) {
 }
 
 // Fim da missão: publicar a página do projeto e levar ao LinkedIn.
-function Final({ m, f, id }) {
+function Final({ m, v, f, id }) {
   const { publishShowcase, profile, update } = useApp();
   const slug = f.slug;
   const publicUrl = slug && typeof window !== "undefined" ? `${window.location.origin}/p/${slug}` : "";
-  const T = useMemo(() => stories(m, f, publicUrl), [m, f, publicUrl]);
+  const T = useMemo(() => stories(m, f, publicUrl, v), [m, f, publicUrl, v]);
   const [name, setName] = useState(f.author || profile?.name || "");
   const [post, setPost] = useState(f.post || "");
   const [msg, setMsg] = useState("");
@@ -266,9 +279,10 @@ function Final({ m, f, id }) {
       autor: name.trim(), titulo: m.t, area: m.area, cliente: m.cli,
       problema: f.prob, quem: f.quem, solucao: (f.feats || []).map((i) => m.feats[i]), stack: f.stack || "",
       metrica: f.met, antes: f.antes, depois: f.depois, como: f.como,
-      reviravolta: { titulo: m.twist.t, descricao: m.twist.d, resposta: f.twistResp },
+      reviravolta: { titulo: v.twist.t, descricao: v.twist.d, resposta: f.twistResp },
+      revisaoIA: f.aiWhy ? { frase: v.ai.claims[v.ai.wrong], explicacao: f.aiWhy } : null,
       links: { repo: f.repo || "", demo: f.demo || "", link1: f.link1 || "", link2: f.link2 || "", rotulos: m.links || [] },
-      selos: { checkpoints: m.checks.length, repo: Boolean(f.repoCheck?.ok), reviravolta: true },
+      selos: { checkpoints: v.checks.length, repo: Boolean(f.repoCheck?.ok), reviravolta: true, ia: Boolean(f.aiWhy), dadosProprios: !v.legacy },
     };
     const { error } = await publishShowcase(id, s, data);
     setBusy(false);
@@ -313,9 +327,9 @@ function Final({ m, f, id }) {
 }
 
 // Material para depois da missão: README, resposta STAR, perguntas e avaliação.
-function Material({ m, f, id }) {
+function Material({ m, v, f, id }) {
   const { saveFeedback, session } = useApp();
-  const T = useMemo(() => stories(m, f, f.slug && typeof window !== "undefined" ? `${window.location.origin}/p/${f.slug}` : ""), [m, f]);
+  const T = useMemo(() => stories(m, f, f.slug && typeof window !== "undefined" ? `${window.location.origin}/p/${f.slug}` : "", v), [m, f, v]);
   const [tab, setTab] = useState("readme");
   const [copied, setCopied] = useState("");
   const [rating, setRating] = useState(0);
