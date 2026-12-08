@@ -47,6 +47,7 @@ export default function AppProvider({ children }) {
     const { error } = await supabase.from("progress").upsert({
       user_id: uid, mission_id: missionId, done: row.done, fields: row.fields, cur: row.cur, updated_at: new Date().toISOString(),
     });
+    if (error) console.error("Level Zero: erro ao salvar progresso", error);
     setSaveState(error ? "error" : "saved");
   }, [uid]);
 
