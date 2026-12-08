@@ -366,12 +366,12 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 
 /* Missão em conversa */
 .mission{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
-.chat{border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - 140px);background:var(--soft)}
-.chat-head{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#16141A;color:#F4F2EC;position:sticky;top:64px;z-index:2}
+.chat{border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:calc(100dvh - 130px);min-height:520px;background:var(--soft)}
+.chat-head{display:flex;gap:12px;align-items:center;padding:14px 18px;background:#16141A;color:#F4F2EC;flex:none}
 .chat-head .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#16141A;display:grid;place-items:center;font-weight:700;flex:none}
 .chat-head small{display:block;font-size:12px;color:#B5AFBF}
 .chat-level{margin-left:auto;font-size:13px;color:#D9D4E0;text-align:right}
-.chat-body{flex:1;padding:22px clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:12px}
+.chat-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:12px}
 .bub{max-width:min(78%,620px);padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.55;animation:msgIn .35s ease-out both;white-space:pre-wrap}
 .bub small{display:block;font-size:11px;color:var(--mut);margin-top:4px}
 .bub.client{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
@@ -389,14 +389,14 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 .files{display:flex;gap:8px;flex-wrap:wrap;animation:msgIn .35s ease-out both}
 .file{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;text-decoration:none}
 .file:hover{border-color:var(--ink)}
-.composer{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:14px clamp(14px,3vw,22px);display:grid;gap:10px;animation:msgIn .3s ease-out both}
+.composer{flex:none;max-height:55%;overflow-y:auto;background:var(--bg);border-top:2px solid var(--line);padding:14px clamp(14px,3vw,22px);display:grid;gap:10px;animation:msgIn .3s ease-out both}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip-q{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
 .chip-q:hover{border-color:var(--ink)}
 .opts-row{display:flex;gap:8px;flex-wrap:wrap}
 .opt-btn{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px}
 .opt-btn:hover{border-color:var(--ink);background:var(--soft)}
-.pick{display:grid;gap:8px;max-height:46vh;overflow-y:auto}
+.pick{display:grid;gap:8px}
 .reply{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .reply textarea{min-height:72px}
 .unit-in{display:flex;align-items:center;gap:8px}
@@ -413,5 +413,5 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 .final{display:grid;gap:14px;animation:msgIn .4s ease-out both}
 .post-light{min-height:200px}
 pre.txt.small{font-size:13px;max-height:260px;overflow:auto}
-@media(max-width:980px){.mission{grid-template-columns:minmax(0,1fr)}.desk{position:static;order:-1}.chat{min-height:70vh}.chat-head{top:58px}}
-@media(max-width:560px){.bub{max-width:90%}.reply{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.mission{grid-template-columns:minmax(0,1fr)}.desk{position:static}.chat{height:calc(100dvh - 120px);min-height:460px}}
+@media(max-width:560px){.bub{max-width:90%;font-size:14px}.chat-level{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chip-q{flex:none}.reply:has(textarea){grid-template-columns:minmax(0,1fr)}.composer{padding:10px 12px;gap:8px}.chat-body{padding:16px 12px}}
