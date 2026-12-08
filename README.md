@@ -182,5 +182,5 @@ As missões ficam em `lib/missions.js` e os dados são gerados por pessoa em `li
 ---
 
 <div align="center">
-Feito por <a href="https://github.com/igor080101">Igor</a> · Level Zero
+Level Zero
 </div>

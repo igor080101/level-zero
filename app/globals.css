@@ -295,8 +295,8 @@ pre.txt{margin:0;padding:16px;border-radius:12px;background:var(--soft);overflow
 .lstory img{width:240px;height:auto;border-radius:22px;box-shadow:16px 16px 0 #FFC21A}
 .lstory>div{display:grid;gap:14px;max-width:62ch}
 .lstory p{font-size:17px;color:var(--mut)}
+.lstory.solo{grid-template-columns:minmax(0,1fr)}
 .eyebrow-l{font-size:14px!important;font-weight:600;color:#8A6400!important}
-.lsign{font:700 20px "Space Grotesk",sans-serif;color:#16141A!important}
 .lfaq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
 .lfaq details{background:#FFFFFF;border-radius:14px;padding:16px 18px;margin-bottom:10px}
 .lfaq summary{cursor:pointer;font-weight:600;min-height:28px}
