@@ -32,7 +32,7 @@ Cada missão traz um cliente fictício com um problema real, um **kit de dados**
 | **2** | Medir e se adaptar | Resposta a uma mudança de requisito do cliente e a métrica de antes e depois | Campos obrigatórios com conteúdo mínimo |
 | **3** | Avaliar e publicar | Autoavaliação em uma rubrica, comparação com a resposta modelo e a página pública do projeto | A resposta modelo só libera depois da autoavaliação |
 
-No fim, a pessoa publica uma **página pública do projeto** (`/p/<slug>`) e compartilha no LinkedIn com o post já escrito.
+A missão acontece numa **conversa com o cliente**: cada pergunta, entrega e mudança de requisito chega como mensagem, e a pessoa responde ali mesmo (`lib/conversa.js` define o roteiro). No fim, a pessoa publica uma **página pública do projeto** (`/p/<slug>`) e compartilha no LinkedIn com o post já escrito.
 
 São 12 missões, três por área: Dados, Front-end, Back-end e Produto.
 
