@@ -27,6 +27,7 @@ function List() {
   return (
     <>
       <h1>Meu portfólio</h1>
+      <p style={{ margin: "10px 0 0" }}><Link href="/perfil">Configurar minha ficha de nível pública →</Link></p>
       <p style={{ color: "var(--mut)", margin: "10px 0 22px" }}>{ids.length} projeto{ids.length > 1 ? "s" : ""} contado{ids.length > 1 ? "s" : ""} como problema, solução e impacto.</p>
       <div style={{ display: "grid", gap: 18 }}>
         {ids.map((id) => {

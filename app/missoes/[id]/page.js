@@ -47,7 +47,12 @@ function Mission() {
     const e = checkLevel(L, m, f);
     if (e) { setWarn(e); return; }
     if (L === 3 && done) { router.push("/portfolio"); return; }
-    update(id, (s) => { s.done[L] = true; if (L < 3) s.cur = L + 1; return s; }, true);
+    update(id, (s) => {
+      s.done[L] = true;
+      s.fields.doneAt = { ...(s.fields.doneAt || {}), [L]: new Date().toISOString() };
+      if (L < 3) s.cur = L + 1;
+      return s;
+    }, true);
     setWarn("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -148,7 +153,10 @@ function Check({ c, i, f, setFields }) {
   const submit = (e) => {
     e.preventDefault();
     if (val === "") return;
-    setFields({ answers: { ...(f.answers || {}), [i]: val }, tries: { ...(f.tries || {}), [i]: tries + 1 } });
+    const correct = checkAnswer(c, val);
+    const firstTry = { ...(f.firstTry || {}) };
+    if (correct && firstTry[i] === undefined) firstTry[i] = tries === 0;
+    setFields({ answers: { ...(f.answers || {}), [i]: val }, tries: { ...(f.tries || {}), [i]: tries + 1 }, firstTry });
   };
   return (
     <form className={`check ${ok ? "ok" : ""}`} onSubmit={submit}>

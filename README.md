@@ -47,6 +47,7 @@ São 12 missões, três por área: Dados, Front-end, Back-end e Produto.
 - **Página pública do projeto** e compartilhamento no LinkedIn
 - **README e resposta STAR** gerados a partir do que a pessoa fez
 - **Portfólio** com as missões concluídas e os links públicos
+- **Ficha de nível** (`/u/<endereço>`): página pública opcional com horas de prática, missões, acerto de primeira, repositórios verificados, competências com evidência, constância, evolução, projetos e respostas às mudanças de requisito
 - **Avaliação** com nota e comentário por missão
 - **Painel de administração** com métricas de validação: cadastros, ativação, conclusão, funil por nível e comentários
 
@@ -70,6 +71,8 @@ O app é um front-end Next.js (App Router) que conversa direto com o Supabase pe
 | `progress` | Progresso por missão: níveis concluídos, respostas e nível atual | A própria pessoa; admins leem todos |
 | `feedback` | Nota de 1 a 5 e comentário por missão | A própria pessoa; admins leem todos |
 | `showcases` | Página pública de cada projeto publicado | Qualquer pessoa lê; só o dono cria e edita |
+
+A ficha pública é lida pela função `public_profile(handle)`, que só devolve perfis marcados como públicos e só campos seguros (nada de e-mail nem das respostas das perguntas). As horas de prática somam o menor valor da estimativa de cada missão concluída e verificada.
 
 ### Segurança
 
@@ -127,8 +130,11 @@ components/
   Guard.js             proteção de rotas e da área de admin
   Header.js, Logo.js   navegação e identidade visual
   p/[slug]/            página pública do projeto
+  u/[handle]/          ficha de nível pública
+  perfil/              configuração da ficha
 lib/
-  missions.js          missões, verificação das respostas, validação dos níveis e gerador de histórias
+  missions.js          missões, competências, verificação das respostas, validação dos níveis e gerador de histórias
+  ficha.js             cálculo dos números da ficha de nível
   verify.js            verificação do repositório no GitHub
   supabase.js          cliente do Supabase
 public/kits/           kits de dados de cada missão (CSV)

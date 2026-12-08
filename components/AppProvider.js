@@ -5,6 +5,7 @@ import { supabase, supabaseConfigured } from "@/lib/supabase";
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 
+const PROFILE_COLS = "id,email,name,is_admin,handle,is_public,headline,seeking,contact_url,featured";
 const empty = () => ({ done: [false, false, false, false], fields: {}, cur: 0 });
 
 export default function AppProvider({ children }) {
@@ -30,7 +31,7 @@ export default function AppProvider({ children }) {
     if (!supabase || !uid) { setProfile(null); setProgress({}); setLoaded(false); return; }
     let alive = true;
     setLoaded(false);
-    supabase.from("profiles").select("id,email,name,is_admin").eq("id", uid).maybeSingle()
+    supabase.from("profiles").select(PROFILE_COLS).eq("id", uid).maybeSingle()
       .then(({ data }) => { if (alive) setProfile(data); });
     supabase.from("progress").select("mission_id,done,fields,cur").eq("user_id", uid)
       .then(({ data, error }) => {
@@ -82,12 +83,18 @@ export default function AppProvider({ children }) {
     return { slug, error };
   }, [uid]);
 
+  const reloadProfile = useCallback(async () => {
+    if (!uid) return;
+    const { data } = await supabase.from("profiles").select(PROFILE_COLS).eq("id", uid).maybeSingle();
+    setProfile(data);
+  }, [uid]);
+
   const signOut = useCallback(() => supabase?.auth.signOut(), []);
 
   const xp = Object.values(progress).reduce((t, p) => t + p.done.filter(Boolean).length * 250, 0);
 
   return (
-    <Ctx.Provider value={{ session, profile, ready, loaded, progress, update, saveFeedback, publishShowcase, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
+    <Ctx.Provider value={{ session, profile, ready, loaded, progress, update, saveFeedback, publishShowcase, reloadProfile, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
       {children}
     </Ctx.Provider>
   );
