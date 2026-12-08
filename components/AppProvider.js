@@ -1,0 +1,78 @@
+"use client";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { supabase, supabaseConfigured } from "@/lib/supabase";
+
+const Ctx = createContext(null);
+export const useApp = () => useContext(Ctx);
+
+const empty = () => ({ done: [false, false, false, false], fields: {}, cur: 0 });
+
+export default function AppProvider({ children }) {
+  const [session, setSession] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [ready, setReady] = useState(!supabaseConfigured);
+  const [progress, setProgress] = useState({});
+  const [saveState, setSaveState] = useState("idle");
+  const timers = useRef({});
+  const latest = useRef({});
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const uid = session?.user?.id;
+
+  useEffect(() => {
+    if (!supabase || !uid) { setProfile(null); setProgress({}); return; }
+    let alive = true;
+    supabase.from("profiles").select("id,email,name,is_admin").eq("id", uid).maybeSingle()
+      .then(({ data }) => { if (alive) setProfile(data); });
+    supabase.from("progress").select("mission_id,done,fields,cur").eq("user_id", uid)
+      .then(({ data }) => {
+        if (!alive || !data) return;
+        const map = {};
+        for (const r of data) map[r.mission_id] = { done: r.done, fields: r.fields || {}, cur: r.cur || 0 };
+        setProgress(map);
+      });
+    return () => { alive = false; };
+  }, [uid]);
+
+  const flush = useCallback(async (missionId) => {
+    const row = latest.current[missionId];
+    if (!row || !uid) return;
+    setSaveState("saving");
+    const { error } = await supabase.from("progress").upsert({
+      user_id: uid, mission_id: missionId, done: row.done, fields: row.fields, cur: row.cur, updated_at: new Date().toISOString(),
+    });
+    setSaveState(error ? "error" : "saved");
+  }, [uid]);
+
+  // Atualiza na tela na hora e grava no banco 700 ms depois da última mudança.
+  const update = useCallback((missionId, fn, immediate = false) => {
+    setProgress((prev) => {
+      const next = fn(structuredClone(prev[missionId] || empty()));
+      latest.current[missionId] = next;
+      return { ...prev, [missionId]: next };
+    });
+    clearTimeout(timers.current[missionId]);
+    timers.current[missionId] = setTimeout(() => flush(missionId), immediate ? 0 : 700);
+  }, [flush]);
+
+  const saveFeedback = useCallback(async (missionId, rating, comment) => {
+    if (!uid) return { error: "sem sessão" };
+    return supabase.from("feedback").upsert({ user_id: uid, mission_id: missionId, rating: rating || null, comment: comment || null, updated_at: new Date().toISOString() });
+  }, [uid]);
+
+  const signOut = useCallback(() => supabase?.auth.signOut(), []);
+
+  const xp = Object.values(progress).reduce((t, p) => t + p.done.filter(Boolean).length * 250, 0);
+
+  return (
+    <Ctx.Provider value={{ session, profile, ready, progress, update, saveFeedback, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
+      {children}
+    </Ctx.Provider>
+  );
+}
