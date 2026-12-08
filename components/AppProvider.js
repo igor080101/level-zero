@@ -30,6 +30,7 @@ export default function AppProvider({ children }) {
   const [progress, setProgress] = useState({});
   const [loaded, setLoaded] = useState(false);
   const [saveState, setSaveState] = useState("idle");
+  const [lastSaved, setLastSaved] = useState(0);
   const timers = useRef({});
   const latest = useRef({});
 
@@ -69,6 +70,7 @@ export default function AppProvider({ children }) {
     });
     if (error) console.error("Level Zero: erro ao salvar progresso", error);
     setSaveState(error ? "error" : "saved");
+    if (!error) setLastSaved(Date.now());
   }, [uid]);
 
   // Atualiza na tela na hora e grava no banco 700 ms depois da última mudança.
@@ -110,7 +112,7 @@ export default function AppProvider({ children }) {
   const xp = Object.values(progress).reduce((t, p) => t + p.done.filter(Boolean).length * 250, 0);
 
   return (
-    <Ctx.Provider value={{ session, profile, profileState, ready, loaded, progress, update, saveFeedback, publishShowcase, reloadProfile, saveState, signOut, xp, configured: supabaseConfigured, empty }}>
+    <Ctx.Provider value={{ session, profile, profileState, ready, loaded, progress, update, saveFeedback, publishShowcase, reloadProfile, saveState, lastSaved, signOut, xp, configured: supabaseConfigured, empty }}>
       {children}
     </Ctx.Provider>
   );

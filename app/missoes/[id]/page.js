@@ -6,7 +6,8 @@ import Guard from "@/components/Guard";
 import Logo from "@/components/Logo";
 import { useApp } from "@/components/AppProvider";
 import { supabase } from "@/lib/supabase";
-import { LEVELS, MISSIONS, RUBRIC, TECH, XP_PER_LEVEL, checkAnswer, checkLevel, kitUrl, stories } from "@/lib/missions";
+import { LEVELS, MISSIONS, RUBRIC, TECH, XP_PER_LEVEL, buildThread, checkAnswer, checkLevel, clientName, kitUrl, stories } from "@/lib/missions";
+import Thread, { when } from "@/components/Thread";
 import { verifyRepo } from "@/lib/verify";
 
 export default function MissionPage() {
@@ -17,13 +18,37 @@ function Mission() {
   const { id } = useParams();
   const router = useRouter();
   const m = MISSIONS.find((x) => x.id === id);
-  const { progress, update, saveState, empty, loaded } = useApp();
+  const { progress, update, saveState, lastSaved, empty, loaded, profile, session } = useApp();
   const p = progress[id] || empty();
   const f = p.fields;
   const unlocked = (i) => i === 0 || p.done[i - 1];
   const L = unlocked(p.cur) ? p.cur : 0;
   const done = p.done.every(Boolean);
   const [warn, setWarn] = useState("");
+  const [xpPop, setXpPop] = useState(0);
+  const [, tick] = useState(0);
+  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 5000); return () => clearInterval(t); }, []);
+  const userFirst = (profile?.name || session?.user?.email?.split("@")[0] || "").split(/\s+/)[0] || "";
+
+  // Eventos da conversa com o cliente: cada um é registrado uma vez, quando a ação acontece.
+  useEffect(() => {
+    if (!m || !loaded) return;
+    const ev = f.events || {};
+    const t0 = Date.now();
+    const at = (ms = 0) => new Date(t0 + ms).toISOString();
+    const add = {};
+    if (!ev.greet) { add.greet = at(); add.kit = at(1); }
+    if (!ev.checks && m.checks.every((c, i) => checkAnswer(c, (f.answers || {})[i]))) { add.checks = at(); add.checksReply = at(1); }
+    if (!ev.problem && p.done[0]) add.problem = at(2);
+    if (!ev.scope && (f.feats || []).length > 3) add.scope = at();
+    const delivered = m.deliver === "product"
+      ? /^https:\/\/\S+$/.test(f.link1 || "") && /^https:\/\/\S+$/.test(f.link2 || "")
+      : Boolean(f.repoCheck?.ok) && (m.deliver !== "web" || /^https:\/\/\S+$/.test(f.demo || ""));
+    if (!ev.deliver && delivered) { add.deliver = at(); add.deliverReply = at(1); add.twist = at(2); }
+    if (!ev.twistAck && p.done[2]) add.twistAck = at();
+    if (!ev.finish && p.done.every(Boolean)) add.finish = at(1);
+    if (Object.keys(add).length) update(id, (s) => { s.fields.events = { ...(s.fields.events || {}), ...add }; return s; });
+  }, [m, loaded, f, p.done, id, update]);
 
   // Marca o início da missão uma única vez, depois que o progresso salvo carregou.
   useEffect(() => {
@@ -47,6 +72,7 @@ function Mission() {
     const e = checkLevel(L, m, f);
     if (e) { setWarn(e); return; }
     if (L === 3 && done) { router.push("/perfil"); return; }
+    setXpPop(Date.now());
     update(id, (s) => {
       s.done[L] = true;
       s.fields.doneAt = { ...(s.fields.doneAt || {}), [L]: new Date().toISOString() };
@@ -61,7 +87,7 @@ function Mission() {
     L === 1 && (f.feats || []).length > 3 ? "Mais de 3 itens: tem certeza de que tudo isso é essencial?" : "";
 
   return (
-    <div className="ws">
+    <div className="ws ws3">
       <aside>
         <Link className="back" href="/missoes">← Todas as missões</Link>
         <div className="rail">
@@ -73,21 +99,25 @@ function Mission() {
           ))}
         </div>
       </aside>
-      <section className="panel">
+      <section className="panel appear" key={L}>
         <div className="head">
           <div className="meta"><span className="area">{m.area}</span><span>{m.h} no total</span><span>Nível {L} de 3 · ~{m.time[L]}</span>
-            <span className="saved" aria-live="polite">{saveState === "saving" ? "Salvando…" : saveState === "saved" ? "Salvo" : saveState === "error" ? "Erro ao salvar" : ""}</span>
+            <span className="saved" aria-live="polite">{savedLabel(saveState, lastSaved)}</span>
           </div>
           <h1>{m.t}</h1>
         </div>
         {done && L === 3 && (
-          <div className="win"><Logo size={56} color="#16141A" /><h2>Missão concluída. +1000 XP</h2><p>Publique o projeto e compartilhe no LinkedIn abaixo.</p></div>
+          <div className="win"><svg className="assemble" width="64" height="67" viewBox="-0.5 -0.8 8.2 8.6" aria-hidden="true"><path fill="#16141A" d="M2 0h4v1H2zM1 1h1v5H1zM5 2h1v4H5zM2 6h3v1H2z" /><rect className="piece" x="5" y="1" width="1" height="1" fill="#16141A" /></svg><h2>Missão concluída. +1000 XP</h2><p>A peça que faltava entrou no lugar. Publique o projeto e compartilhe no LinkedIn abaixo.</p></div>
         )}
         {L === 0 && <Level0 m={m} f={f} setField={setField} setFields={setFields} />}
         {L === 1 && <Level1 m={m} f={f} setField={setField} setFields={setFields} toggle={toggle} />}
         {L === 2 && <Level2 m={m} f={f} setField={setField} />}
         {L === 3 && <Level3 m={m} f={f} id={id} setField={setField} setFields={setFields} done={done} />}
+        {L === 1 && (f.events || {}).twist && !p.done[1] && (
+          <a className="notice" href="#conversa"><b>Nova mensagem de {clientName(m)}</b><span>Uma mudança de requisito. Ela vale para o próximo nível.</span></a>
+        )}
         <p className="warn" role="alert">{warn || liveWarn}</p>
+        {xpPop > 0 && <span key={xpPop} className="xppop" aria-hidden="true">+{XP_PER_LEVEL} XP</span>}
         <div className="actions">
           {L > 0 && <button className="btn line" type="button" onClick={() => go(L - 1)}>Voltar</button>}
           {!(L === 3 && done) && (
@@ -97,8 +127,19 @@ function Mission() {
           )}
         </div>
       </section>
+      <aside className="thread-col">
+        <Thread id="conversa" {...buildThread(m, f, userFirst)} />
+      </aside>
     </div>
   );
+}
+
+function savedLabel(state, last) {
+  if (state === "saving") return "Salvando…";
+  if (state === "error") return "Erro ao salvar";
+  if (!last) return "";
+  const min = Math.floor((Date.now() - last) / 60000);
+  return min < 1 ? "Salvo agora" : `Salvo há ${min} min`;
 }
 
 const Field = ({ k, f, setField, label, hint, area, ph, type = "text" }) => (
@@ -116,11 +157,7 @@ function Level0({ m, f, setField, setFields }) {
   const allOk = m.checks.every((c, i) => checkAnswer(c, answers[i]));
   return (
     <>
-      <div className="mail">
-        <div className="mailhead"><b>De:</b> {m.email.de}<br /><b>Assunto:</b> {m.email.assunto}</div>
-        <p>{m.email.corpo}</p>
-        <p className="saved"><b>Restrição:</b> {m.rest}</p>
-      </div>
+      <p className="tip"><b>Restrição do cliente:</b> {m.rest} O pedido completo está na conversa ao lado.</p>
       <div className="box">
         <h3>Kit da missão <span>Baixe e analise com a ferramenta que preferir</span></h3>
         <ul className="kit">
@@ -239,7 +276,7 @@ function Level2({ m, f, setField }) {
   return (
     <>
       <div className="twist" role="note">
-        <p className="eyebrow">Mensagem nova do cliente</p>
+        <p className="eyebrow">Mensagem de {clientName(m)}{(f.events || {}).twist ? " · " + when(f.events.twist) : ""}</p>
         <h3>{m.twist.t}</h3>
         <p>{m.twist.d}</p>
       </div>
