@@ -34,12 +34,12 @@ Cada missão traz um cliente fictício com um problema real, um **kit de dados p
 
 A missão acontece numa **conversa com o cliente**: cada pergunta, entrega e mudança de requisito chega como mensagem, e a pessoa responde ali mesmo (`lib/conversa.js` define o roteiro). No fim, a pessoa publica uma **página pública do projeto** (`/p/<slug>`) e compartilha no LinkedIn com o post já escrito.
 
-São 12 missões, três por área: Dados, Front-end, Back-end e Produto.
+São 15 missões em quatro áreas: Dados, Front-end, Back-end e Produto. Três delas têm clientes do audiovisual (um canal de YouTube, um cineclube e uma produtora de vídeo).
 
 ## Funcionalidades
 
 - **Login** com Google ou link mágico por e-mail (Supabase Auth)
-- **12 missões** com filtro por área, briefing em forma de e-mail do cliente e kit de dados em CSV
+- **15 missões** com filtro por área, briefing em forma de e-mail do cliente e kit de dados em CSV
 - **Dados por pessoa**: a mesma história com números diferentes, então a resposta de um não serve para outro
 - **Perguntas de verificação** com resposta conferida a partir dos dados
 - **Revisão de análise feita por IA**: o cliente recebe uma análise convincente com um erro (base errada, período errado, definição errada) e a pessoa precisa achar e explicar

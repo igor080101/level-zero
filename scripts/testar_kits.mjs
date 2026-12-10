@@ -29,6 +29,7 @@ const LEGACY_META = { estoque: { ing: "tomate", ingB: "cebola" } };
 const legado = {};
 for (const id of KIT_IDS) {
   const dir = path.join(root, "public/kits", id);
+  if (!fs.existsSync(dir)) continue; // missão nova: só tem dados gerados por pessoa
   const files = Object.fromEntries(fs.readdirSync(dir).map((f) => [f, parseCsv(fs.readFileSync(path.join(dir, f), "utf8"))]));
   legado[id] = analyze(id, files, LEGACY_META[id] || {});
 }
@@ -47,6 +48,7 @@ let erros = 0;
 const falha = (msg) => { erros++; if (erros < 40) console.log("✗", msg); };
 
 for (const m of MISSIONS) {
+  if (!ANTIGAS[m.id]) continue;
   const v = variantOf(m, undefined);
   v.checks.forEach((c, i) => { if (c.ans !== ANTIGAS[m.id][i]) falha(`${m.id} legado q${i}: ${c.ans} ≠ ${ANTIGAS[m.id][i]}`); });
 }
@@ -65,7 +67,7 @@ const check = (m, v, tag) => {
 };
 
 for (const m of MISSIONS) {
-  check(m, variantOf(m, undefined), `${m.id} legado`);
+  if (legado[m.id]) check(m, variantOf(m, undefined), `${m.id} legado`);
   const vistos = new Set();
   for (let s = 1; s <= 300; s++) {
     const v = variantOf(m, s * 7919);
