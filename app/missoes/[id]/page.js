@@ -301,7 +301,7 @@ function Final({ m, v, f, id }) {
   return (
     <div className="final">
       <div className="win">
-        <svg className="assemble" width="64" height="67" viewBox="-0.5 -0.8 8.2 8.6" aria-hidden="true"><path fill="#16141A" d="M2 0h4v1H2zM1 1h1v5H1zM5 2h1v4H5zM2 6h3v1H2z" /><rect className="piece" x="5" y="1" width="1" height="1" fill="#16141A" /></svg>
+        <svg className="assemble" width="64" height="67" viewBox="-0.5 -0.8 8.2 8.6" aria-hidden="true"><path fill="#16141A" d="M2 0h3v1H2zM1 1h1v5H1zM5 2h1v4H5zM2 6h3v1H2z" /><rect className="piece" x="5" y="1" width="1" height="1" fill="#16141A" /></svg>
         <h2>Missão concluída</h2>
         <p>A peça que faltava entrou no lugar. Agora mostre o que você fez.</p>
       </div>
