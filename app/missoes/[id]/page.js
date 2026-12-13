@@ -177,7 +177,7 @@ function Mission() {
           <ul className="checks">
             {!(p.done[0] && !f.aiWhy) && <li className={(f.aiWhy || "").length >= 40 ? "ok" : ""}>Erro da análise da IA encontrado</li>}
             <li className={f.prob ? "ok" : ""}>Problema em uma frase</li>
-            {m.deliver === "product"
+            {m.deliver === "product" || m.deliver === "design"
               ? m.links.map((l, i) => <li key={l} className={f[`link${i + 1}`] ? "ok" : ""}>{l}</li>)
               : <li className={f.repoCheck?.ok ? "ok" : ""}>Repositório verificado</li>}
             {m.deliver === "web" && <li className={f.demo ? "ok" : ""}>Site publicado</li>}
