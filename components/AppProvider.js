@@ -6,11 +6,15 @@ const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 
 const PROFILE_COLS = "id,email,name,is_admin,handle,is_public,headline,seeking,contact_url,featured";
+const AVATAR_COLS = `${PROFILE_COLS},avatar_url`;
 const BASE_COLS = "id,email,name,is_admin";
 
 // Carrega o perfil e diz em que estado ele está:
 // ok, missing (a linha não existe), outdated (o banco não tem as colunas novas) ou error.
 async function fetchProfile(uid) {
+  // Com foto de perfil. Se o banco ainda não tem a coluna avatar_url, segue sem foto (profile.avatar_url fica undefined).
+  const withPhoto = await supabase.from("profiles").select(AVATAR_COLS).eq("id", uid).maybeSingle();
+  if (!withPhoto.error) return { data: withPhoto.data, state: withPhoto.data ? "ok" : "missing" };
   const full = await supabase.from("profiles").select(PROFILE_COLS).eq("id", uid).maybeSingle();
   if (!full.error) return { data: full.data, state: full.data ? "ok" : "missing" };
   console.error("Level Zero: erro ao carregar perfil", full.error);

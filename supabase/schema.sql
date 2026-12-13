@@ -113,13 +113,15 @@ alter table public.profiles add column if not exists headline text;
 alter table public.profiles add column if not exists seeking text;
 alter table public.profiles add column if not exists contact_url text;
 alter table public.profiles add column if not exists featured text[] not null default '{}';
+alter table public.profiles add column if not exists avatar_url text;
 create unique index if not exists profiles_handle_key on public.profiles (handle);
 alter table public.profiles drop constraint if exists profiles_handle_format;
 alter table public.profiles add constraint profiles_handle_format check (handle is null or handle ~ '^[a-z0-9-]{3,30}$');
 alter table public.profiles drop constraint if exists profiles_text_limits;
 alter table public.profiles add constraint profiles_text_limits check (
   coalesce(length(headline), 0) <= 280 and coalesce(length(seeking), 0) <= 120
-  and (contact_url is null or contact_url ~ '^https://') and cardinality(featured) <= 3);
+  and (contact_url is null or contact_url ~ '^https://') and cardinality(featured) <= 3
+  and (avatar_url is null or avatar_url ~ '^https://'));
 
 -- Dados da ficha pública. Só devolve perfis marcados como públicos e só campos seguros:
 -- nada de respostas das perguntas, e-mail ou textos privados das missões.
@@ -128,7 +130,7 @@ returns jsonb language sql stable security definer set search_path = public as $
   select jsonb_build_object(
     'profile', jsonb_build_object(
       'name', p.name, 'handle', p.handle, 'headline', p.headline, 'seeking', p.seeking,
-      'contact_url', p.contact_url, 'featured', to_jsonb(p.featured), 'since', p.created_at),
+      'contact_url', p.contact_url, 'featured', to_jsonb(p.featured), 'avatar_url', p.avatar_url, 'since', p.created_at),
     'progress', coalesce((
       select jsonb_agg(jsonb_build_object(
         'mission_id', pr.mission_id, 'done', to_jsonb(pr.done), 'updated_at', pr.updated_at,
@@ -145,12 +147,12 @@ returns jsonb language sql stable security definer set search_path = public as $
   from public.profiles p
   where p.handle = lower(p_handle) and p.is_public;
 $$;
-grant update (name, handle, is_public, headline, seeking, contact_url, featured) on public.profiles to authenticated;
+grant update (name, handle, is_public, headline, seeking, contact_url, featured, avatar_url) on public.profiles to authenticated;
 -- Contas criadas antes do gatilho de perfil podem criar a própria linha (nunca como admin).
 drop policy if exists "perfil: criar o proprio" on public.profiles;
 create policy "perfil: criar o proprio" on public.profiles
   for insert with check (id = auth.uid());
-grant insert (id, email, name, handle, is_public, headline, seeking, contact_url, featured) on public.profiles to authenticated;
+grant insert (id, email, name, handle, is_public, headline, seeking, contact_url, featured, avatar_url) on public.profiles to authenticated;
 revoke all on function public.public_profile(text) from public;
 grant execute on function public.public_profile(text) to anon, authenticated;
 
@@ -165,6 +167,20 @@ grant execute on function public.is_admin() to authenticated;
 grant usage on schema public to anon;
 grant select on public.showcases to anon, authenticated;
 grant insert, update on public.showcases to authenticated;
+
+-- Foto de perfil: bucket público "avatars", até 2 MB, só imagem. Cada pessoa só mexe na pasta com o próprio id.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "avatar: ver a propria pasta" on storage.objects;
+create policy "avatar: ver a propria pasta" on storage.objects for select to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "avatar: enviar na propria pasta" on storage.objects;
+create policy "avatar: enviar na propria pasta" on storage.objects for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "avatar: apagar da propria pasta" on storage.objects;
+create policy "avatar: apagar da propria pasta" on storage.objects for delete to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
 
 -- Perfis de quem entrou antes deste script existir.
 insert into public.profiles (id, email)

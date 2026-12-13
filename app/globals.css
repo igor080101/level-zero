@@ -428,3 +428,10 @@ pre.txt.small{font-size:13px;max-height:260px;overflow:auto}
 .claim-btn span{flex:none;width:22px;height:22px;border-radius:999px;background:var(--ink);color:var(--gold);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
 .claim-btn:hover{border-color:var(--ink);background:var(--soft)}
 .box blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--gold);background:var(--soft);border-radius:8px;font-style:italic}
+
+/* Foto de perfil */
+img.avatar{object-fit:cover;display:block;background:var(--soft)}
+.ml-photo{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.photo-actions{display:flex;align-items:center;gap:10px}
+.linkish{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--mut);text-decoration:underline;cursor:pointer}
+.linkish:hover{color:var(--ink)}

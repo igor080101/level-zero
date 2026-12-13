@@ -70,7 +70,9 @@ export default async function Ficha({ params }) {
   return (
     <div className="ficha">
       <section className="fhero">
-        <div className="avatar" aria-hidden="true">{initials(name)}</div>
+        {safe(raw.profile.avatar_url)
+          ? <img className="avatar" src={safe(raw.profile.avatar_url)} alt={`Foto de ${name}`} />
+          : <div className="avatar" aria-hidden="true">{initials(name)}</div>}
         <div className="fhero-txt">
           <div className="row">
             <span className="lvl">Nível {f.level}</span>
