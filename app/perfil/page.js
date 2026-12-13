@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Guard from "@/components/Guard";
 import Logo from "@/components/Logo";
 import { useApp } from "@/components/AppProvider";
@@ -13,6 +13,18 @@ export default function MeuLevel() {
 }
 
 const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+// Recorta a foto no centro, em quadrado, e reduz para 400 × 400 em JPEG: fica leve e igual em todo lugar.
+async function squarePhoto(file, size = 400) {
+  const img = await createImageBitmap(file);
+  const side = Math.min(img.width, img.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = size; canvas.height = size;
+  canvas.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+  img.close?.();
+  return new Promise((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error("Não foi possível ler a imagem."))), "image/jpeg", 0.86));
+}
+const storagePath = (url) => String(url || "").split("/storage/v1/object/public/avatars/")[1] || "";
+
 const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
 
 function Page() {
@@ -23,6 +35,7 @@ function Page() {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState("");
+  const photoInput = useRef(null);
 
   useEffect(() => {
     if (form || profileState === "loading" || profileState === "error") return;
@@ -103,6 +116,56 @@ function Page() {
     if (!ok) setForm(form);
   };
 
+  // Foto de perfil: vai para o bucket "avatars", na pasta com o id da pessoa, e o link fica em profiles.avatar_url.
+  const photoReady = profile && "avatar_url" in profile;
+  const photoError = (e) => {
+    const m = String(e?.message || e?.error || "");
+    if (/bucket not found|not found|row-level security|policy/i.test(m)) {
+      return profile?.is_admin ? "O espaço de fotos ainda não existe no banco. Rode de novo o supabase/schema.sql no SQL Editor do Supabase." : "A foto de perfil ainda não está disponível. Tente de novo mais tarde.";
+    }
+    if (/exceeded|too large|size/i.test(m)) return "A foto ficou grande demais. Tente outra imagem.";
+    return `Não foi possível enviar a foto agora.${profile?.is_admin && m ? ` (${m})` : ""}`;
+  };
+  const onPhoto = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { setErr("Use uma foto em JPG, PNG ou WebP."); return; }
+    if (file.size > 15 * 1024 * 1024) { setErr("A foto pode ter até 15 MB."); return; }
+    setErr(""); setMsg(""); setBusy(true);
+    const uid = session.user.id;
+    try {
+      const blob = await squarePhoto(file);
+      const path = `${uid}/${Date.now()}.jpg`;
+      const up = await supabase.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+      if (up.error) throw up.error;
+      const { data } = supabase.storage.from("avatars").getPublicUrl(path);
+      const { error } = await supabase.from("profiles").update({ avatar_url: data.publicUrl }).eq("id", uid);
+      if (error) throw error;
+      const old = storagePath(profile?.avatar_url);
+      if (old.startsWith(`${uid}/`)) supabase.storage.from("avatars").remove([old]);
+      await reloadProfile();
+      setMsg("Foto atualizada.");
+    } catch (x) {
+      console.error("Level Zero: erro ao enviar foto", x);
+      setErr(photoError(x));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const removePhoto = async () => {
+    setErr(""); setMsg(""); setBusy(true);
+    const uid = session.user.id;
+    const { error } = await supabase.from("profiles").update({ avatar_url: null }).eq("id", uid);
+    if (!error) {
+      const old = storagePath(profile?.avatar_url);
+      if (old.startsWith(`${uid}/`)) await supabase.storage.from("avatars").remove([old]);
+      await reloadProfile();
+      setMsg("Foto removida.");
+    } else setErr(photoError(error));
+    setBusy(false);
+  };
+
   const host = typeof window !== "undefined" ? window.location.host : "";
   const publicUrl = typeof window !== "undefined" ? `${window.location.origin}/u/${profile?.handle || form.handle}` : "";
   const isLive = Boolean(profile?.is_public && profile?.handle);
@@ -117,7 +180,18 @@ function Page() {
   return (
     <div className="meulevel">
       <section className="ml-head">
-        <div className="avatar" aria-hidden="true">{initials(form.name || session.user.email)}</div>
+        <div className="ml-photo">
+          {profile?.avatar_url
+            ? <img className="avatar" src={profile.avatar_url} alt={`Foto de ${profile?.name || "perfil"}`} />
+            : <div className="avatar" aria-hidden="true">{initials(form.name || session.user.email)}</div>}
+          {photoReady && (
+            <div className="photo-actions">
+              <button className="btn sm line" type="button" onClick={() => photoInput.current?.click()} disabled={busy}>{profile?.avatar_url ? "Trocar foto" : "Adicionar foto"}</button>
+              {profile?.avatar_url && <button className="linkish" type="button" onClick={removePhoto} disabled={busy}>Remover</button>}
+              <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onPhoto} />
+            </div>
+          )}
+        </div>
         <div className="ml-id">
           <div className="row"><span className="lvl">Nível {level}</span><span className="saved">{xp.toLocaleString("pt-BR")} XP · {completed.length} {completed.length === 1 ? "missão concluída" : "missões concluídas"}</span></div>
           <h1>{profile?.name || "Meu Level"}</h1>
