@@ -126,6 +126,16 @@ function Page() {
     if (/exceeded|too large|size/i.test(m)) return "A foto ficou grande demais. Tente outra imagem.";
     return `Não foi possível enviar a foto agora.${profile?.is_admin && m ? ` (${m})` : ""}`;
   };
+  const pickPhoto = () => {
+    setErr(""); setMsg("");
+    if (!photoReady) {
+      setErr(profile?.is_admin
+        ? "A foto de perfil precisa de uma atualização no banco: rode de novo o arquivo supabase/schema.sql no SQL Editor do Supabase e recarregue esta página."
+        : "A foto de perfil ainda não está disponível. Tente de novo mais tarde.");
+      return;
+    }
+    photoInput.current?.click();
+  };
   const onPhoto = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -184,9 +194,9 @@ function Page() {
           {profile?.avatar_url
             ? <img className="avatar" src={profile.avatar_url} alt={`Foto de ${profile?.name || "perfil"}`} />
             : <div className="avatar" aria-hidden="true">{initials(form.name || session.user.email)}</div>}
-          {photoReady && (
+          {(
             <div className="photo-actions">
-              <button className="btn sm line" type="button" onClick={() => photoInput.current?.click()} disabled={busy}>{profile?.avatar_url ? "Trocar foto" : "Adicionar foto"}</button>
+              <button className="btn sm line" type="button" onClick={pickPhoto} disabled={busy}>{profile?.avatar_url ? "Trocar foto" : "Adicionar foto"}</button>
               {profile?.avatar_url && <button className="linkish" type="button" onClick={removePhoto} disabled={busy}>Remover</button>}
               <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onPhoto} />
             </div>
