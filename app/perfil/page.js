@@ -59,19 +59,29 @@ function Page() {
     if (!next.name.trim()) { setErr("Escreva seu nome."); return false; }
     if (!/^[a-z0-9-]{3,30}$/.test(next.handle)) { setErr("O endereço precisa ter de 3 a 30 caracteres: letras minúsculas, números e hífen."); return false; }
     if (next.contact_url && !/^https:\/\/\S+$/.test(next.contact_url)) { setErr("O link de contato precisa começar com https://"); return false; }
+    const uid = session.user.id;
+    // Banco sem as colunas do perfil público: dá para salvar pelo menos o nome.
+    const row = outdated
+      ? { name: next.name.trim() }
+      : {
+          name: next.name.trim(), handle: next.handle, headline: next.headline.trim() || null, seeking: next.seeking.trim() || null,
+          contact_url: next.contact_url.trim() || null, featured: next.featured, is_public: next.is_public,
+        };
     setBusy(true);
-    if (outdated) { setErr("O perfil público ainda não está disponível. Tente de novo em alguns minutos."); return false; }
-    // upsert: cria a linha do perfil se ela ainda não existir (contas criadas antes do gatilho).
-    const { error } = await supabase.from("profiles").upsert({
-      id: session.user.id, email: session.user.email,
-      name: next.name.trim(), handle: next.handle, headline: next.headline.trim() || null, seeking: next.seeking.trim() || null,
-      contact_url: next.contact_url.trim() || null, featured: next.featured, is_public: next.is_public,
-    }, { onConflict: "id" });
+    // Atualiza só as colunas que a pessoa pode editar. Um upsert também tentaria regravar id e e-mail,
+    // que o banco não deixa alterar, e o salvamento inteiro falhava.
+    let { data, error } = await supabase.from("profiles").update(row).eq("id", uid).select("id");
+    // Conta criada antes do gatilho de perfil: a linha ainda não existe, então cria.
+    if (!error && (!data || data.length === 0)) ({ error } = await supabase.from("profiles").insert({ id: uid, email: session.user.email, ...row }));
     setBusy(false);
     if (error) {
-      setErr(error.code === "23505" ? "Esse endereço já está em uso. Escolha outro." : "Não foi possível salvar agora. Tente de novo.");
+      console.error("Level Zero: erro ao salvar perfil", error);
+      setErr(error.code === "23505" ? "Esse endereço já está em uso. Escolha outro."
+        : error.code === "23514" ? "Algum campo passou do limite: a apresentação tem até 280 caracteres, o que você busca até 120, e o contato precisa começar com https://."
+        : `Não foi possível salvar agora. Tente de novo.${profile?.is_admin ? ` (${error.code || "erro"}: ${error.message})` : ""}`);
       return false;
     }
+    if (outdated) { await reloadProfile(); setMsg("Nome salvo. O restante do perfil público fica disponível quando o banco for atualizado."); return true; }
     await reloadProfile();
     setMsg(okMsg || "Salvo.");
     return true;
